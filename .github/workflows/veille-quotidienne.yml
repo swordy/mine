@@ -1,0 +1,54 @@
+name: Veille tech/IA quotidienne
+
+on:
+  schedule:
+    - cron: "0 7 * * 1-5"   # Lun–Ven à 7h UTC (9h Paris)
+  workflow_dispatch:          # déclenchement manuel possible
+
+jobs:
+  veille:
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Setup Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install Claude Code CLI
+        run: npm install -g @anthropic-ai/claude-code
+
+      - name: Générer la veille via Claude
+        env:
+          ANTHROPIC_API_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+        run: |
+          TODAY=$(date +%Y-%m-%d)
+          claude --print --no-update-check "
+            Tu es un agent de veille tech/IA. Recherche sur le web les 7 actualités les plus
+            marquantes des dernières 24h (annonces de modèles, levées de fonds, releases produit,
+            papers notables). Pour chaque actualité : titre court, 2 phrases factuelles, lien source.
+            Génère une page HTML au design Harington (fond #F4F4F2, header noir, cartes blanches),
+            entièrement en français, sans sensationnalisme. Enregistre le fichier sous le nom
+            veille-tech-ia-${TODAY}.html dans le répertoire courant. Ne retourne que le chemin du
+            fichier généré sur la dernière ligne, rien d'autre.
+          " > claude_output.txt
+          HTML_FILE=$(tail -1 claude_output.txt)
+          echo "HTML_FILE=${HTML_FILE}" >> $GITHUB_ENV
+
+      - name: Envoyer par email
+        env:
+          GMAIL_ADDRESS: ${{ secrets.GMAIL_ADDRESS }}
+          GMAIL_APP_PASSWORD: ${{ secrets.GMAIL_APP_PASSWORD }}
+          RECIPIENTS: ${{ secrets.VEILLE_RECIPIENTS }}
+        run: python mailer.py "${{ env.HTML_FILE }}"
+
+      - name: Commit et push du fichier HTML
+        run: |
+          git config user.name "Harry Veille"
+          git config user.email "actions@github.com"
+          git add veille-tech-ia-*.html
+          git diff --staged --quiet || git commit -m "veille: ${{ env.HTML_FILE }}"
+          git push
