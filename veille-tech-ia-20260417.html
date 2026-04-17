@@ -1,0 +1,393 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 17 avril 2026 | Harington</title>
+  <style>
+    :root {
+      --primary:    #1B2A4A;
+      --accent:     #C8A96E;
+      --light-bg:   #F5F6F8;
+      --card-bg:    #FFFFFF;
+      --text:       #222831;
+      --muted:      #6B7280;
+      --border:     #E5E7EB;
+      --tag-bg:     #EEF2FF;
+      --tag-color:  #3730A3;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--light-bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--primary);
+      padding: 0 40px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      text-decoration: none;
+    }
+
+    .logo-mark {
+      width: 36px;
+      height: 36px;
+      background: var(--accent);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--primary);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      color: #FFFFFF;
+      letter-spacing: 0.5px;
+    }
+
+    .header-meta {
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.3px;
+    }
+
+    /* ── Hero band ── */
+    .hero {
+      background: linear-gradient(135deg, #1B2A4A 0%, #243660 100%);
+      padding: 48px 40px 40px;
+      border-bottom: 3px solid var(--accent);
+    }
+
+    .hero-label {
+      display: inline-block;
+      background: var(--accent);
+      color: var(--primary);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 4px 10px;
+      border-radius: 4px;
+      margin-bottom: 16px;
+    }
+
+    .hero h1 {
+      font-size: 30px;
+      font-weight: 800;
+      color: #FFFFFF;
+      line-height: 1.25;
+      max-width: 680px;
+    }
+
+    .hero-sub {
+      margin-top: 10px;
+      font-size: 14px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    /* ── Main content ── */
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── News cards ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+      margin-bottom: 48px;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 0 20px;
+      transition: box-shadow 0.15s ease;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 18px rgba(27,42,74,0.09);
+    }
+
+    .card-number {
+      font-size: 26px;
+      font-weight: 900;
+      color: var(--accent);
+      line-height: 1;
+      padding-top: 3px;
+      font-variant-numeric: tabular-nums;
+    }
+
+    .card-body {}
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.8px;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--tag-color);
+      padding: 2px 8px;
+      border-radius: 4px;
+      margin-bottom: 8px;
+    }
+
+    .card-tag.funding  { background: #F0FDF4; color: #166534; }
+    .card-tag.model    { background: #EEF2FF; color: #3730A3; }
+    .card-tag.research { background: #FFF7ED; color: #9A3412; }
+    .card-tag.product  { background: #F0F9FF; color: #075985; }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.3;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #374151;
+      line-height: 1.65;
+    }
+
+    .card-source {
+      margin-top: 14px;
+      font-size: 12px;
+    }
+
+    .card-source a {
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid transparent;
+      transition: border-color 0.15s;
+    }
+
+    .card-source a:hover {
+      border-color: var(--accent);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--primary);
+      text-align: center;
+      padding: 28px 24px;
+      font-size: 12px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    footer strong {
+      color: var(--accent);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 20px; }
+      .hero  { padding: 36px 20px 32px; }
+      .hero h1 { font-size: 22px; }
+      main   { padding: 0 16px; }
+      .card  { grid-template-columns: 1fr; }
+      .card-number { font-size: 18px; padding-top: 0; margin-bottom: 6px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <a class="logo" href="#">
+    <div class="logo-mark">H</div>
+    <span class="logo-text">Harington</span>
+  </a>
+  <span class="header-meta">Intelligence — 17 avril 2026</span>
+</header>
+
+<!-- ── Hero ── -->
+<div class="hero">
+  <span class="hero-label">Veille tech / IA</span>
+  <h1>Les 7 actualités marquantes des dernières 24 h</h1>
+  <p class="hero-sub">Sélection factuelle · 17 avril 2026 · Modèles · Levées de fonds · Recherche</p>
+</div>
+
+<!-- ── Content ── -->
+<main>
+  <p class="section-label">Actualités du jour</p>
+
+  <div class="news-list">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-number">01</div>
+      <div class="card-body">
+        <span class="card-tag model">Modèle IA</span>
+        <h2>Anthropic publie Claude Opus 4.7, nouveau front de performance sur SWE-bench</h2>
+        <p>
+          Sorti le 16 avril 2026, Claude Opus 4.7 atteint 87,6 % sur SWE-bench Verified (contre 80,8 % pour Opus 4.6) et 94,2 % sur GPQA Diamond. Le modèle ajoute un niveau d'effort <em>xhigh</em>, une résolution visuelle 3,3× supérieure et une fenêtre de contexte d'un million de tokens, au même prix ($5 / $25 par million de tokens en entrée/sortie).
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://venturebeat.com/technology/anthropic-releases-claude-opus-4-7-narrowly-retaking-lead-for-most-powerful-generally-available-llm" target="_blank" rel="noopener">
+            VentureBeat — Anthropic releases Claude Opus 4.7
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-number">02</div>
+      <div class="card-body">
+        <span class="card-tag product">Produit</span>
+        <h2>OpenAI étend Codex : accès bureau complet et mémoire inter-sessions</h2>
+        <p>
+          OpenAI a annoncé le 16 avril 2026 une mise à jour majeure de son outil Codex, lui permettant désormais d'opérer en arrière-plan sur le bureau de l'utilisateur — ouvrir des applications, cliquer et taper — sans intervention manuelle. Une fonctionnalité <em>memory</em> en préversion lui permet de mémoriser les sessions passées et de personnaliser son comportement selon les habitudes de travail de chaque utilisateur.
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://techcrunch.com/2026/04/16/openai-takes-aim-at-anthropic-with-beefed-up-codex-that-gives-it-more-power-over-your-desktop/" target="_blank" rel="noopener">
+            TechCrunch — OpenAI takes aim at Anthropic with beefed-up Codex
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-number">03</div>
+      <div class="card-body">
+        <span class="card-tag funding">Levée de fonds</span>
+        <h2>Factory lève 150 M$ en Series C à une valorisation de 1,5 Md$</h2>
+        <p>
+          La startup Factory, spécialisée dans les agents IA pour les équipes d'ingénierie en entreprise (dits « Droids »), a annoncé le 16 avril 2026 une levée de 150 millions de dollars menée par Khosla Ventures, avec la participation de Sequoia Capital, Insight Partners et Blackstone. La société revendique plusieurs centaines de milliers de développeurs actifs quotidiens dans des groupes comme Nvidia, Adobe, MongoDB et Zapier.
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://techcrunch.com/2026/04/16/factory-hits-1-5b-valuation-to-build-ai-coding-for-enterprises/" target="_blank" rel="noopener">
+            TechCrunch — Factory hits $1.5B valuation to build AI coding for enterprises
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-number">04</div>
+      <div class="card-body">
+        <span class="card-tag funding">Levée de fonds</span>
+        <h2>Upscale AI en négociation pour une troisième levée à 2 Md$ de valorisation</h2>
+        <p>
+          Selon un rapport publié le 16 avril 2026 par TechCrunch, Upscale AI — spécialiste des puces et de l'infrastructure IA sur pile complète — serait en discussion pour lever entre 180 et 200 millions de dollars à une valorisation d'environ 2 milliards de dollars. La société avait précédemment levé 200 M$ en Series A (janvier 2026) et 100 M$ en seed (septembre 2025).
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://techcrunch.com/2026/04/16/upscale-ai-in-talks-to-raise-at-2b-valuation-says-report/" target="_blank" rel="noopener">
+            TechCrunch — Upscale AI in talks to raise at $2B valuation
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-number">05</div>
+      <div class="card-body">
+        <span class="card-tag product">Produit</span>
+        <h2>OpenAI prépare un modèle entreprise haute valeur, nom de code « Spud »</h2>
+        <p>
+          OpenAI a confirmé le 16 avril 2026 le développement d'un nouveau modèle orienté utilisateurs professionnels, dont le nom de code interne est <em>Spud</em>. Décrit par la société comme son « modèle le plus performant à ce jour », il vise à améliorer le raisonnement, la compréhension des intentions et la fiabilité en production pour les équipes entreprise, face à la pression croissante d'Anthropic sur ce segment.
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://www.columbian.com/news/2026/apr/16/chatgpt-maker-openai-shifts-its-focus-to-business-users-amid-anthropic-pressure/" target="_blank" rel="noopener">
+            The Columbian — OpenAI shifts its focus to business users amid Anthropic pressure
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-number">06</div>
+      <div class="card-body">
+        <span class="card-tag research">Recherche</span>
+        <h2>Google dévoile TurboQuant à l'ICLR 2026 pour réduire l'empreinte mémoire des LLM</h2>
+        <p>
+          L'équipe de recherche de Google a présenté à l'ICLR 2026 un algorithme nommé TurboQuant, conçu pour réduire significativement la consommation mémoire liée au cache KV dans les grands modèles de langage. La méthode combine deux techniques — PolarQuant (rotation vectorielle) et Quantized Johnson-Lindenstrauss (compression) — et s'applique sans ré-entraînement du modèle de base.
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://www.devflokers.com/blog/ai-news-last-24-hours-april-2026-model-releases-breakthroughs" target="_blank" rel="noopener">
+            DevFlokers — AI News Last 24 Hours: April 2026
+          </a>
+        </p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-number">07</div>
+      <div class="card-body">
+        <span class="card-tag research">Recherche</span>
+        <h2>Sakana AI Scientist v2 : un article généré par IA accepté en peer-review et publié dans Nature</h2>
+        <p>
+          Sakana AI a confirmé que son système <em>AI Scientist v2</em> a produit de manière autonome un article de recherche accepté par des examinateurs humains lors d'un atelier ICLR, dont la méthodologie a ensuite été publiée dans <em>Nature</em> en mars 2026. C'est la première fois qu'un pipeline IA entièrement autonome franchit le seuil de la révision par les pairs dans une revue scientifique de premier plan.
+        </p>
+        <p class="card-source">
+          Source :
+          <a href="https://www.devflokers.com/blog/new-ai-papers-arxiv-last-24-hours-april-2026" target="_blank" rel="noopener">
+            DevFlokers — New AI Research Papers &amp; Breakthroughs (April 2026)
+          </a>
+        </p>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <p>
+    <strong>Harington Intelligence</strong> &nbsp;·&nbsp; Veille tech/IA du 17 avril 2026
+    &nbsp;·&nbsp; Toutes les informations sont issues de sources publiques vérifiables à la date de publication.
+  </p>
+</footer>
+
+</body>
+</html>
