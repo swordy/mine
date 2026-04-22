@@ -1,0 +1,331 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille tech/IA — 22 avril 2026</title>
+    <style>
+        :root {
+            --primary: #0F1B2D;
+            --accent: #2563EB;
+            --accent-light: #EFF6FF;
+            --text: #1E293B;
+            --text-muted: #64748B;
+            --border: #E2E8F0;
+            --bg: #F8FAFC;
+            --white: #FFFFFF;
+            --tag-bg: #DBEAFE;
+            --tag-text: #1D4ED8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg);
+            color: var(--text);
+            line-height: 1.6;
+        }
+
+        header {
+            background: var(--primary);
+            color: white;
+            padding: 2.5rem 2rem;
+        }
+
+        .header-inner {
+            max-width: 860px;
+            margin: 0 auto;
+        }
+
+        .brand {
+            font-size: 0.72rem;
+            font-weight: 600;
+            letter-spacing: 0.18em;
+            text-transform: uppercase;
+            color: #94A3B8;
+            margin-bottom: 0.75rem;
+        }
+
+        h1 {
+            font-size: 1.75rem;
+            font-weight: 700;
+            color: #FFFFFF;
+            margin-bottom: 0.4rem;
+        }
+
+        .date-line {
+            font-size: 0.875rem;
+            color: #94A3B8;
+        }
+
+        main {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+
+        .intro {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 2rem;
+            padding-bottom: 1.5rem;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .news-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 1.25rem;
+        }
+
+        .news-card {
+            background: var(--white);
+            border: 1px solid var(--border);
+            border-radius: 8px;
+            padding: 1.5rem;
+            transition: box-shadow 0.15s ease;
+        }
+
+        .news-card:hover {
+            box-shadow: 0 4px 14px rgba(0, 0, 0, 0.06);
+        }
+
+        .card-header {
+            display: flex;
+            align-items: flex-start;
+            gap: 1rem;
+            margin-bottom: 0.75rem;
+        }
+
+        .card-number {
+            font-size: 0.72rem;
+            font-weight: 700;
+            color: var(--accent);
+            background: var(--accent-light);
+            width: 1.75rem;
+            height: 1.75rem;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+            margin-top: 0.1rem;
+        }
+
+        .card-meta {
+            flex: 1;
+        }
+
+        .card-tag {
+            display: inline-block;
+            font-size: 0.65rem;
+            font-weight: 600;
+            text-transform: uppercase;
+            letter-spacing: 0.09em;
+            background: var(--tag-bg);
+            color: var(--tag-text);
+            padding: 0.15rem 0.5rem;
+            border-radius: 3px;
+            margin-bottom: 0.4rem;
+        }
+
+        .card-title {
+            font-size: 1rem;
+            font-weight: 600;
+            color: var(--text);
+            line-height: 1.4;
+        }
+
+        .card-body {
+            font-size: 0.875rem;
+            color: var(--text-muted);
+            margin-bottom: 1rem;
+            padding-left: 2.75rem;
+            line-height: 1.65;
+        }
+
+        .card-footer {
+            padding-left: 2.75rem;
+        }
+
+        .source-link {
+            display: inline-flex;
+            align-items: center;
+            gap: 0.3rem;
+            font-size: 0.8rem;
+            color: var(--accent);
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .source-link:hover {
+            text-decoration: underline;
+        }
+
+        .source-link::before {
+            content: '→';
+            font-size: 0.85rem;
+        }
+
+        footer {
+            max-width: 860px;
+            margin: 0 auto;
+            padding: 1.5rem 2rem 3rem;
+            font-size: 0.78rem;
+            color: #94A3B8;
+            border-top: 1px solid var(--border);
+            margin-top: 1rem;
+        }
+
+        @media (max-width: 600px) {
+            header { padding: 1.75rem 1.25rem; }
+            main { padding: 1.25rem; }
+            h1 { font-size: 1.4rem; }
+            .card-body { padding-left: 0; margin-top: 0.5rem; }
+            .card-footer { padding-left: 0; }
+        }
+    </style>
+</head>
+<body>
+
+    <header>
+        <div class="header-inner">
+            <div class="brand">Harington · Veille</div>
+            <h1>Veille tech/IA</h1>
+            <div class="date-line">22 avril 2026 &nbsp;·&nbsp; 7 actualités sélectionnées</div>
+        </div>
+    </header>
+
+    <main>
+        <p class="intro">
+            Sélection factuelle des actualités les plus marquantes des dernières 24 heures dans les domaines de la tech et de l'intelligence artificielle.
+        </p>
+
+        <div class="news-grid">
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">1</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Financement</span>
+                        <div class="card-title">Project Prometheus finalise une levée de 10 Mds$ à 38 Mds$ de valorisation</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    La startup d'IA physique de Jeff Bezos boucle un tour de 10 milliards de dollars avec JPMorgan et BlackRock en investisseurs principaux, portant le total levé à plus de 16 milliards en cinq mois. Basée à San Francisco, l'entreprise développe des modèles capables de comprendre les lois de la physique pour des applications industrielles et d'ingénierie.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://www.bloomberg.com/news/articles/2026-04-21/jeff-bezos-nears-10-billion-funding-round-for-ai-lab-ft-says" target="_blank" rel="noopener">Bloomberg — 21 avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">2</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Financement</span>
+                        <div class="card-title">Cursor en discussions pour lever 2 Mds$ à plus de 50 Mds$ de valorisation</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    L'éditeur de code IA Cursor (Anysphere) est en négociations avancées pour un tour de 2 milliards de dollars, co-mené par Andreessen Horowitz avec la participation attendue de Nvidia. La société affiche 2 milliards de dollars de revenus annualisés en février 2026, contre 100 millions en janvier 2025, et ce tour est décrit comme déjà sursouscrit.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://techcrunch.com/2026/04/17/sources-cursor-in-talks-to-raise-2b-at-50b-valuation-as-enterprise-growth-surges/" target="_blank" rel="noopener">TechCrunch — 17 avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">3</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Modèle IA</span>
+                        <div class="card-title">OpenAI lance GPT-Rosalind, un modèle spécialisé en sciences de la vie</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    OpenAI a mis en accès limité GPT-Rosalind, premier modèle de sa série Life Sciences, disponible dans ChatGPT, Codex et l'API pour les clients qualifiés via un programme d'accès encadré. Le modèle est optimisé pour la chimie, l'ingénierie des protéines et la génomique, combinant usage d'outils renforcé et compréhension approfondie des workflows scientifiques.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://releasebot.io/updates/openai" target="_blank" rel="noopener">OpenAI Release Notes — avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">4</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Partenariat</span>
+                        <div class="card-title">NVIDIA et Adobe lancent des agents IA pour la création de contenu d'entreprise</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    Annoncée à l'Adobe Summit, la collaboration intègre l'Agent Toolkit de NVIDIA et ses modèles Nemotron dans les produits Adobe pour automatiser la création de contenu, l'édition et la prise de décision en production créative. Les agents sont conçus pour fonctionner de manière autonome sur des flux de travail complets à l'échelle de l'entreprise.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://techstartups.com/2026/04/21/top-tech-news-today-april-21-2026/" target="_blank" rel="noopener">Tech Startups — 21 avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">5</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Infrastructure</span>
+                        <div class="card-title">Google présente sa prochaine génération de TPU à Google Cloud Next</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    Google a dévoilé lors de sa conférence Cloud Next de nouveaux Tensor Processing Units dédiés à l'inférence, conçus pour accélérer l'exécution des modèles d'IA entraînés à moindre coût énergétique. Ces puces s'inscrivent dans la stratégie de Google visant à réduire sa dépendance aux GPU NVIDIA pour ses charges d'inférence en production.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://techstartups.com/2026/04/21/top-tech-news-today-april-21-2026/" target="_blank" rel="noopener">Tech Startups — 21 avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">6</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Recherche</span>
+                        <div class="card-title">Nature : les scientifiques humains surpassent les meilleurs agents IA sur des tâches complexes</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    Une étude publiée dans Nature conclut que les scientifiques humains obtiennent de meilleurs résultats que les agents IA sur des tâches de recherche complexes, notamment en capacité d'exploration ouverte et d'innovation. Les auteurs notent que l'écart se réduit sur les tâches bien délimitées, et que la complémentarité humain-IA reste la configuration la plus performante.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://www.nature.com/articles/d41586-026-01199-z" target="_blank" rel="noopener">Nature — avril 2026</a>
+                </div>
+            </div>
+
+            <div class="news-card">
+                <div class="card-header">
+                    <div class="card-number">7</div>
+                    <div class="card-meta">
+                        <span class="card-tag">Rapport</span>
+                        <div class="card-title">Stanford HAI — AI Index 2026 : adoption à 53 %, transparence des modèles en recul</div>
+                    </div>
+                </div>
+                <div class="card-body">
+                    Le rapport annuel du Stanford Institute for Human-Centered AI (400+ pages) établit que l'IA générative a atteint 53 % d'adoption mondiale, un rythme de diffusion supérieur à celui d'internet ou du PC. En parallèle, le score moyen de transparence des grands modèles chute à 40 points (contre 58 l'an passé), et la capacité installée des data centers IA dépasse désormais 29,6 GW.
+                </div>
+                <div class="card-footer">
+                    <a class="source-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank" rel="noopener">Stanford HAI — 13 avril 2026</a>
+                </div>
+            </div>
+
+        </div>
+    </main>
+
+    <footer>
+        Veille produite par Claude Code &nbsp;·&nbsp; Harington &nbsp;·&nbsp; 22 avril 2026 &nbsp;·&nbsp; Sources vérifiées individuellement
+    </footer>
+
+</body>
+</html>
