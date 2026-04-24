@@ -1,0 +1,508 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 24 avril 2026 | Harington</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:   #0F1C3F;
+      --navy-2: #172548;
+      --gold:   #C9972A;
+      --gold-l: #F2C45A;
+      --light:  #F5F7FA;
+      --mid:    #E2E7EF;
+      --text:   #1A2340;
+      --muted:  #5C6A84;
+      --white:  #FFFFFF;
+      --radius: 10px;
+      --shadow: 0 2px 12px rgba(15,28,63,.10);
+    }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ── */
+    header {
+      background: var(--navy);
+      padding: 0;
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 16px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      text-decoration: none;
+    }
+
+    .brand-logo {
+      width: 44px;
+      height: 44px;
+      background: var(--gold);
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 22px;
+      font-weight: 800;
+      color: var(--navy);
+      letter-spacing: -1px;
+      flex-shrink: 0;
+    }
+
+    .brand-name {
+      font-size: 20px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.3px;
+    }
+
+    .brand-tagline {
+      font-size: 11px;
+      color: var(--gold-l);
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      margin-top: 2px;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-meta .label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: var(--gold-l);
+      margin-bottom: 4px;
+    }
+
+    .header-meta .date {
+      font-size: 15px;
+      font-weight: 600;
+      color: var(--white);
+    }
+
+    /* ── HERO TITLE ── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-2) 0%, #1C3060 100%);
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 32px;
+    }
+
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 800;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .hero h1 span {
+      color: var(--gold-l);
+    }
+
+    .hero .subtitle {
+      font-size: 14px;
+      color: #A8B8D8;
+      max-width: 580px;
+    }
+
+    /* ── MAIN ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    .section-label {
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1.8px;
+      color: var(--muted);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--mid);
+    }
+
+    /* ── CARDS ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      border: 1px solid var(--mid);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 6px 1fr;
+    }
+
+    .card-accent {
+      background: var(--gold);
+    }
+
+    .card-accent.blue  { background: #2563EB; }
+    .card-accent.teal  { background: #0D9488; }
+    .card-accent.violet{ background: #7C3AED; }
+    .card-accent.slate { background: #475569; }
+    .card-accent.green { background: #16A34A; }
+    .card-accent.red   { background: #DC2626; }
+
+    .card-body {
+      padding: 20px 22px 18px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 12px;
+      margin-bottom: 10px;
+    }
+
+    .card-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      background: var(--navy);
+      color: var(--white);
+      border-radius: 50%;
+      font-size: 11px;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 2px;
+    }
+
+    .card-tag {
+      flex-shrink: 0;
+      font-size: 10px;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      color: var(--muted);
+      border: 1px solid var(--mid);
+      border-radius: 4px;
+      padding: 2px 7px;
+      white-space: nowrap;
+    }
+
+    .card-title {
+      flex: 1;
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 13.5px;
+      color: #334155;
+      line-height: 1.65;
+      margin-bottom: 14px;
+      padding-left: 38px;
+    }
+
+    .card-footer {
+      padding-left: 38px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: var(--muted);
+    }
+
+    .card-dot {
+      width: 3px;
+      height: 3px;
+      background: var(--mid);
+      border-radius: 50%;
+    }
+
+    .card-link {
+      font-size: 11px;
+      color: var(--gold);
+      text-decoration: none;
+      font-weight: 600;
+      letter-spacing: 0.2px;
+    }
+
+    .card-link:hover {
+      text-decoration: underline;
+    }
+
+    /* ── FOOTER ── */
+    footer {
+      background: var(--navy);
+      color: #A8B8D8;
+    }
+
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+      font-size: 12px;
+    }
+
+    .footer-inner a { color: var(--gold-l); text-decoration: none; }
+    .footer-inner a:hover { text-decoration: underline; }
+
+    .footer-disclaimer {
+      font-size: 11px;
+      color: #6B7E9F;
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 24px 24px;
+    }
+
+    @media (max-width: 600px) {
+      .hero h1 { font-size: 20px; }
+      .header-meta { text-align: left; }
+      .card-summary, .card-footer { padding-left: 0; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- ═══════════════════════════════════════════ HEADER -->
+<header>
+  <div class="header-inner">
+    <a class="brand" href="#">
+      <div class="brand-logo">H</div>
+      <div>
+        <div class="brand-name">Harington</div>
+        <div class="brand-tagline">Intelligence &amp; Stratégie</div>
+      </div>
+    </a>
+    <div class="header-meta">
+      <div class="label">Veille quotidienne</div>
+      <div class="date">24 avril 2026</div>
+    </div>
+  </div>
+</header>
+
+<!-- ═══════════════════════════════════════════ HERO -->
+<div class="hero">
+  <div class="hero-inner">
+    <h1># Veille tech/IA — <span>24 avril 2026</span></h1>
+    <p class="subtitle">
+      Sélection des 7 actualités les plus marquantes des dernières 48 heures
+      dans le domaine de la technologie et de l'intelligence artificielle.
+      Sources vérifiées — faits uniquement.
+    </p>
+  </div>
+</div>
+
+<!-- ═══════════════════════════════════════════ MAIN -->
+<main>
+  <p class="section-label">7 actualités sélectionnées</p>
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-accent"></div><!-- gold = modèles/recherche -->
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">1</div>
+          <div class="card-title">Sony AI publie « Project Ace » dans Nature : un robot bat des joueurs professionnels de tennis de table</div>
+          <span class="card-tag">Robotique</span>
+        </div>
+        <p class="card-summary">
+          Le système autonome Ace de Sony AI a remporté des matchs contre des joueurs de niveau élite et professionnel lors de rencontres disputées sous règlement officiel — une première pour un robot dans un sport physique courant. Il embarque neuf caméras APS (Sony IMX273) placées hors du terrain et un système de contrôle basé sur du renforcement sans modèle, localisant la balle en 3D à 200 Hz avec 10,2 ms de latence moyenne. L'étude est publiée en couverture de <em>Nature</em> le 23 avril 2026.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">23 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://ai.sony/news/sony-ai-announces-breakthrough-research-in-real-world-artificial-intelligence-and-robotics" target="_blank">→ Sony AI</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://www.nature.com/articles/s41586-026-10338-5" target="_blank">→ Nature</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-accent blue"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">2</div>
+          <div class="card-title">ICLR 2026 : 19 797 soumissions — record absolu, ouverture à Rio de Janeiro</div>
+          <span class="card-tag">Conférence</span>
+        </div>
+        <p class="card-summary">
+          La conférence internationale ICLR 2026 ouvre ses portes aujourd'hui à Rio de Janeiro (24-27 avril) avec 19 797 soumissions valides, soit +70 % par rapport à ICLR 2025 (11 672). Les modèles de fondation et les LLM représentent plus de 20 % de toutes les soumissions ; plus de 70 % des papiers en alignement et sécurité impliquent également des LLM, témoignant d'un basculement de la recherche vers les applications et la gouvernance plutôt que la construction de modèles.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">24 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://iclr.cc" target="_blank">→ iclr.cc</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://forum.cspaper.org/topic/169/iclr-2026-submission-storm-19-797-papers-new-review-rules-and-the-age-of-ai-convergence" target="_blank">→ CSPaper Forum</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-accent teal"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">3</div>
+          <div class="card-title">Google Cloud Next 2026 : deux puces TPU 8 nouvelle génération et fonds de 750 M$</div>
+          <span class="card-tag">Infrastructure</span>
+        </div>
+        <p class="card-summary">
+          Lors de Google Cloud Next 2026 (Las Vegas), Google a dévoilé deux puces TPU de huitième génération à architectures distinctes : le <strong>TPU 8t</strong>, optimisé pour l'entraînement (121 exaFLOPS FP4 par superpod de 9 600 puces), et le <strong>TPU 8i</strong>, conçu pour l'inférence agentique à faible latence (80 % meilleure performance/dollar qu'Ironwood). Un fonds de 750 millions de dollars a également été annoncé pour accompagner l'adoption de l'IA agentique en entreprise.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">22 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://blog.google/innovation-and-ai/infrastructure-and-cloud/google-cloud/eighth-generation-tpu-agentic-era/" target="_blank">→ Google Blog</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://www.bloomberg.com/news/articles/2026-04-22/google-cloud-releases-new-tpu-chip-lineup-in-bid-to-speed-up-ai" target="_blank">→ Bloomberg</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-accent violet"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">4</div>
+          <div class="card-title">Anthropic étend son contrat de calcul TPU avec Broadcom et Google à 3,5 gigawatts</div>
+          <span class="card-tag">Infra / Financement</span>
+        </div>
+        <p class="card-summary">
+          Anthropic a finalisé un accord d'accès à 3,5 gigawatts de puissance de calcul via des TPUv7 Ironwood produits en coentreprise par Broadcom et Alphabet, avec une mise en service prévue à partir de 2027. Le run rate annuel d'Anthropic dépasse désormais 30 milliards de dollars, contre 9 milliards fin 2025. Broadcom prévoit de tirer 21 milliards de dollars de revenus IA d'Anthropic en 2026 et 42 milliards en 2027.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">7–22 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://techcrunch.com/2026/04/07/anthropic-compute-deal-google-broadcom-tpus/" target="_blank">→ TechCrunch</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://www.anthropic.com/news/google-broadcom-partnership-compute" target="_blank">→ Anthropic</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="card-accent green"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">5</div>
+          <div class="card-title">NVIDIA lance Nemotron 3 Super : modèle open source 120 Md de paramètres, contexte 1 million de tokens</div>
+          <span class="card-tag">Modèles</span>
+        </div>
+        <p class="card-summary">
+          NVIDIA a publié <strong>Nemotron 3 Super</strong>, un modèle hybride Mamba-Transformer à architecture Mixture-of-Experts (12B paramètres actifs, 120B totaux) en open source. Il supporte une fenêtre de contexte jusqu'à 1 million de tokens, affiche un débit 2,2× supérieur à des modèles de taille comparable et arrive en tête des benchmarks agentiques parmi les modèles open weight. Le modèle a été pré-entraîné sur 25 000 milliards de tokens.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">3 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://developer.nvidia.com/blog/introducing-nemotron-3-super-an-open-hybrid-mamba-transformer-moe-for-agentic-reasoning/" target="_blank">→ NVIDIA Blog</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://huggingface.co/nvidia/NVIDIA-Nemotron-3-Super-120B-A12B-FP8" target="_blank">→ Hugging Face</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="card-accent slate"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">6</div>
+          <div class="card-title">Stanford AI Index 2026 : l'écart États-Unis / Chine réduit à 2,7 %, la frontière reste « irrégulière »</div>
+          <span class="card-tag">Rapport</span>
+        </div>
+        <p class="card-summary">
+          Le 9e rapport annuel de Stanford HAI (avril 2026) documente une accélération des capacités : les performances sur SWE-bench Verified sont passées de 60 % à quasi 100 % en un an, et plusieurs modèles leaders dépassent les humains sur des questions de niveau doctorat. L'écart de performance entre les meilleurs modèles américains et chinois sur les benchmarks frontière s'est réduit à seulement 2,7 %. Le rapport pointe toutefois une « frontière irrégulière » : les mêmes modèles qui réussissent des problèmes olympiques mathématiques lisent correctement une horloge analogique seulement 50 % du temps.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">Avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank">→ Stanford HAI</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://spectrum.ieee.org/state-of-ai-index-2026" target="_blank">→ IEEE Spectrum</a>
+        </div>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="card-accent red"></div>
+      <div class="card-body">
+        <div class="card-header">
+          <div class="card-num">7</div>
+          <div class="card-title">Une IA découvre de nouvelles lois physiques dans un plasma poussiéreux (PNAS / Emory University)</div>
+          <span class="card-tag">Recherche</span>
+        </div>
+        <p class="card-summary">
+          Des chercheurs d'Emory University ont entraîné un réseau de neurones sur des données expérimentales limitées de plasma poussiéreux (quatrième état de la matière) pour identifier des forces non-réciproques inédites avec une précision de 99 %. Les résultats, publiés dans les <em>PNAS</em>, renversent des hypothèses établies de longue date : la relation entre taille des particules et charge est plus complexe que supposée, et dépend de la densité et de la température du plasma.
+        </p>
+        <div class="card-footer">
+          <span class="card-date">22 avril 2026</span>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://www.pnas.org/doi/10.1073/pnas.2505725122" target="_blank">→ PNAS</a>
+          <span class="card-dot"></span>
+          <a class="card-link" href="https://www.sciencedaily.com/releases/2026/04/260422044635.htm" target="_blank">→ ScienceDaily</a>
+        </div>
+      </div>
+    </article>
+
+  </div><!-- /news-grid -->
+</main>
+
+<!-- ═══════════════════════════════════════════ FOOTER -->
+<footer>
+  <div class="footer-inner">
+    <div>
+      <strong style="color:#fff">Harington</strong> — Veille tech &amp; IA
+    </div>
+    <div>
+      Produit le 24 avril 2026 · <a href="mailto:smeddeb@harington.fr">smeddeb@harington.fr</a>
+    </div>
+  </div>
+  <p class="footer-disclaimer">
+    Ce bulletin est produit à partir de sources publiques vérifiées. Les informations non corroborées par une source primaire ont été écartées.
+  </p>
+</footer>
+
+</body>
+</html>
