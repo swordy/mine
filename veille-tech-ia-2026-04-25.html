@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 25 avril 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>25 avril 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">DeepSeek publie V4-Pro et V4-Flash en open source</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open Source</span>
+        <p class="news-date">24 avril 2026</p>
+        <p class="news-summary">
+          La startup chinoise DeepSeek a mis en ligne deux nouveaux modèles : DeepSeek-V4-Pro
+          (1 600 milliards de paramètres, fenêtre de contexte de 1 million de tokens) et V4-Flash,
+          une variante plus compacte et économique. Selon DeepSeek, V4-Pro surpasse tous les
+          modèles open source concurrents sur les benchmarks de mathématiques et de programmation,
+          et ne serait devancé que par Gemini 3.1-Pro de Google en connaissance générale.
+          Huawei a confirmé simultanément que ses puces Ascend sont désormais compatibles avec V4.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/24/deepseek-v4-llm-preview-open-source-ai-competition-china.html" target="_blank">CNBC — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">OpenAI rend GPT-5.5 disponible dans l'API</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · API</span>
+        <p class="news-date">23–24 avril 2026</p>
+        <p class="news-summary">
+          OpenAI a annoncé GPT-5.5 le 23 avril et l'a rendu accessible via l'API le 24 avril,
+          en même temps que son déploiement auprès des abonnés payants ChatGPT Plus, Pro,
+          Business et Enterprise. Le modèle apporte des améliorations ciblées en programmation,
+          utilisation d'outils informatiques et capacités de recherche approfondie. OpenAI le
+          positionne comme une étape vers un « super-app » IA intégrant Codex et ChatGPT.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/23/openai-chatgpt-gpt-5-5-ai-model-superapp/" target="_blank">TechCrunch — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Cognition AI (Devin) en discussions pour une valorisation de 25 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA Coding</span>
+        <p class="news-date">23 avril 2026</p>
+        <p class="news-summary">
+          Cognition AI, créateur de l'agent de programmation Devin, est en pourparlers pour lever
+          plusieurs centaines de millions de dollars à une valorisation de 25 milliards, soit plus
+          du double de sa dernière valorisation de 10,2 milliards établie lors d'un tour de 400 M$
+          en septembre 2025 mené par Founders Fund. Les négociations sont en cours et les termes
+          définitifs restent à fixer.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-04-23/ai-coding-firm-cognition-in-funding-talks-at-25-billion-value" target="_blank">Bloomberg — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Tesla triple son budget IA à 25 milliards et révèle une acquisition discrète de 2 milliards</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IA · Robotique</span>
+        <p class="news-date">23–24 avril 2026</p>
+        <p class="news-summary">
+          À l'occasion de la publication de ses résultats T1 2026, Tesla a annoncé un plan de
+          dépenses supérieur à 25 milliards de dollars pour l'exercice, soit près du triple des
+          8,5 milliards de 2025, ciblant ses activités robotaxi, robots Optimus et IA embarquée.
+          La société a par ailleurs révélé discrètement, dans son dépôt 10-Q, l'acquisition d'une
+          entreprise de hardware IA non nommée pour un montant pouvant atteindre 2 milliards de
+          dollars en actions.
+        </p>
+        <p class="news-source">Source : <a href="https://electrek.co/2026/04/23/tesla-tsla-quietly-discloses-2-billion-ai-hardware-acquisition-10q/" target="_blank">Electrek — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">SpaceX négocie l'acquisition de l'assistant de code Cursor pour 60 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">M&amp;A · IA Coding</span>
+        <p class="news-date">21–22 avril 2026</p>
+        <p class="news-summary">
+          SpaceX a annoncé avoir sécurisé une option stratégique pour acquérir Cursor, assistant
+          de programmation IA développé par Anysphere, pour un montant de 60 milliards de dollars.
+          Un accord de partenariat de 10 milliards s'applique si l'acquisition ne se concrétise
+          pas. Cette opération, si elle aboutit, constituerait la plus grande acquisition d'une
+          entreprise d'IA coding à ce jour.
+        </p>
+        <p class="news-source">Source : <a href="https://www.fool.com/investing/2026/04/22/before-the-ipo-spacex-just-set-up-a-60-billion-dea/" target="_blank">The Motley Fool — 22 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Stanford AI Index 2026 : l'écart de performance USA–Chine s'est réduit à 2,7 %</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Rapport</span>
+        <p class="news-date">Publié en avril 2026</p>
+        <p class="news-summary">
+          Le rapport annuel Stanford AI Index 2026 documente un resserrement spectaculaire de
+          l'écart entre les meilleurs modèles américains et chinois : 2,7 points de pourcentage
+          en avril 2026, contre 17 à 31 points en 2023, malgré un investissement privé américain
+          23 fois supérieur (286 milliards de dollars contre 12,4 milliards). Le benchmark
+          SWE-bench Verified est passé de 60 % à près de 100 % en un an, et la sécurité est
+          désormais identifiée comme le principal frein à l'adoption de l'IA en entreprise.
+        </p>
+        <p class="news-source">Source : <a href="https://hai.stanford.edu/ai-index/2026-ai-index-report" target="_blank">Stanford HAI — Rapport 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Anthropic déploie Claude Mythos Preview via Project Glasswing en accès limité</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Cybersécurité</span>
+        <p class="news-date">7–8 avril 2026</p>
+        <p class="news-summary">
+          Anthropic a publié Claude Mythos Preview, un modèle aux capacités de cybersécurité
+          avancées, sans le rendre disponible au grand public. Dans le cadre du Project Glasswing,
+          plus de 50 organisations (éditeurs de logiciels critiques, mainteneurs open source) ont
+          reçu 100 millions de dollars de crédits d'utilisation pour renforcer la sécurité de
+          leurs bases de code. Le modèle aurait permis d'identifier des milliers de vulnérabilités
+          zero-day dans les principaux systèmes d'exploitation et navigateurs.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/glasswing" target="_blank">Anthropic — Project Glasswing</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 25 avril 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
