@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 26 avril 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>26 avril 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 48 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 48 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">DeepSeek publie V4-Pro et V4-Flash en open source sous licence MIT</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open Source</span>
+        <p class="news-date">24 avril 2026</p>
+        <p class="news-summary">
+          DeepSeek a mis en ligne deux nouveaux modèles en accès libre : V4-Pro (1 600 milliards de paramètres,
+          49 milliards activés) et V4-Flash (284 milliards de paramètres, 13 milliards activés), tous deux
+          supportant une fenêtre de contexte d'un million de tokens. Les deux modèles sont disponibles
+          immédiatement via l'API DeepSeek et sur Hugging Face sous licence MIT, et intègrent une
+          architecture d'attention hybride réduisant de 73 % les FLOPs d'inférence par rapport à V3.2.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-04-24/deepseek-unveils-newest-flagship-a-year-after-ai-breakthrough" target="_blank">Bloomberg — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">OpenAI déploie GPT-5.5 avec capacités d'agents et computer use renforcées</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">23 avril 2026</p>
+        <p class="news-summary">
+          OpenAI a commencé le déploiement de GPT-5.5 auprès des abonnés payants de ChatGPT et de Codex
+          le 23 avril, en mettant en avant des améliorations sur le coding agentique, le computer use
+          et les tâches de knowledge work. La mise à jour s'accompagne du lancement des workspace agents,
+          un outil no-code permettant aux équipes de construire des assistants IA partagés, gratuit
+          jusqu'au 6 mai avant passage à une tarification à l'usage.
+        </p>
+        <p class="news-source">Source : <a href="https://releasebot.io/updates/openai" target="_blank">OpenAI Release Notes via Releasebot — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">SpaceX négocie le rachat de Cursor pour 60 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Acquisition · IA Coding</span>
+        <p class="news-date">21–22 avril 2026</p>
+        <p class="news-summary">
+          SpaceX a annoncé un accord lui donnant l'option de racheter le développeur d'outils
+          de code IA Cursor (Anysphere) pour 60 milliards de dollars d'ici fin 2026, ou de verser
+          10 milliards pour une collaboration sur l'IA de coding et de knowledge work utilisant
+          le supercalculateur Colossus. Cet accord a interrompu une levée de fonds de 2 milliards
+          de dollars en cours, co-menée par Andreessen Horowitz, Thrive Capital et Nvidia, qui
+          valorisait la startup à 50 milliards.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/21/spacex-is-working-with-cursor-and-has-an-option-to-buy-the-startup-for-60-billion/" target="_blank">TechCrunch — 21 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Google Cloud Next 2026 : deux puces TPU de 8e génération spécialisées entraînement / inférence</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Puces IA</span>
+        <p class="news-date">22 avril 2026</p>
+        <p class="news-summary">
+          Google a présenté au Google Cloud Next 2026 deux nouvelles puces d'accélération IA :
+          le TPU 8t, optimisé pour l'entraînement de grands modèles (jusqu'à 2,7× les performances
+          par dollar de la génération précédente), et le TPU 8i, conçu pour l'inférence à faible
+          latence (80 % d'amélioration du coût par requête sur les modèles MoE frontier). Les deux
+          puces affichent 2× les performances par watt par rapport à la génération Ironwood et seront
+          disponibles en disponibilité générale dans le courant de l'année.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/22/google-cloud-next-new-tpu-ai-chips-compete-with-nvidia/" target="_blank">TechCrunch — 22 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">MIT Technology Review identifie 10 tendances IA structurantes pour 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Analyse</span>
+        <p class="news-date">21 avril 2026</p>
+        <p class="news-summary">
+          La MIT Technology Review a publié son panorama annuel de l'IA, soulignant notamment
+          l'émergence des systèmes multi-agents capables de mener des recherches scientifiques
+          de manière autonome, ainsi que les premiers cas d'agents IA co-auteurs de travaux
+          acceptés en revues à comité de lecture. L'article note que les modèles frontier
+          atteignent désormais un niveau comparable à celui d'experts humains sur les benchmarks
+          de niveau doctoral en sciences.
+        </p>
+        <p class="news-source">Source : <a href="https://www.technologyreview.com/2026/04/21/1135643/10-ai-artificial-intelligence-trends-technologies-research-2026/" target="_blank">MIT Technology Review — 21 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">T1 2026 : le financement VC mondial atteint 300 milliards de dollars, l'IA représente 80 %</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Financement · Marché</span>
+        <p class="news-date">Rapport publié début avril 2026</p>
+        <p class="news-summary">
+          Selon le rapport trimestriel de Crunchbase, 300 milliards de dollars ont été investis dans
+          6 000 startups au cours du premier trimestre 2026, soit un record absolu. Quatre des cinq
+          plus grosses levées de fonds de l'histoire ont été bouclées ce trimestre : OpenAI (122 Md$),
+          Anthropic (30 Md$), xAI (20 Md$) et Waymo (16 Md$) représentent à eux seuls 65 % du total.
+          L'IA concentre 242 milliards de dollars, soit 80 % du financement mondial de la période.
+        </p>
+        <p class="news-source">Source : <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/" target="_blank">Crunchbase News — T1 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Une approche neuro-symbolique réduit la consommation énergétique de l'IA par un facteur 100</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Efficacité</span>
+        <p class="news-date">Avril 2026</p>
+        <p class="news-summary">
+          Des chercheurs ont présenté une architecture combinant réseaux de neurones et raisonnement
+          symbolique qui divise par 100 la consommation d'énergie de systèmes d'IA pour la robotique,
+          tout en améliorant la précision selon ScienceDaily. La méthode remplace le recours à la
+          force brute par un raisonnement logique plus ciblé, réduisant le nombre de calculs
+          nécessaires à la prise de décision dans des environnements dynamiques.
+        </p>
+        <p class="news-source">Source : <a href="https://www.sciencedaily.com/releases/2026/04/260405003952.htm" target="_blank">ScienceDaily — Avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 26 avril 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
