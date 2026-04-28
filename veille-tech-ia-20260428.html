@@ -1,0 +1,342 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 28 avril 2026 | Harington</title>
+  <style>
+    /* ── Tokens ── */
+    :root {
+      --black:    #0a0a0a;
+      --white:    #ffffff;
+      --grey-50:  #f7f7f7;
+      --grey-100: #efefef;
+      --grey-300: #c4c4c4;
+      --grey-500: #8a8a8a;
+      --grey-700: #3d3d3d;
+      --accent:   #c8a96e;          /* or Harington */
+      --accent-dk:#9e7d4a;
+      --font-sans: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+      --font-mono: 'Courier New', Courier, monospace;
+      --radius:   4px;
+      --max-w:    760px;
+    }
+
+    /* ── Reset ── */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { font-size: 16px; -webkit-font-smoothing: antialiased; }
+    body {
+      font-family: var(--font-sans);
+      background: var(--grey-50);
+      color: var(--black);
+      line-height: 1.6;
+    }
+    a { color: var(--accent-dk); text-decoration: none; }
+    a:hover { text-decoration: underline; }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      padding: 32px 24px 28px;
+      text-align: center;
+    }
+    .logo {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      margin-bottom: 20px;
+    }
+    .logo-mark {
+      width: 32px; height: 32px;
+      background: var(--accent);
+      border-radius: 2px;
+    }
+    .logo-text {
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+    .header-title {
+      font-size: clamp(22px, 4vw, 30px);
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: -0.01em;
+      margin-bottom: 6px;
+    }
+    .header-date {
+      font-size: 13px;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--grey-300);
+      font-family: var(--font-mono);
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    /* ── Intro ── */
+    .intro {
+      border-left: 3px solid var(--accent);
+      padding: 12px 16px;
+      margin-bottom: 48px;
+      background: var(--white);
+      font-size: 14px;
+      color: var(--grey-700);
+      line-height: 1.7;
+    }
+
+    /* ── News cards ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .card {
+      background: var(--white);
+      border: 1px solid var(--grey-100);
+      border-radius: var(--radius);
+      overflow: hidden;
+      transition: box-shadow 0.15s ease;
+    }
+    .card:hover {
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      padding: 20px 20px 0;
+    }
+    .card-number {
+      flex-shrink: 0;
+      width: 28px;
+      height: 28px;
+      background: var(--black);
+      color: var(--accent);
+      font-family: var(--font-mono);
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.05em;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 2px;
+      margin-top: 2px;
+    }
+    .card-title {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--black);
+      line-height: 1.35;
+      flex: 1;
+    }
+    .card-body {
+      padding: 12px 20px 0 64px;
+    }
+    .card-summary {
+      font-size: 14px;
+      color: var(--grey-700);
+      line-height: 1.7;
+    }
+    .card-meta {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 14px 20px;
+      margin-top: 14px;
+      border-top: 1px solid var(--grey-100);
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-family: var(--font-mono);
+      font-size: 11px;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: var(--grey-500);
+    }
+    .source-link {
+      font-size: 13px;
+      color: var(--accent-dk);
+      font-weight: 600;
+      white-space: nowrap;
+    }
+    .source-link::before { content: "↗ "; }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      text-align: center;
+      padding: 28px 24px;
+    }
+    .footer-text {
+      font-size: 12px;
+      letter-spacing: 0.07em;
+      color: var(--grey-500);
+      font-family: var(--font-mono);
+      text-transform: uppercase;
+    }
+    .footer-text strong {
+      color: var(--accent);
+      font-weight: 700;
+    }
+  </style>
+</head>
+<body>
+
+<!-- ── HEADER ── -->
+<header>
+  <div class="logo">
+    <div class="logo-mark"></div>
+    <span class="logo-text">Harington</span>
+  </div>
+  <h1 class="header-title">Veille tech / IA</h1>
+  <p class="header-date">28 avril 2026 &nbsp;·&nbsp; 7 actualités sélectionnées</p>
+</header>
+
+<!-- ── MAIN ── -->
+<main>
+  <div class="intro">
+    Sélection des actualités les plus significatives des dernières 24 à 48 heures dans les domaines de l'intelligence artificielle, des modèles de langage et de la tech. Sources primaires vérifiées — aucune spéculation incluse.
+  </div>
+
+  <div class="news-list">
+
+    <!-- 1 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">01</span>
+        <h2 class="card-title">Chine bloque le rachat de Manus par Meta pour 2 milliards de dollars</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          La Commission nationale pour le développement et la réforme (NDRC) a ordonné l'annulation de l'acquisition de la startup d'agents IA Manus par Meta, annoncée en décembre 2025. Les deux cofondateurs de Manus ont été empêchés de quitter le territoire chinois durant l'examen réglementaire, signalant que Pékin considère les talents et capacités en IA comme un actif stratégique national.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">M&amp;A · Géopolitique IA</span>
+        <a class="source-link" href="https://www.cnbc.com/2026/04/27/meta-manus-china-blocks-acquisition-ai-startup.html" target="_blank" rel="noopener">CNBC — 27 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 2 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">02</span>
+        <h2 class="card-title">DeepSeek V4 : 1,6 trillion de paramètres en open source sous licence MIT</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          DeepSeek a publié le 24 avril les poids ouverts de DeepSeek-V4-Pro (1,6 T paramètres, 49 G actifs) et DeepSeek-V4-Flash (284 G paramètres), avec une fenêtre de contexte native d'un million de tokens et une architecture Mixture-of-Experts hybride. Les modèles atteignent des performances comparables aux meilleurs modèles américains tout en réduisant de 73 % les FLOPs d'inférence par rapport à V3 dans le contexte long.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Modèle · Open source</span>
+        <a class="source-link" href="https://www.technologyreview.com/2026/04/24/1136422/why-deepseeks-v4-matters/" target="_blank" rel="noopener">MIT Technology Review — 24 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 3 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">03</span>
+        <h2 class="card-title">OpenAI lance GPT-5.5, axé sur les workflows agentiques et le code</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          OpenAI a annoncé le 23 avril GPT-5.5, disponible pour les abonnés Plus, Pro, Business et Enterprise ainsi que via l'API. Le modèle améliore notamment les performances en codage agentique, utilisation d'ordinateur et recherche scientifique préliminaire, et est présenté comme plus efficace en tokens que GPT-5.4, malgré un prix supérieur.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Modèle · LLM</span>
+        <a class="source-link" href="https://techcrunch.com/2026/04/23/openai-chatgpt-gpt-5-5-ai-model-superapp/" target="_blank" rel="noopener">TechCrunch — 23 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 4 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">04</span>
+        <h2 class="card-title">Google intègre Workspace Intelligence à l'ensemble de sa suite bureautique</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          Lors de Google Cloud Next 2026 (22 avril), Google a présenté Workspace Intelligence, un système IA alimenté par Gemini qui automatise des tâches dans Docs, Sheets, Gmail, Calendar et Drive. Dans Sheets, la saisie assistée est présentée comme neuf fois plus rapide qu'une entrée manuelle ; dans Gmail, le système propose des actions contextuelles (réponses, invitations, création de documents) à partir de l'analyse des messages entrants.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Produit · Productivité</span>
+        <a class="source-link" href="https://techcrunch.com/2026/04/22/google-updates-workspace-to-make-ai-your-new-office-intern/" target="_blank" rel="noopener">TechCrunch — 22 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 5 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">05</span>
+        <h2 class="card-title">Sereact lève 110 M$ en Série B pour son IA de robotique industrielle</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          La startup allemande Sereact (Stuttgart, fondée en 2021) a annoncé le 27 avril un tour de Série B de 110 M$ mené par Headline, avec la participation de Bullhound Capital, Daphni et Felix Capital. Les fonds serviront à déployer Cortex 2.0, le nouveau cerveau robotique de la société, et à ouvrir un premier bureau aux États-Unis à Boston ; Sereact compte plus de 200 systèmes déployés en Europe ayant réalisé plus d'un milliard de prélèvements en production.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Levée de fonds · Robotique</span>
+        <a class="source-link" href="https://www.bloomberg.com/news/articles/2026-04-27/ai-startup-sereact-raises-110-million-for-robots-that-predict-consequences" target="_blank" rel="noopener">Bloomberg — 27 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 6 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">06</span>
+        <h2 class="card-title">Blue Energy lève 380 M$ pour des réacteurs nucléaires préfabriqués destinés aux datacenters</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          Blue Energy a annoncé le 21 avril une levée de fonds de 380 M$ menée par VXI Capital pour financer ses centrales nucléaires modulaires construites en usine et livrables en 48 mois. La société cible en priorité les grands consommateurs d'électricité tels que les datacenters d'IA, et prévoit de démarrer la construction de son premier projet au Texas au troisième trimestre 2026, pour une capacité allant jusqu'à 1,5 GW.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Levée de fonds · Énergie</span>
+        <a class="source-link" href="https://techcrunch.com/2026/04/21/blue-energy-raises-380m-to-build-grid-scale-nuclear-reactors-in-shipyards/" target="_blank" rel="noopener">TechCrunch — 21 avril 2026</a>
+      </div>
+    </article>
+
+    <!-- 7 -->
+    <article class="card">
+      <div class="card-header">
+        <span class="card-number">07</span>
+        <h2 class="card-title">Nature : les meilleurs agents IA obtiennent deux fois moins que des docteurs sur des tâches scientifiques complexes</h2>
+      </div>
+      <div class="card-body">
+        <p class="card-summary">
+          Une étude publiée dans Nature (et relayée ce 28 avril) indique que les agents IA de pointe obtiennent des scores environ deux fois inférieurs à ceux de chercheurs humains (niveau doctorat) sur des tâches scientifiques complexes en plusieurs étapes. L'étude, liée au rapport AI Index 2026 de Stanford, note par ailleurs que les publications mentionnant l'IA représentent entre 6 % et 9 % des articles dans les sciences naturelles, soulignant une adoption large mais des capacités autonomes encore limitées.
+        </p>
+      </div>
+      <div class="card-meta">
+        <span class="tag">Recherche · Benchmark</span>
+        <a class="source-link" href="https://www.nature.com/articles/d41586-026-01199-z" target="_blank" rel="noopener">Nature — 28 avril 2026</a>
+      </div>
+    </article>
+
+  </div>
+</main>
+
+<!-- ── FOOTER ── -->
+<footer>
+  <p class="footer-text">
+    <strong>Harington</strong> &nbsp;·&nbsp; Veille tech/IA &nbsp;·&nbsp; 28 avril 2026
+    &nbsp;·&nbsp; Données issues de sources primaires vérifiées
+  </p>
+</footer>
+
+</body>
+</html>
