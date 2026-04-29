@@ -1,0 +1,397 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 29 avril 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>29 avril 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24–72 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 à 72 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Ineffable Intelligence lève 1,1 Md$ en seed — record européen signé David Silver</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA</span>
+        <p class="news-date">27 avril 2026</p>
+        <p class="news-summary">
+          David Silver, professeur à l'UCL et créateur d'AlphaGo chez DeepMind, a levé
+          1,1 milliard de dollars pour sa startup Ineffable Intelligence, fondée fin 2025.
+          Ce tour de table seed est le plus important jamais réalisé en Europe, valorisant l'entreprise
+          5,1 milliards de dollars. Séquoia et Lightspeed co-pilotent le tour, avec la participation
+          de Nvidia, Google et le Sovereign AI Fund britannique. La société se concentre sur
+          l'apprentissage par renforcement sans données humaines, visant à développer un
+          «&nbsp;superlearner&nbsp;» capable de découvrir des connaissances par sa propre expérience.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/27/deepmind-ineffable-intelligence-record-seed-funding-nvidia-google.html" target="_blank">CNBC — 27 avril 2026</a> · <a href="https://techcrunch.com/2026/04/27/deepminds-david-silver-just-raised-1-1b-to-build-an-ai-that-learns-without-human-data/" target="_blank">TechCrunch — 27 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Exode de chercheurs IA des grandes tech : 18,8 Md$ déjà levés par les nouvelles startups en 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Talent</span>
+        <p class="news-date">28 avril 2026</p>
+        <p class="news-summary">
+          Selon CNBC, un mouvement de départs structurel s'accélère chez Meta, Google et OpenAI :
+          des chercheurs et cadres quittent ces entreprises pour fonder leurs propres laboratoires IA,
+          attirant des financements massifs avant même d'avoir publié leur premier produit.
+          En 2026, les fonds de capital-risque ont acheminé 18,8 milliards de dollars vers des
+          startups fondées depuis le début de 2025. Parmi les exemples récents : Periodic Labs
+          (anciens d'OpenAI et DeepMind, 300 M$), Ineffable Intelligence (1,1 Md$), et Ricursive
+          Intelligence (anciens d'Anthropic, 335 M$ en deux tours). La pression vers des objectifs
+          commerciaux à court terme est citée comme principale raison des départs.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/28/meta-google-big-tech-staff-ai-labs-investors.html" target="_blank">CNBC — 28 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">OpenAI lance GPT-5.5 avec des capacités agentiques renforcées</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">23 avril 2026</p>
+        <p class="news-summary">
+          OpenAI a publié GPT-5.5 (nom de code «&nbsp;Spud&nbsp;»), désormais disponible pour les
+          abonnés ChatGPT Plus, Pro, Business et Enterprise, ainsi que via l'API. Le modèle améliore
+          les performances sur les tâches de codage, de recherche en ligne, d'analyse de données et
+          d'utilisation d'applications logicielles. OpenAI indique que GPT-5.5 utilise sensiblement
+          moins de tokens que GPT-5.4 pour accomplir les mêmes tâches Codex, tout en atteignant une
+          latence comparable. Les benchmarks communiqués incluent 82,7 % sur Terminal-Bench 2.0 et
+          51,7 % sur FrontierMath (niveaux 1–3).
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/introducing-gpt-5-5/" target="_blank">OpenAI — 23 avril 2026</a> · <a href="https://www.cnbc.com/2026/04/23/openai-announces-latest-artificial-intelligence-model.html" target="_blank">CNBC — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Meta supprime 8 000 postes et planifie des dépenses IA de 115–135 Md$ en 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Emploi</span>
+        <p class="news-date">23 avril 2026</p>
+        <p class="news-summary">
+          Meta a annoncé le licenciement de 8 000 collaborateurs, soit 10 % de ses effectifs,
+          avec une prise d'effet au 20 mai. L'entreprise renonce également à pourvoir 6 000 postes
+          ouverts. Mark Zuckerberg a justifié ces suppressions par des gains de productivité
+          induits par l'IA, affirmant que des projets nécessitant autrefois de grandes équipes
+          peuvent désormais être menés par une seule personne qualifiée. En parallèle, Meta a
+          confirmé ses objectifs de dépenses d'investissement pour 2026, entre 115 et 135 milliards
+          de dollars, soit près du double des 72,2 milliards dépensés en 2025. Microsoft a
+          également annoncé des départs volontaires la même semaine, portant à 20 000 le total
+          des suppressions de postes chez les deux groupes.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/23/meta-will-cut-10percent-of-workforce-as-it-pushes-more-into-ai.html" target="_blank">CNBC — 23 avril 2026</a> · <a href="https://www.cnn.com/2026/04/23/tech/meta-layoffs-10-percent-staff-ai" target="_blank">CNN — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">T1 2026 : record mondial de financements VC à 300 Md$, porté par l'IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Capital-risque · Marché</span>
+        <p class="news-date">Fin avril 2026</p>
+        <p class="news-summary">
+          Selon Crunchbase, le premier trimestre 2026 est le plus important jamais enregistré
+          pour le capital-risque mondial, avec environ 297 milliards de dollars investis.
+          Quatre des cinq plus grands tours de financement VC de l'histoire ont été conclus ce
+          trimestre : OpenAI (122 Md$), Anthropic (30 Md$), xAI (20 Md$) et Waymo (16 Md$)
+          représentent à eux seuls 188 milliards de dollars. La robotique humanoïde est identifiée
+          comme la catégorie émergente la plus dynamique, avec des projections de plus de
+          20 milliards de dollars levés sur l'année.
+        </p>
+        <p class="news-source">Source : <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/" target="_blank">Crunchbase — Avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Stanford AI Index 2026 : adoption à 88 % en entreprise, transparence des modèles en recul</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Rapport</span>
+        <p class="news-date">Avril 2026</p>
+        <p class="news-summary">
+          L'Institut HAI de Stanford a publié son rapport annuel AI Index 2026. Parmi les
+          données clés : l'adoption organisationnelle des outils IA atteint 88 %, et 4 étudiants
+          universitaires sur 5 utilisent désormais l'IA générative. Les investissements privés
+          américains en IA ont atteint 285,9 milliards de dollars en 2025, soit 23 fois le
+          niveau chinois. Le rapport relève également une dégradation notable de la transparence :
+          le Foundation Model Transparency Index est passé de 58 à 40 points en moyenne, les
+          grands labos divulguant de moins en moins d'informations sur leurs données
+          d'entraînement et leurs paramètres.
+        </p>
+        <p class="news-source">Source : <a href="https://hai.stanford.edu/news/inside-the-ai-index-12-takeaways-from-the-2026-report" target="_blank">Stanford HAI — Avril 2026</a> · <a href="https://spectrum.ieee.org/state-of-ai-index-2026" target="_blank">IEEE Spectrum — Avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">MIT présente EnergAIzer : optimisation en temps réel de l'allocation des ressources de data centers IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Infrastructure</span>
+        <p class="news-date">29 avril 2026</p>
+        <p class="news-summary">
+          Des chercheurs du MIT ont publié la méthode EnergAIzer, conçue pour permettre aux
+          opérateurs de data centers IA d'allouer leurs ressources de calcul de façon plus
+          efficiente. La méthode génère des recommandations fiables en quelques secondes,
+          contre plusieurs heures pour les approches existantes, et vise à réduire le gaspillage
+          énergétique dans les infrastructures dédiées à l'entraînement et à l'inférence de
+          modèles. Cette publication intervient dans un contexte de forte pression sur la
+          consommation électrique des data centers IA, dont la croissance est estimée à plus
+          de 40 % par an selon l'Agence internationale de l'énergie.
+        </p>
+        <p class="news-source">Source : <a href="https://news.mit.edu/topic/artificial-intelligence2" target="_blank">MIT News — 29 avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 29 avril 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
