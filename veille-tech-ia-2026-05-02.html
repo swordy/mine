@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 2 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>2 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Apple publie un trimestre record à 111,2 Mds $ de revenus, porté par les Services</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Résultats</span>
+        <p class="news-date">30 avril 2026</p>
+        <p class="news-summary">
+          Apple a publié ses résultats du deuxième trimestre fiscal 2026, affichant 111,2 milliards
+          de dollars de revenus (+17 % sur un an) et un bénéfice net de 29,6 milliards ($2,01 par
+          action diluée). La branche Services atteint un nouveau record à 30,97 milliards, et les
+          revenus iPhone bondissent de 22 % à 57,99 milliards, constituant un record pour un
+          trimestre de mars.
+        </p>
+        <p class="news-source">Source : <a href="https://www.macrumors.com/2026/04/30/apple-2q-2026-earnings/" target="_blank">MacRumors — 30 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">KKR lance Helix Digital Infrastructure avec 10 Mds $ pour bâtir l'infrastructure physique de l'IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Financement</span>
+        <p class="news-date">30 avril – 1er mai 2026</p>
+        <p class="news-summary">
+          KKR a annoncé le lancement de Helix Digital Infrastructure, une entité indépendante
+          chargée de concevoir, construire et opérer des data centers, des unités de production
+          d'énergie et des réseaux de connectivité dédiés à l'IA, avec plus de 10 milliards de
+          dollars déjà engagés. Adam Selipsky, ancien PDG d'Amazon Web Services — où il avait
+          porté le chiffre d'affaires d'AWS au-delà de 100 milliards — en assurera la direction.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/05/01/kkr-launches-10b-ai-infrastructure-startup-helix-taps-ex-aws-ceo-adam-selipsky-to-lead/" target="_blank">Tech Startups — 1er mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">SoftBank prépare l'entité Roze pour une IPO aux États-Unis à 100 Mds $ de valorisation</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">29–30 avril 2026</p>
+        <p class="news-summary">
+          SoftBank prépare une nouvelle filiale baptisée Roze, combinant actifs robotiques
+          (dont ABB Robotics, acquis en 2025) et infrastructure de data centers IA. Masayoshi
+          Son cible une valorisation d'environ 100 milliards de dollars et envisage une
+          introduction en bourse aux États-Unis dès le second semestre 2026 ; les plans restent
+          susceptibles d'évoluer selon les conditions de marché.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/29/softbank-is-creating-a-robotics-company-that-builds-data-centers-and-already-eyeing-a-100b-ipo/" target="_blank">TechCrunch — 29 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">OpenAI publie GPT-5.5, son modèle le plus avancé pour les workflows agentiques</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">23–24 avril 2026</p>
+        <p class="news-summary">
+          OpenAI a mis en ligne GPT-5.5 le 23 avril pour les abonnements payants (Plus, Pro,
+          Business, Enterprise), suivi d'un accès API le lendemain. Le modèle est présenté comme
+          plus performant en codage, utilisation d'outils et recherche autonome ; l'API est
+          facturée 5 $/million de tokens en entrée et 30 $/million en sortie, avec une fenêtre
+          de contexte d'un million de tokens.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/23/openai-announces-latest-artificial-intelligence-model.html" target="_blank">CNBC — 23 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">DeepSeek publie V4 Flash et V4 Pro en aperçu : open source, 1 million de tokens, prix agressifs</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open source</span>
+        <p class="news-date">24 avril 2026</p>
+        <p class="news-summary">
+          DeepSeek a publié en aperçu deux modèles sous licence MIT : V4-Pro (1 600 Mds de
+          paramètres totaux, 49 Mds actifs) et V4-Flash (284 Mds, 13 Mds actifs), dotés
+          chacun d'une fenêtre de contexte d'un million de tokens. V4-Pro est proposé à
+          0,145 $ pour un million de tokens en entrée pendant la période promotionnelle, soit
+          environ 7× moins cher que GPT-5.5 ou Claude Opus 4.7.
+        </p>
+        <p class="news-source">Source : <a href="https://www.aljazeera.com/economy/2026/4/24/chinas-deepseek-unveils-latest-model-a-year-after-upending-global-tech" target="_blank">Al Jazeera — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Google présente TurboQuant à ICLR 2026 : compression 6× du cache KV sans perte de qualité</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Infrastructure</span>
+        <p class="news-date">Présenté à ICLR 2026 (avril–mai 2026)</p>
+        <p class="news-summary">
+          Google Research a publié TurboQuant (arXiv 2504.19874), un algorithme de quantification
+          qui compresse le cache KV des grands modèles de langage à 3 bits via rotation orthogonale
+          et PolarQuant, réduisant la mémoire requise d'un facteur 6× sans dégradation mesurable
+          sur LongBench, Needle-in-a-Haystack et RULER. Sur GPU H100, la variante 4 bits accélère
+          le calcul d'attention jusqu'à 8× par rapport à la précision FP16.
+        </p>
+        <p class="news-source">Source : <a href="https://research.google/blog/turboquant-redefining-ai-efficiency-with-extreme-compression/" target="_blank">Google Research Blog — ICLR 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Tufts : une approche neuro-symbolique divise par 100 la consommation énergétique de l'IA en robotique</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Efficacité énergétique</span>
+        <p class="news-date">À présenter à l'ICRA 2026 (Vienne, mai 2026)</p>
+        <p class="news-summary">
+          Des chercheurs de l'université Tufts présenteront à l'ICRA 2026 une méthode hybride
+          combinant réseaux de neurones et raisonnement symbolique, qui réduit la consommation
+          énergétique des systèmes IA pour la robotique jusqu'à 100× tout en améliorant la
+          précision. L'approche ne nécessite pas de réentraînement des modèles neuronaux existants
+          et vise à rendre les robots embarqués viables sans GPU haute consommation.
+        </p>
+        <p class="news-source">Source : <a href="https://www.sciencedaily.com/releases/2026/04/260405003952.htm" target="_blank">ScienceDaily — avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 2 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
