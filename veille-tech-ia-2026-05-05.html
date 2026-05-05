@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 5 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>5 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Mistral lance Medium 3.5 et des agents de code distants sous Vibe</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">2–3 mai 2026</p>
+        <p class="news-summary">
+          Mistral AI a publié Medium 3.5, un modèle dense de 128 milliards de paramètres avec
+          une fenêtre de contexte de 256 000 tokens, capable de traiter instructions, raisonnement
+          et code dans un seul ensemble de poids. Le modèle obtient 77,6 % sur le benchmark
+          SWE-Bench Verified et Mistral l'accompagne d'agents de code distants — les « Vibe Remote
+          Agents » — permettant d'exécuter des tâches de développement sur infrastructure cloud
+          distribuée. Le modèle est disponible via API à 1,50 $ par million de tokens en entrée et
+          7,50 $ en sortie, avec auto-hébergement possible sur quatre GPU.
+        </p>
+        <p class="news-source">Source : <a href="https://www.marktechpost.com/2026/05/02/mistral-ai-launches-remote-agents-in-vibe-and-mistral-medium-3-5-with-77-6-swe-bench-verified-score/" target="_blank">MarkTechPost — 2 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Le Pentagone signe des accords IA avec huit grandes entreprises tech</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Politique · IA</span>
+        <p class="news-date">1er mai 2026</p>
+        <p class="news-summary">
+          Le Département américain de la Défense a conclu des accords avec OpenAI, Google,
+          Microsoft, Nvidia, Amazon Web Services, Oracle, Reflection et SpaceX pour déployer leurs
+          modèles d'IA sur des réseaux classifiés de niveau Impact Level 6 et 7, avec pour objectif
+          déclaré l'amélioration de la synthèse de données et de la prise de décision des forces
+          armées. Anthropic a été écarté après avoir refusé une clause autorisant tout usage
+          « légalement permis », au motif que celle-ci pourrait couvrir des systèmes d'armes
+          autonomes ou une surveillance de masse.
+        </p>
+        <p class="news-source">Source : <a href="https://www.washingtonpost.com/technology/2026/05/01/pentagon-ai-deals-microsoft-amazon-google-classified-military/" target="_blank">The Washington Post — 1er mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Anthropic ouvre Claude Security en bêta publique pour les clients Enterprise</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Sécurité</span>
+        <p class="news-date">2 mai 2026</p>
+        <p class="news-summary">
+          Claude Security, l'outil d'analyse de vulnérabilités de code d'Anthropic, passe du
+          statut de préversion à la bêta publique pour les abonnés Claude Enterprise. Il utilise
+          Claude Opus 4.7 pour mener des analyses multi-agents en parallèle sur l'ensemble d'une
+          base de code, à la manière d'un auditeur humain, avec validation croisée des résultats
+          pour limiter les faux positifs. L'outil se positionne directement face aux offres de
+          cybersécurité par IA de Snyk et GitHub Advanced Security.
+        </p>
+        <p class="news-source">Source : <a href="https://www.jls42.org/en/news/ia-actualites-02-may-2026" target="_blank">JLS42 — 2 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Anthropic connecte Claude aux outils créatifs professionnels</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Intégrations</span>
+        <p class="news-date">Début mai 2026</p>
+        <p class="news-summary">
+          Anthropic déploie une suite de connecteurs natifs qui intègrent Claude directement dans
+          des logiciels créatifs largement adoptés : Blender, Autodesk Fusion, Adobe Creative Cloud,
+          Ableton, Splice et Affinity by Canva. Ces connecteurs permettent d'interroger Claude
+          sans quitter l'application ni copier-coller du contexte, et s'inscrivent dans la
+          stratégie d'Anthropic visant à rendre Claude disponible à l'intérieur des flux de travail
+          professionnels plutôt qu'en interface séparée.
+        </p>
+        <p class="news-source">Source : <a href="https://www.testingcatalog.com/anthropic-rolls-out-claude-connectors-for-creative-platforms/" target="_blank">Testing Catalog — mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Parallel Web Systems lève 100 M$ en Série B, valorisée 2 Mds$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Infrastructure IA</span>
+        <p class="news-date">29 avril 2026</p>
+        <p class="news-summary">
+          Parallel Web Systems, fondée par l'ancien PDG de Twitter Parag Agrawal, a bouclé une
+          Série B de 100 millions de dollars menée par Sequoia, à une valorisation de 2 milliards
+          de dollars — soit cinq mois après une Série A à 740 millions de valorisation. La startup
+          construit une infrastructure web (API de recherche et de navigation) spécifiquement
+          conçue pour les agents IA, et compte déjà plus de 100 000 développeurs parmi ses
+          utilisateurs, dont des clients comme Clay, Harvey et Notion. Le financement total atteint
+          230 millions de dollars.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/29/parallel-web-systems-hits-2b-valuation-five-months-after-its-last-big-raise/" target="_blank">TechCrunch — 29 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">OpenAI révise son partenariat avec Microsoft et ouvre ses API à tous les clouds</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Partenariat</span>
+        <p class="news-date">27 avril 2026</p>
+        <p class="news-summary">
+          OpenAI et Microsoft ont annoncé une refonte de leur accord commercial : OpenAI peut
+          désormais plafonner les reversements de revenus à Microsoft et proposer l'ensemble de
+          ses produits via n'importe quel fournisseur cloud, y compris Amazon Web Services et
+          Google Cloud. Ce rééquilibrage met fin à l'exclusivité de facto dont bénéficiait
+          Microsoft sur l'infrastructure Azure, et ouvre la voie à des accords directs d'OpenAI
+          avec d'autres hyperscalers.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/04/27/openai-microsoft-partnership-revenue-cap.html" target="_blank">CNBC — 27 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Rogo lève 160 M$ en Série D pour l'automatisation des flux financiers par IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Fintech IA</span>
+        <p class="news-date">Mai 2026</p>
+        <p class="news-summary">
+          Rogo, startup spécialisée dans l'automatisation des processus financiers (facturation,
+          recouvrement, paiements) par intelligence artificielle, a annoncé une Série D de
+          160 millions de dollars menée par WaterBridge Ventures et March Capital. Ce financement
+          est destiné à l'expansion internationale du produit et au développement de nouvelles
+          verticales dans les secteurs réglementés. La levée intervient dans un contexte où
+          l'investissement en IA dépasse, selon Crunchbase, 300 milliards de dollars sur le seul
+          premier trimestre 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/" target="_blank">Crunchbase — mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 5 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
