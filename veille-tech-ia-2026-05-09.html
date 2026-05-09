@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 9 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>9 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24–48 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 à 48 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Google, Microsoft et xAI acceptent d'être évalués par le gouvernement américain avant publication de leurs modèles</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Régulation · IA</span>
+        <p class="news-date">8 mai 2026</p>
+        <p class="news-summary">
+          Le Centre américain pour les standards et l'innovation en IA (CAISI, rattaché au NIST)
+          a annoncé des accords avec Google DeepMind, Microsoft et xAI permettant aux agences
+          fédérales d'évaluer leurs modèles frontière avant leur mise à disposition publique.
+          Ces accords s'inscrivent dans le cadre du décret exécutif sur la sécurité de l'IA signé
+          en début d'année, et font suite à des partenariats similaires conclus dès 2024 avec
+          OpenAI et Anthropic, désormais renégociés.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/05/ai-oversight-trump-google-microsoft-xai.html" target="_blank">CNBC — 5 mai 2026</a> · <a href="https://www.euronews.com/next/2026/05/08/tech-giants-agree-to-us-government-ai-testing" target="_blank">Euronews — 8 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">DeepSeek envisage sa première levée externe à une valorisation de 50 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA chinoise</span>
+        <p class="news-date">7 mai 2026</p>
+        <p class="news-summary">
+          Selon plusieurs sources, le laboratoire chinois DeepSeek serait en discussions préliminaires
+          pour lever entre 3 et 4 milliards de dollars auprès d'investisseurs externes, une première
+          depuis sa création. La valorisation envisagée s'établirait autour de 50 milliards de dollars,
+          portée par le succès mondial de sa famille de modèles V4 et par la progression de son
+          activité API. Le financement servirait principalement à renforcer les capacités de calcul
+          et la politique salariale.
+        </p>
+        <p class="news-source">Source : <a href="https://www.servicesmobiles.fr/deepseek-prepare-une-levee-geante-a-50-milliards-de-dollars-111931" target="_blank">ServicesMobiles — 7 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Sierra lève 950 millions de dollars à une valorisation de 15,8 milliards</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Agents IA</span>
+        <p class="news-date">4 mai 2026</p>
+        <p class="news-summary">
+          La startup d'agents IA Sierra, cofondée par Bret Taylor (ex-président du conseil d'OpenAI)
+          et Clay Bavor (ex-Google), a bouclé un tour de Série E de 950 millions de dollars mené par
+          Tiger Global et GV. La société, qui génère 150 millions de dollars de revenus annuels récurrents
+          et a été adoptée par près de la moitié des entreprises du Fortune 50, se positionne comme
+          plateforme standard pour les agents IA dans le service client.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/" target="_blank">TechCrunch — 4 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Anthropic signe un accord avec SpaceX pour accéder au data center Colossus 1</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · IA</span>
+        <p class="news-date">6 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a conclu un accord avec SpaceX pour utiliser la puissance de calcul du data center
+          Colossus 1, situé à Memphis (Tennessee), qui héberge plus de 220 000 processeurs Nvidia.
+          Cet accord intervient dans un contexte tendu : Anthropic avait été écarté d'un contrat
+          Pentagone incluant SpaceX, en raison des exigences de sécurité imposées par Anthropic
+          pour les usages militaires de l'IA.
+        </p>
+        <p class="news-source">Source : <a href="https://www.aljazeera.com/economy/2026/5/6/spacex-backs-anthropic-with-data-centre-deal-amidst-musks-openai-lawsuit" target="_blank">Al Jazeera — 6 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">DeepSeek V4 : modèle open-source de 1,6 billion de paramètres sous licence MIT</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open source</span>
+        <p class="news-date">24 avril 2026 · analyses publiées début mai</p>
+        <p class="news-summary">
+          DeepSeek a publié les poids de V4-Pro (1,6 billion de paramètres, 49 milliards activés)
+          et V4-Flash (284 milliards, 13 milliards activés) sous licence MIT, avec une fenêtre de
+          contexte d'un million de tokens. Pour un contexte de cette taille, V4-Pro ne consomme
+          que 27 % de la puissance de calcul requise par V3.2, tout en réduisant l'utilisation
+          mémoire à 10 %, grâce à un mécanisme d'attention hybride combinant Compressed Sparse
+          Attention et Heavily Compressed Attention.
+        </p>
+        <p class="news-source">Source : <a href="https://www.technologyreview.com/2026/04/24/1136422/why-deepseeks-v4-matters/" target="_blank">MIT Technology Review — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Microsoft et OpenAI mettent fin à leur accord cloud exclusif</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Partenariat · Infrastructure</span>
+        <p class="news-date">27 avril 2026</p>
+        <p class="news-summary">
+          Microsoft et OpenAI ont annoncé une restructuration de leur partenariat : OpenAI peut
+          désormais déployer ses produits sur d'autres fournisseurs cloud (Amazon AWS, Google Cloud),
+          mettant fin à l'exclusivité Azure en vigueur depuis 2019. Microsoft conserve son statut de
+          partenaire principal et ses droits de licence non exclusifs sur la propriété intellectuelle
+          d'OpenAI jusqu'en 2032, les paiements de partage de revenus étant plafonnés jusqu'en 2030.
+        </p>
+        <p class="news-source">Source : <a href="https://blogs.microsoft.com/blog/2026/04/27/the-next-phase-of-the-microsoft-openai-partnership/" target="_blank">Microsoft Blog — 27 avril 2026</a> · <a href="https://www.cnbc.com/2026/04/27/openai-microsoft-partnership-revenue-cap.html" target="_blank">CNBC — 27 avril 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Google s'engage à investir jusqu'à 40 milliards de dollars dans Anthropic</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Investissement · IA</span>
+        <p class="news-date">24 avril 2026</p>
+        <p class="news-summary">
+          Google a confirmé un premier versement de 10 milliards de dollars dans Anthropic à une
+          valorisation de 350 milliards, assorti d'une option d'aller jusqu'à 40 milliards en
+          fonction d'objectifs de performance. L'accord inclut la mise à disposition de 5 gigawatts
+          de capacité de calcul via Google Cloud, en complément d'un accord similaire conclu avec
+          Amazon (jusqu'à 20 milliards de dollars). Anthropic s'engage en contrepartie à dépenser
+          100 milliards de dollars en compute auprès d'AWS.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/" target="_blank">TechCrunch — 24 avril 2026</a> · <a href="https://www.bloomberg.com/news/articles/2026-04-24/google-plans-to-invest-up-to-40-billion-in-anthropic" target="_blank">Bloomberg — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 9 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
