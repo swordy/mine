@@ -1,0 +1,317 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 11 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --h-navy:    #0d1b2a;
+      --h-blue:    #1b4f72;
+      --h-accent:  #2e86de;
+      --h-light:   #f4f6f8;
+      --h-border:  #dde3ea;
+      --h-text:    #1c2b3a;
+      --h-muted:   #6b7f91;
+      --h-white:   #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--h-light);
+      color: var(--h-text);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--h-navy);
+      color: var(--h-white);
+      padding: 0 2rem;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 2.2rem 0 2rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+    .brand {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--h-accent);
+    }
+    header h1 {
+      font-size: 1.65rem;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+      color: var(--h-white);
+    }
+    .meta {
+      font-size: 0.82rem;
+      color: var(--h-muted);
+      margin-top: 0.2rem;
+    }
+    .header-rule {
+      border: none;
+      border-top: 1px solid rgba(255,255,255,0.1);
+      margin: 1.4rem 0 0;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 860px;
+      margin: 2.5rem auto;
+      padding: 0 2rem;
+    }
+
+    /* ── News card ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.2rem;
+    }
+
+    .news-card {
+      background: var(--h-white);
+      border: 1px solid var(--h-border);
+      border-radius: 8px;
+      padding: 1.6rem 1.8rem;
+      display: grid;
+      grid-template-columns: auto 1fr;
+      gap: 0 1.4rem;
+      align-items: start;
+      transition: box-shadow 0.15s;
+    }
+    .news-card:hover {
+      box-shadow: 0 4px 16px rgba(13,27,42,0.08);
+    }
+
+    .card-number {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--h-accent);
+      min-width: 2rem;
+      padding-top: 0.15rem;
+      line-height: 1;
+    }
+
+    .card-body {}
+
+    .card-tag {
+      display: inline-block;
+      font-size: 0.67rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--h-blue);
+      background: #e8f0fb;
+      padding: 0.15rem 0.55rem;
+      border-radius: 3px;
+      margin-bottom: 0.55rem;
+    }
+
+    .card-title {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--h-navy);
+      margin-bottom: 0.6rem;
+      line-height: 1.3;
+    }
+
+    .card-summary {
+      font-size: 0.9rem;
+      color: var(--h-text);
+      margin-bottom: 1rem;
+    }
+
+    .card-source {
+      font-size: 0.78rem;
+    }
+    .card-source a {
+      color: var(--h-accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-source a:hover {
+      text-decoration: underline;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--h-navy);
+      color: var(--h-muted);
+      text-align: center;
+      font-size: 0.78rem;
+      padding: 1.8rem 2rem;
+      margin-top: 3rem;
+    }
+    footer strong {
+      color: var(--h-white);
+    }
+
+    @media (max-width: 560px) {
+      .news-card { grid-template-columns: 1fr; }
+      .card-number { margin-bottom: 0.3rem; }
+      header h1 { font-size: 1.3rem; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <span class="brand">Harington · Intelligence Tech &amp; IA</span>
+    <h1>Veille tech/IA — 11 mai 2026</h1>
+    <p class="meta">7 actualités marquantes des dernières 24&nbsp;h · Synthèse factuelle</p>
+  </div>
+  <hr class="header-rule" />
+</header>
+
+<main>
+  <ol class="news-list" style="list-style:none;">
+
+    <!-- 1 -->
+    <li class="news-card">
+      <span class="card-number">01</span>
+      <div class="card-body">
+        <span class="card-tag">Modèle IA</span>
+        <h2 class="card-title">OpenAI déploie GPT-5.5 Instant comme nouveau modèle par défaut de ChatGPT</h2>
+        <p class="card-summary">
+          OpenAI a remplacé GPT-5.3 Instant par GPT-5.5 Instant comme modèle par défaut pour tous les utilisateurs de ChatGPT, avec une réduction annoncée de 52,5&nbsp;% des affirmations hallucinées sur des sujets à enjeux (médecine, droit, finance) et des réponses 30&nbsp;% plus concises. Le modèle intègre également de nouvelles fonctions de mémoire contextuelle, permettant aux réponses d'être personnalisées à partir de l'historique des conversations et des fichiers connectés.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://openai.com/index/gpt-5-5-instant/" target="_blank" rel="noopener">OpenAI</a>
+          &nbsp;·&nbsp;
+          <a href="https://techcrunch.com/2026/05/05/openai-releases-gpt-5-5-instant-a-new-default-model-for-chatgpt/" target="_blank" rel="noopener">TechCrunch</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 2 -->
+    <li class="news-card">
+      <span class="card-number">02</span>
+      <div class="card-body">
+        <span class="card-tag">Levée de fonds</span>
+        <h2 class="card-title">Sierra (agents IA entreprise) lève 950&nbsp;M$ à une valorisation de 15,8&nbsp;Mds$</h2>
+        <p class="card-summary">
+          Sierra, la startup d'agents IA pour l'expérience client cofondée par Bret Taylor (président d'OpenAI, ex-co-CEO de Salesforce), a annoncé un tour de table de 950&nbsp;millions de dollars mené par Tiger Global et GV, huit mois seulement après avoir levé 350&nbsp;M$ à une valorisation de 10&nbsp;Mds$. L'entreprise revendique 150&nbsp;M$ d'ARR et compte plus de 40&nbsp;% des entreprises du Fortune&nbsp;50 parmi ses clients, dont Prudential et Cigna.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/" target="_blank" rel="noopener">TechCrunch</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.cnbc.com/2026/05/04/bret-taylor-sierra-fundraise-openai.html" target="_blank" rel="noopener">CNBC</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 3 -->
+    <li class="news-card">
+      <span class="card-number">03</span>
+      <div class="card-body">
+        <span class="card-tag">Levée de fonds</span>
+        <h2 class="card-title">Isomorphic Labs (IA pour la découverte de médicaments) en passe de lever plus de 2&nbsp;Mds$</h2>
+        <p class="card-summary">
+          Isomorphic Labs, spin-off de Google DeepMind spécialisée dans la conception de molécules par IA, est en discussions avancées pour lever plus de 2&nbsp;milliards de dollars, avec Thrive Capital comme lead investor et une participation d'Alphabet. Ce tour de table fait suite à une Série A de 600&nbsp;M$ et intervient alors que le PDG Demis Hassabis a reporté les premiers essais cliniques de fin 2025 à fin 2026.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://www.bloomberg.com/news/articles/2026-05-08/google-s-isomorphic-labs-to-raise-over-2-billion-in-new-funding" target="_blank" rel="noopener">Bloomberg</a>
+          &nbsp;·&nbsp;
+          <a href="https://siliconangle.com/2026/05/08/alphabets-isomorphic-labs-reportedly-raising-2b-medical-research-ai/" target="_blank" rel="noopener">SiliconAngle</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 4 -->
+    <li class="news-card">
+      <span class="card-number">04</span>
+      <div class="card-body">
+        <span class="card-tag">Release produit</span>
+        <h2 class="card-title">NVIDIA lance Ising, une famille de modèles IA open source pour l'informatique quantique</h2>
+        <p class="card-summary">
+          NVIDIA a publié Ising, la première famille de modèles d'IA open source dédiée à la correction d'erreurs et à la calibration des processeurs quantiques, affichant des performances jusqu'à 2,5× plus rapides et 3× plus précises que les approches traditionnelles. La famille comprend un modèle vision-langage de 35&nbsp;Md de paramètres (Ising Calibration) et un framework CNN 3D pour la correction d'erreurs en temps réel (Ising Decoding), déjà adoptés par des institutions comme Fermilab et Harvard.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://nvidianews.nvidia.com/news/nvidia-launches-ising-the-worlds-first-open-ai-models-to-accelerate-the-path-to-useful-quantum-computers" target="_blank" rel="noopener">NVIDIA Newsroom</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.tomshardware.com/tech-industry/artificial-intelligence/nvidia-releases-ising-open-ai-models" target="_blank" rel="noopener">Tom's Hardware</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 5 -->
+    <li class="news-card">
+      <span class="card-number">05</span>
+      <div class="card-body">
+        <span class="card-tag">Événement</span>
+        <h2 class="card-title">Google programme « The Android Show » pour le 12 mai, avant Google I/O 2026</h2>
+        <p class="card-summary">
+          Google a annoncé la tenue de « The Android Show&nbsp;: I/O Edition » le 12 mai 2026, un événement dédié à Android diffusé en livestream une semaine avant Google I/O (19-20 mai). Des annonces sur Android&nbsp;17, les lunettes XR, une éventuelle fusion Android-ChromeOS et des mises à jour Gemini sont attendues selon plusieurs sources.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://9to5google.com/2026/05/05/android-show-i-o-2026/" target="_blank" rel="noopener">9to5Google</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.androidauthority.com/the-android-show-2026-google-io-3663492/" target="_blank" rel="noopener">Android Authority</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 6 -->
+    <li class="news-card">
+      <span class="card-number">06</span>
+      <div class="card-body">
+        <span class="card-tag">Sécurité / Régulation</span>
+        <h2 class="card-title">Microsoft, Google et xAI autorisent le gouvernement américain à tester leurs modèles avant lancement</h2>
+        <p class="card-summary">
+          Microsoft, Google et xAI ont conclu un accord avec le Center for AI Standards and Innovation (NIST / Département du Commerce) permettant à des équipes fédérales d'évaluer des versions précommerciales de leurs modèles d'IA pour détecter d'éventuels risques pour la sécurité nationale. Cet accord vise à réduire les risques cybersécurité liés aux modèles frontier avant leur déploiement public.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://www.cnn.com/2026/05/05/tech/microsoft-google-xai-government-test-ai-models" target="_blank" rel="noopener">CNN Business</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.aljazeera.com/economy/2026/5/5/microsoft-google-xai-give-us-access-to-ai-models-for-security-testing" target="_blank" rel="noopener">Al Jazeera</a>
+        </span>
+      </div>
+    </li>
+
+    <!-- 7 -->
+    <li class="news-card">
+      <span class="card-number">07</span>
+      <div class="card-body">
+        <span class="card-tag">Marché du travail</span>
+        <h2 class="card-title">L'IA est citée comme première cause de licenciements pour le deuxième mois consécutif</h2>
+        <p class="card-summary">
+          Selon une analyse publiée ce mois-ci, l'intelligence artificielle est désormais la raison la plus fréquemment invoquée par les entreprises pour justifier des suppressions de postes aux États-Unis, pour le deuxième mois d'affilée. Cloudflare a notamment annoncé la suppression de plus de 1&nbsp;100 emplois (environ 20&nbsp;% de ses effectifs), citant une hausse de 600&nbsp;% en trois mois de l'utilisation interne de l'IA, bien que les analystes soulignent que l'IA automatise davantage des tâches que des postes entiers.
+        </p>
+        <span class="card-source">
+          Source&nbsp;:
+          <a href="https://finance.yahoo.com/sectors/technology/articles/layoffs-accelerate-may-2026-firms-040430218.html" target="_blank" rel="noopener">Yahoo Finance</a>
+          &nbsp;·&nbsp;
+          <a href="https://www.cnn.com/2026/05/10/tech/ai-taking-jobs" target="_blank" rel="noopener">CNN Business</a>
+        </span>
+      </div>
+    </li>
+
+  </ol>
+</main>
+
+<footer>
+  <p>
+    <strong>Harington</strong> · Intelligence Tech &amp; IA &nbsp;|&nbsp;
+    Veille du 11 mai 2026 &nbsp;|&nbsp;
+    Document à usage interne — sources publiques uniquement
+  </p>
+</footer>
+
+</body>
+</html>
