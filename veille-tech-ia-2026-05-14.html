@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 14 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>14 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anduril lève 5 milliards de dollars en Série H et double sa valorisation à 61 Md$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Défense</span>
+        <p class="news-date">13 mai 2026</p>
+        <p class="news-summary">
+          La société de technologie de défense Anduril Industries a annoncé mercredi une Série H de
+          5 milliards de dollars, menée par Thrive Capital et Andreessen Horowitz, qui porte sa
+          valorisation à 61 milliards — le double de la valorisation atteinte lors de sa précédente
+          levée de 2,5 milliards il y a moins d'un an. La société, qui a doublé son chiffre d'affaires
+          en 2025 pour atteindre 2,2 milliards, prévoit d'utiliser les fonds pour étendre ses capacités
+          de fabrication et accélérer le développement de systèmes de défense autonomes intégrant l'IA.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/13/anduril-raises-5b-doubles-valuation-to-61b/" target="_blank">TechCrunch — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Cisco : résultats T3 2026 tirés par les commandes IA, réduction de moins de 4 000 postes</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Infrastructure IA</span>
+        <p class="news-date">13–14 mai 2026</p>
+        <p class="news-summary">
+          Cisco a publié mercredi des résultats du 3e trimestre fiscal 2026 dépassant les prévisions
+          de Wall Street, ses actions progressant de 17 % en après-bourse, grâce à une envolée des
+          commandes liées à l'infrastructure IA. En parallèle, le PDG Chuck Robbins a annoncé la
+          suppression de moins de 4 000 postes (moins de 5 % des effectifs mondiaux), une vague de
+          restructuration débutant le 14 mai, destinée à réaligner les ressources humaines vers les
+          activités portées par l'intelligence artificielle.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/13/cisco-csco-q3-earnings-report-2026.html" target="_blank">CNBC — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Google en discussions avancées avec SpaceX pour déployer des data centers en orbite</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure</span>
+        <p class="news-date">13 mai 2026</p>
+        <p class="news-summary">
+          Google mènerait des pourparlers avancés avec SpaceX en vue de lancer des data centers en
+          orbite terrestre basse, une infrastructure que SpaceX positionne comme l'option de calcul
+          IA la moins coûteuse dans les années à venir. L'initiative s'inscrit dans la préparation
+          de l'introduction en bourse de SpaceX, attendue à une valorisation de 1 750 milliards de
+          dollars, et dans la course des hyperscalers pour sécuriser des capacités de calcul massives
+          dédiées à l'entraînement et à l'inférence de grands modèles.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/05/13/top-tech-news-today-may-13-2026/" target="_blank">TechStartups — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Wispr Flow en passe de lever 260 M$ à une valorisation de 2 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Voix IA</span>
+        <p class="news-date">12 mai 2026</p>
+        <p class="news-summary">
+          Wispr, la startup derrière l'outil de dictée vocale IA Wispr Flow — utilisé par des
+          employés de Nvidia et Amazon — est en discussions pour lever environ 260 millions de
+          dollars dans un tour mené par Menlo Ventures. Si les termes sont confirmés, la valorisation
+          de la société passerait de 700 millions de dollars (novembre 2025) à environ 2 milliards.
+          Les négociations ne sont pas finalisées et les conditions pourraient encore évoluer.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-05-12/ai-dictation-startup-wispr-in-funding-talks-at-2-billion-value" target="_blank">Bloomberg — 12 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Google accélère l'intégration de Gemini dans Android avant la refonte IA d'Apple</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Mobile</span>
+        <p class="news-date">12 mai 2026</p>
+        <p class="news-summary">
+          Google est en train de reconstruire des parties d'Android autour de Gemini Intelligence,
+          pour permettre à l'assistant de comprendre le contexte affiché à l'écran et d'effectuer
+          des tâches inter-applications de manière agentique, sans que l'utilisateur n'ait à switcher
+          manuellement entre les apps. Cette refonte s'accélère en amont du Google I/O et en réponse
+          directe à la refonte IA d'Apple, attendue dans les prochains mois.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/12/google-races-put-gemini-at-center-of-android-before-apples-ai-reboot.html" target="_blank">CNBC — 12 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">OpenAI ouvre son modèle cybersécurité à l'UE ; Anthropic maintient les restrictions sur Mythos</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Sécurité · Réglementation</span>
+        <p class="news-date">11 mai 2026</p>
+        <p class="news-summary">
+          OpenAI a accepté de donner à l'Union européenne l'accès à GPT-5.5-Cyber pour des usages
+          défensifs, dans le cadre de discussions réglementaires en cours. Anthropic continue en
+          revanche de restreindre l'accès à Claude Mythos, son modèle identifié comme capable de
+          découvrir et d'exploiter de manière autonome des vulnérabilités zero-day dans les systèmes
+          d'exploitation et navigateurs majeurs, dont l'accès reste limité au programme Glasswing
+          regroupant une douzaine de partenaires industriels.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/11/openai-eu-cyber-model-anthropic-mythos-gpt.html" target="_blank">CNBC — 11 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">DeepSeek V4 Pro disponible en preview open source — 1,6 billion de paramètres, 1 M tokens de contexte</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open Source</span>
+        <p class="news-date">En preview depuis le 24 avril 2026</p>
+        <p class="news-summary">
+          DeepSeek a mis en preview open source son modèle V4-Pro (architecture MoE à 1,6 trillion
+          de paramètres, dont 49 milliards activés par inférence) et V4-Flash (284 milliards de
+          paramètres), les deux variantes supportant une fenêtre de contexte d'un million de tokens.
+          V4-Pro nécessite 27 % des FLOPs d'inférence de DeepSeek-V3.2 sur des contextes longs
+          et 10 % du cache KV, grâce à un mécanisme d'attention hybride combinant attention
+          parcimonieuse compressée et attention fortement compressée.
+        </p>
+        <p class="news-source">Source : <a href="https://api-docs.deepseek.com/news/news260424" target="_blank">DeepSeek API Docs — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 14 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
