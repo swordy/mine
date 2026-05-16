@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 16 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>16 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Claude Platform disponible en général sur AWS</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Cloud</span>
+        <p class="news-date">15 mai 2026</p>
+        <p class="news-summary">
+          Anthropic annonce la disponibilité générale de sa Claude Platform sur Amazon Web Services,
+          permettant aux clients AWS d'accéder aux fonctionnalités complètes de la plateforme avec
+          authentification, facturation et engagement de dépenses AWS natifs. L'offre intègre des
+          agents gérés, l'exécution de code, des outils web, des skills, le prompt caching et
+          l'accès aux derniers modèles Claude directement depuis l'écosystème AWS.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news" target="_blank">Anthropic News — 15 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Anthropic et la Fondation Gates s'associent pour 200 M$ sur quatre ans</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Partenariat · Santé mondiale</span>
+        <p class="news-date">13–14 mai 2026</p>
+        <p class="news-summary">
+          Anthropic et la Bill &amp; Melinda Gates Foundation ont annoncé un partenariat de quatre ans
+          portant sur 200 millions de dollars en subventions, crédits d'utilisation de Claude et
+          soutien technique. Les ressources seront dirigées vers la santé mondiale (vaccins, maladies
+          négligées, données de santé publique), l'éducation (tutorat K-12, alphabétisation en
+          Afrique subsaharienne et en Inde) et la mobilité économique pour les petits agriculteurs.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/gates-foundation-partnership" target="_blank">Anthropic — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">PwC étend son alliance avec Anthropic pour intégrer Claude à l'ensemble de ses activités</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Partenariat · Entreprise</span>
+        <p class="news-date">14 mai 2026</p>
+        <p class="news-summary">
+          PricewaterhouseCoopers a élargi son accord de collaboration avec Anthropic pour déployer
+          Claude plus profondément dans ses activités technologiques, d'exécution de transactions
+          et de transformation d'entreprise. Ce partenariat marque une étape supplémentaire dans
+          l'adoption des grands modèles de langage au sein des cabinets de conseil et d'audit de
+          premier rang mondial.
+        </p>
+        <p class="news-source">Source : <a href="https://www.internationalaccountingbulletin.com/news/pwc-anthropic-expand-alliance/" target="_blank">International Accounting Bulletin — 14 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Android Show I/O 2026 : Google dévoile Gemini Intelligence, Android 17 et les Googlebooks</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Mobile</span>
+        <p class="news-date">12–13 mai 2026</p>
+        <p class="news-summary">
+          Lors de l'Android Show édition I/O 2026, Google a présenté Gemini Intelligence, une
+          couche d'intelligence générative intégrée nativement à Android, capable d'agir en agent
+          à travers les applications, le web et le système. La conférence a également introduit
+          Android 17, reconfigurant l'OS comme un « système d'intelligence », et une nouvelle
+          catégorie d'ordinateurs portables propulsés par Gemini baptisée Googlebook, produits par
+          Acer, ASUS, Dell, HP et Lenovo pour une sortie à l'automne 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://blog.google/products-and-platforms/platforms/android/android-show-io-edition-2026/" target="_blank">Google Blog — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Anthropic lance Claude for Small Business avec des workflows préconfigurés</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · PME</span>
+        <p class="news-date">13 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a lancé Claude for Small Business, une offre intégrant Claude à des outils
+          comme QuickBooks, PayPal, HubSpot, Canva, DocuSign, Google Workspace et Microsoft 365.
+          Le produit propose 15 workflows agentiques préconfigurés couvrant la finance, les
+          opérations, les ventes, le marketing, les RH et la relation client, conçus à partir des
+          retours de dirigeants de PME sur leurs tâches les plus chronophages.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/claude-for-small-business" target="_blank">Anthropic — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Recursive Superintelligence sort du stealth avec 650 M$ pour développer une IA auto-améliorante</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Recherche</span>
+        <p class="news-date">13–14 mai 2026</p>
+        <p class="news-summary">
+          La startup londonienne Recursive Superintelligence, fondée par Richard Socher (ex-Salesforce AI)
+          et Yuandong Tian (ex-directeur de Meta FAIR), est sortie du stealth avec 650 millions de
+          dollars levés à une valorisation de 4,65 milliards, dans un tour mené par GV et Greycroft
+          avec la participation d'AMD Ventures et NVIDIA. L'entreprise, qui compte plus de 25
+          chercheurs à San Francisco et Londres, vise à construire des systèmes d'IA capables
+          d'identifier et de corriger leurs propres faiblesses sans intervention humaine.
+        </p>
+        <p class="news-source">Source : <a href="https://thenextweb.com/news/recursive-superintelligence-self-improving-ai-funding" target="_blank">The Next Web — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">OpenAI déploie GPT-5.5 Instant comme nouveau modèle par défaut de ChatGPT</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">5 mai 2026</p>
+        <p class="news-summary">
+          OpenAI a remplacé GPT-5.3 Instant par GPT-5.5 Instant comme modèle par défaut de
+          ChatGPT et comme <code>chat-latest</code> dans l'API. Selon la société, le nouveau modèle
+          produit 52,5 % d'affirmations hallucinées en moins que son prédécesseur sur des sujets
+          sensibles (médecine, droit, finance), et obtient 81,2 % sur le benchmark AIME 2025
+          contre 65,4 % pour GPT-5.3 Instant. OpenAI a également publié trois nouveaux modèles
+          vocaux temps réel dans l'API : GPT-Realtime-2, GPT-Realtime-Translate et
+          GPT-Realtime-Whisper.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/gpt-5-5-instant/" target="_blank">OpenAI — 5 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 16 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
