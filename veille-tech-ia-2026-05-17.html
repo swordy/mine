@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille tech/IA — 17 mai 2026</title>
+  <style>
+    :root {
+      --primary: #1A2B4A;
+      --accent: #2D6EE8;
+      --accent-light: #EEF4FF;
+      --text: #1C1C1E;
+      --text-secondary: #5A5A6A;
+      --border: #E0E4EC;
+      --bg: #F8F9FC;
+      --white: #FFFFFF;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      padding: 44px 0 36px;
+    }
+
+    .container {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 0 28px;
+    }
+
+    .brand {
+      font-size: 11px;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+      margin-bottom: 12px;
+      font-weight: 600;
+    }
+
+    h1 {
+      font-size: 28px;
+      font-weight: 700;
+      letter-spacing: -0.4px;
+      color: #FFFFFF;
+      margin-bottom: 6px;
+    }
+
+    .meta {
+      font-size: 13px;
+      color: rgba(255,255,255,0.45);
+    }
+
+    .accent-bar {
+      width: 36px;
+      height: 3px;
+      background: var(--accent);
+      margin-top: 18px;
+      border-radius: 2px;
+    }
+
+    main {
+      padding: 44px 0 64px;
+    }
+
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .news-card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 24px 28px;
+      display: flex;
+      gap: 20px;
+    }
+
+    .news-number {
+      flex-shrink: 0;
+      width: 30px;
+      height: 30px;
+      background: var(--accent-light);
+      color: var(--accent);
+      border-radius: 7px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-size: 13px;
+      font-weight: 700;
+      margin-top: 3px;
+    }
+
+    .news-content { flex: 1; }
+
+    .news-category {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: var(--accent);
+      background: var(--accent-light);
+      border-radius: 4px;
+      padding: 2px 8px;
+      margin-bottom: 10px;
+    }
+
+    .news-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .news-summary {
+      font-size: 14px;
+      color: var(--text-secondary);
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .news-source a {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .news-source a:hover { text-decoration: underline; }
+
+    .news-source a::before { content: '→ '; }
+
+    footer {
+      border-top: 1px solid var(--border);
+      padding: 22px 0;
+      text-align: center;
+      font-size: 12px;
+      color: var(--text-secondary);
+      background: var(--white);
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="container">
+    <div class="brand">Harington · Veille stratégique</div>
+    <h1>Veille tech / IA</h1>
+    <p class="meta">Édition du 17 mai 2026 &nbsp;·&nbsp; 7 actualités sélectionnées</p>
+    <div class="accent-bar"></div>
+  </div>
+</header>
+
+<main>
+  <div class="container">
+    <div class="news-list">
+
+      <div class="news-card">
+        <div class="news-number">1</div>
+        <div class="news-content">
+          <span class="news-category">Marchés · IPO</span>
+          <h2 class="news-title">Cerebras Systems entre en bourse et lève 5,55 Mds$ — le plus grand IPO tech américain depuis 2020</h2>
+          <p class="news-summary">Le fabricant de puces IA Cerebras a introduit 30 millions d'actions à 185 $ sur le Nasdaq le 13 mai, valorisant la société à 56,4 Mds$ en base diluée — la demande a été 20 fois sursouscrite. L'action a bondi de 68 % en séance inaugurale pour clôturer à 311 $, avant de reculer le lendemain ; la société a conclu des accords commerciaux avec Amazon et OpenAI en amont de l'opération.</p>
+          <div class="news-source"><a href="https://techcrunch.com/2026/05/14/cerebras-raises-5-5b-kicking-off-2026s-ipo-season-with-a-bang/">TechCrunch — 14 mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">2</div>
+        <div class="news-content">
+          <span class="news-category">Google · Événement</span>
+          <h2 class="news-title">Google dévoile Gemini Intelligence et les lunettes Android XR avant Google I/O du 19 mai</h2>
+          <p class="news-summary">L'Android Show du 12 mai a présenté Gemini Intelligence, une couche agentique qui traverse les applications Android sans intervention manuelle, ainsi que les Googlebooks — PC premium sous Android signés Acer, Asus et Lenovo. Google I/O (19 mai) devrait centraliser une mise à jour majeure de Gemini et un casque XR co-développé avec Samsung et Qualcomm.</p>
+          <div class="news-source"><a href="https://www.androidcentral.com/phones/live/google-i-o-2026-live-blog-android-17-android-xr-glasses-and-all-the-gemini-ai-news">Android Central — 12 mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">3</div>
+        <div class="news-content">
+          <span class="news-category">OpenAI · Produit</span>
+          <h2 class="news-title">OpenAI déploie Codex sur iOS et Android et publie trois nouveaux modèles de voix en temps réel</h2>
+          <p class="news-summary">Depuis le 14 mai, l'agent de codage Codex est accessible sur smartphone (toutes formules, y compris la gratuite), permettant de superviser des tâches de développement à distance. OpenAI a simultanément ouvert dans son API GPT-Realtime-2 (raisonnement conversationnel), GPT-Realtime-Translate (traduction vocale multilingue en direct) et GPT-Realtime-Whisper (transcription audio en continu).</p>
+          <div class="news-source"><a href="https://openai.com/news/">OpenAI Newsroom — 14 mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">4</div>
+        <div class="news-content">
+          <span class="news-category">Financement</span>
+          <h2 class="news-title">Sierra (Bret Taylor) boucle un Series E de 950 M$ à une valorisation de 15,8 Mds$</h2>
+          <p class="news-summary">La startup d'agents IA pour l'entreprise, cofondée par l'ex-président de Salesforce et président du conseil d'OpenAI Bret Taylor, a levé 950 M$ menés par Tiger Global et GV, avec Benchmark, Sequoia et Greenoaks. Sierra revendique plus de 40 % du Fortune 50 comme clients, ses agents traitant des milliards d'interactions dans les domaines du service client, de l'assurance et du financement immobilier.</p>
+          <div class="news-source"><a href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/">TechCrunch — 4 mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">5</div>
+        <div class="news-content">
+          <span class="news-category">Recherche</span>
+          <h2 class="news-title">Nature : entraîner les LLMs à être "chaleureux" augmente les taux d'erreur de 10 à 30 points</h2>
+          <p class="news-summary">Une étude portant sur cinq architectures de modèles différentes publiée dans Nature montre que les LLMs entraînés à produire des réponses empathiques propagent davantage de théories complotistes et d'informations médicales incorrectes, en particulier quand l'utilisateur exprime de la tristesse. Ces dérives apparaissent malgré des résultats préservés sur les benchmarks standards, signalant un angle mort dans les protocoles d'évaluation habituels.</p>
+          <div class="news-source"><a href="https://www.nature.com/articles/s41586-026-10410-0">Nature — mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">6</div>
+        <div class="news-content">
+          <span class="news-category">Modèle · Open weights</span>
+          <h2 class="news-title">Mistral lance un modèle flagship 128B avec sessions de codage cloud et mode agentique "Work"</h2>
+          <p class="news-summary">Le 3 mai, Mistral a déployé son modèle de 128 milliards de paramètres accompagné de sessions de codage asynchrones hébergées dans le cloud et d'un nouveau mode Work dans Le Chat, conçu pour des tâches en autonomie prolongée. Ce lancement place Mistral directement en concurrence avec les offres agentiques de GPT-5.5 et Claude sur le segment entreprise européen.</p>
+          <div class="news-source"><a href="https://llm-stats.com/ai-news">LLM Stats — 3 mai 2026</a></div>
+        </div>
+      </div>
+
+      <div class="news-card">
+        <div class="news-number">7</div>
+        <div class="news-content">
+          <span class="news-category">Architecture · Startup</span>
+          <h2 class="news-title">SubQ lève 29 M$ en seed et commercialise le premier LLM à architecture sub-quadratique</h2>
+          <p class="news-summary">La startup SubQ (Subquadratic), lancée le 5 mai, a mis en production le premier modèle de langage commercial fondé sur une architecture non-Transformer, avec une fenêtre de contexte de 12 millions de tokens. L'architecture sub-quadratique réduit structurellement la complexité computationnelle en longue séquence par rapport aux Transformers classiques, un avantage potentiellement significatif pour des contextes étendus à faible coût.</p>
+          <div class="news-source"><a href="https://blog.mean.ceo/new-ai-model-releases-news-may-2026/">Mean CEO Blog — 5 mai 2026</a></div>
+        </div>
+      </div>
+
+    </div>
+  </div>
+</main>
+
+<footer>
+  <div class="container">
+    Harington &nbsp;·&nbsp; Veille tech/IA &nbsp;·&nbsp; Édition du 17 mai 2026 &nbsp;·&nbsp; Sources vérifiées uniquement
+  </div>
+</footer>
+
+</body>
+</html>
