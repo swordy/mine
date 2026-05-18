@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 18 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --h-dark:    #0f1923;
+      --h-navy:    #1a2e44;
+      --h-gold:    #c9a84c;
+      --h-light:   #f4f6f8;
+      --h-white:   #ffffff;
+      --h-muted:   #6b7a8d;
+      --h-border:  #dde3ea;
+      --h-accent:  #1e4f82;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--h-light);
+      color: var(--h-dark);
+      line-height: 1.6;
+    }
+
+    /* ─── Header ─── */
+    header {
+      background: var(--h-dark);
+      border-bottom: 3px solid var(--h-gold);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 40px;
+      height: 40px;
+      background: var(--h-gold);
+      border-radius: 4px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--h-dark);
+      letter-spacing: -1px;
+    }
+
+    .logo-text {
+      color: var(--h-white);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 1.5px;
+      text-transform: uppercase;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-meta .label {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--h-gold);
+    }
+
+    .header-meta .date {
+      font-size: 14px;
+      color: #a0b0c0;
+      margin-top: 2px;
+    }
+
+    /* ─── Hero band ─── */
+    .hero {
+      background: var(--h-navy);
+      padding: 36px 48px;
+    }
+
+    .hero h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: var(--h-white);
+      letter-spacing: -0.3px;
+    }
+
+    .hero p {
+      margin-top: 8px;
+      font-size: 14px;
+      color: #8fa8c8;
+      max-width: 680px;
+    }
+
+    /* ─── Main layout ─── */
+    main {
+      max-width: 1100px;
+      margin: 0 auto;
+      padding: 40px 24px 64px;
+    }
+
+    .section-label {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 2.5px;
+      text-transform: uppercase;
+      color: var(--h-gold);
+      margin-bottom: 20px;
+      padding-bottom: 8px;
+      border-bottom: 1px solid var(--h-border);
+    }
+
+    /* ─── News grid ─── */
+    .news-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--h-white);
+      border: 1px solid var(--h-border);
+      border-radius: 8px;
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      transition: box-shadow 0.2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.08);
+    }
+
+    .card-top {
+      padding: 18px 22px 14px;
+      border-left: 4px solid var(--h-gold);
+      flex: 1;
+    }
+
+    .card-index {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--h-muted);
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      margin-bottom: 8px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: #eef3fa;
+      color: var(--h-accent);
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 1.2px;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--h-dark);
+      line-height: 1.35;
+      margin-bottom: 12px;
+    }
+
+    .card-summary {
+      font-size: 14px;
+      color: #3a4a5a;
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      padding: 12px 22px;
+      background: var(--h-light);
+      border-top: 1px solid var(--h-border);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+
+    .card-date {
+      font-size: 11px;
+      color: var(--h-muted);
+      font-weight: 500;
+    }
+
+    .card-link {
+      font-size: 11px;
+      font-weight: 700;
+      color: var(--h-accent);
+      text-decoration: none;
+      letter-spacing: 0.5px;
+      white-space: nowrap;
+    }
+
+    .card-link:hover {
+      color: var(--h-gold);
+    }
+
+    /* ─── Footer ─── */
+    footer {
+      background: var(--h-dark);
+      border-top: 3px solid var(--h-gold);
+      padding: 24px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    footer .footer-brand {
+      font-size: 13px;
+      color: #6b7a8d;
+    }
+
+    footer .footer-brand strong {
+      color: var(--h-gold);
+    }
+
+    footer .footer-note {
+      font-size: 11px;
+      color: #4a5a6a;
+      font-style: italic;
+    }
+  </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+  <div class="logo">
+    <div class="logo-mark">H</div>
+    <span class="logo-text">Harington</span>
+  </div>
+  <div class="header-meta">
+    <div class="label">Veille stratégique</div>
+    <div class="date">18 mai 2026 &nbsp;·&nbsp; Tech &amp; Intelligence Artificielle</div>
+  </div>
+</header>
+
+<!-- Hero -->
+<div class="hero">
+  <h1>Veille tech/IA — 18 mai 2026</h1>
+  <p>Sélection des 7 actualités marquantes des dernières 24 heures dans les domaines de l'IA, des modèles de langage, du financement et des grandes annonces produit.</p>
+</div>
+
+<!-- Main -->
+<main>
+  <div class="section-label">Actualités du jour</div>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">01 / 07</div>
+        <span class="card-tag">Événement</span>
+        <div class="card-title">Google I/O 2026 s'ouvre demain avec un nouveau modèle Gemini attendu</div>
+        <div class="card-summary">
+          La conférence Google I/O 2026 débute le 19 mai 2026, avec en tête d'affiche une mise à jour majeure de la famille Gemini — évoquée sous le nom de Gemini 3.5 ou Gemini Spark — qui devrait concurrencer directement GPT-5.5. La keynote devrait également couvrir Android 17, des lunettes Android XR et de nouvelles capacités agents dans l'écosystème Google.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">17 mai 2026</span>
+        <a class="card-link" href="https://www.techtimes.com/articles/316755/20260517/google-i-o-2026-keynote-opens-tuesday-new-gemini-lands-behind-mythos-gpt-55.htm" target="_blank">→ TechTimes</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">02 / 07</div>
+        <span class="card-tag">Sécurité IA</span>
+        <div class="card-title">Claude Mythos d'Anthropic : accès non autorisé dès le premier jour, modèle toujours hors marché</div>
+        <div class="card-summary">
+          Un groupe d'utilisateurs non accrédités a accédé à Claude Mythos Preview — le modèle frontier d'Anthropic capable d'identifier des vulnérabilités zero-day — dès son annonce, via un portail fournisseur tiers et en recoupant des données issues d'une brèche chez un prestataire. Anthropic a confirmé enquêter sur l'incident ; le modèle reste accessible uniquement via le programme sur invitation Project Glasswing.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">17 mai 2026</span>
+        <a class="card-link" href="https://www.techtimes.com/articles/316744/20260517/anthropics-most-dangerous-model-was-accessed-without-authorization-day-one-its-still-not.htm" target="_blank">→ TechTimes</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">03 / 07</div>
+        <span class="card-tag">Déclaration</span>
+        <div class="card-title">Mustafa Suleiman (Microsoft) : « tout le travail de bureau automatisé en 18 mois »</div>
+        <div class="card-summary">
+          Dans un entretien avec le Financial Times repris le 17 mai, le directeur IA de Microsoft affirme que la quasi-totalité des tâches de col blanc — comptabilité, droit, marketing, gestion de projet — sera automatisée par l'IA dans les 12 à 18 prochains mois. Des analystes nuancent cette projection en soulignant les obstacles liés à l'intégration dans les systèmes d'information existants.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">17 mai 2026</span>
+        <a class="card-link" href="https://fortune.com/article/why-microsoft-ai-chief-mustafa-suleyman-predicts-ai-automation-18-months/" target="_blank">→ Fortune</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">04 / 07</div>
+        <span class="card-tag">Levée de fonds</span>
+        <div class="card-title">Recursive Superintelligence sort du stealth avec 650 M$ pour l'IA auto-améliorante</div>
+        <div class="card-summary">
+          La startup fondée par d'anciens chercheurs de Meta AI, Google DeepMind et OpenAI (dont Richard Socher et Tim Rocktäschel) lève 650 M$ auprès de NVIDIA, GV, Greycroft et AMD, à une valorisation de 4,65 Md$. L'objectif déclaré est de construire des systèmes IA capables de s'améliorer de façon autonome et récursive, avec un premier lancement public annoncé pour mi-2026.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">13 mai 2026</span>
+        <a class="card-link" href="https://tech.eu/2026/05/13/recursive-superintelligence-emerges-from-stealth-with-650m-raise/" target="_blank">→ Tech.eu</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">05 / 07</div>
+        <span class="card-tag">Levée de fonds</span>
+        <div class="card-title">Sierra lève 950 M$ pour s'imposer comme standard des agents IA en entreprise</div>
+        <div class="card-summary">
+          La société d'agents IA d'entreprise fondée par Bret Taylor et Clay Bavor boucle un tour de 950 M$ à une valorisation de 15 Md$, porté par Tiger Global et GV. Sierra revendique plus de 40 % des entreprises du Fortune 50 comme clients, avec des agents qui traitent des milliards d'interactions dans les secteurs de l'assurance, du service client et du crédit immobilier.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">4 mai 2026</span>
+        <a class="card-link" href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/" target="_blank">→ TechCrunch</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">06 / 07</div>
+        <span class="card-tag">Produit</span>
+        <div class="card-title">Google lance le Googlebook et présente Android 17 avec Gemini Intelligence</div>
+        <div class="card-summary">
+          Lors de son Android Show I/O Edition du 12 mai, Google a annoncé le Googlebook — une nouvelle catégorie d'appareils hybridant Android et ChromeOS — ainsi qu'Android 17, qui intègre Gemini Intelligence pour orchestrer des tâches multi-applications. Des partenaires comme Dell, HP et Lenovo distribueront les premiers Googlebooks à l'automne 2026.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">12 mai 2026</span>
+        <a class="card-link" href="https://techcrunch.com/2026/05/12/everything-google-announced-at-its-android-show-from-googlebooks-to-vibe-coded-widgets/" target="_blank">→ TechCrunch</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-top">
+        <div class="card-index">07 / 07</div>
+        <span class="card-tag">Régulation</span>
+        <div class="card-title">Les États-Unis signent des accords d'évaluation préalable avec Google, Microsoft et xAI</div>
+        <div class="card-summary">
+          Le Center for AI Standards and Innovation (CAISI) a conclu des accords avec Google DeepMind, Microsoft et xAI pour tester leurs modèles avant toute mise sur le marché — dans la continuité de partenariats déjà noués avec OpenAI et Anthropic. L'initiative s'inscrit dans la stratégie de régulation proactive de l'administration américaine pour encadrer les modèles frontier.
+        </div>
+      </div>
+      <div class="card-footer">
+        <span class="card-date">5 mai 2026</span>
+        <a class="card-link" href="https://www.cnbc.com/2026/05/05/ai-oversight-trump-google-microsoft-xai.html" target="_blank">→ CNBC</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- Footer -->
+<footer>
+  <div class="footer-brand">
+    <strong>Harington</strong> &nbsp;·&nbsp; Veille stratégique Tech &amp; IA
+  </div>
+  <div class="footer-note">
+    Sources vérifiées — TechTimes, Fortune, Tech.eu, TechCrunch, CNBC &nbsp;·&nbsp; 18 mai 2026
+  </div>
+</footer>
+
+</body>
+</html>
