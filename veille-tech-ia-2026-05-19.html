@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 19 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>19 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24–48 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 à 48 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Google I/O 2026 : Gemini 4.0, Android XR et Aluminium OS au programme du keynote</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Événement · Modèle IA</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Google a ouvert son conférence annuelle I/O ce 19 mai avec un keynote axé sur l'IA :
+          mises à jour majeures de Gemini, présentation des lunettes Android XR développées avec
+          Samsung et Warby Parker, et lancement de la feuille de route d'Aluminium OS, la
+          nouvelle plateforme unifiée Android/ChromeOS pour ordinateurs portables. Les
+          pré-annonces avaient déjà révélé une gamme de Googlebooks (laptops partenaires Acer,
+          ASUS, Lenovo) et de nouvelles capacités agentiques pour Android 17 sous le label
+          Gemini Intelligence.
+        </p>
+        <p class="news-source">Source : <a href="https://gizmodo.com/live-updates-from-google-io-2026-2000757469" target="_blank">Gizmodo — Live blog Google I/O 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Anthropic acquiert Stainless, la startup qui génère les SDK d'OpenAI, Google, Meta et Cloudflare</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Acquisition · Outils développeurs</span>
+        <p class="news-date">18–19 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a confirmé le rachat de Stainless, une startup new-yorkaise qui génère
+          automatiquement des SDK de production à partir de spécifications d'API et qui fournit
+          actuellement les clients officiels d'OpenAI, Google, Meta et Cloudflare. La valeur
+          de la transaction dépasse 300 millions de dollars selon The Information. Anthropic
+          indique que les clients existants conservent l'intégralité de leurs SDK générés et les
+          droits pour les modifier, mais que les produits SaaS hébergés de Stainless seront
+          progressivement arrêtés.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/18/anthropic-has-acquired-the-dev-tools-startup-used-by-openai-google-and-cloudflare/" target="_blank">TechCrunch — 18 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Meta démarre ses 8 000 licenciements pour financer un plan IA à 145 Md$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Infrastructure IA</span>
+        <p class="news-date">18 mai 2026</p>
+        <p class="news-summary">
+          Meta a amorcé cette semaine la première vague de ses 8 000 suppressions de postes,
+          qui s'accompagnent de 6 000 offres d'embauche annulées. La direction justifie ces
+          coupes par la nécessité de libérer des ressources pour un plan d'investissement en
+          capital de 135 à 145 milliards de dollars entièrement orienté vers l'infrastructure IA
+          (data centers, GPU, logiciels). Le directeur financier a reconnu que Meta « sous-estimait
+          en permanence ses besoins en capacité de calcul ». Reality Labs avait déjà perdu
+          1 500 postes plus tôt dans l'année.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/18/metas-layoffs-starting-this-week-underscore-zuckerbergs-ai-reality-.html" target="_blank">CNBC — 18 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Dust lève 40 M$ en Série B pour son orchestrateur d'agents IA d'entreprise</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA d'entreprise</span>
+        <p class="news-date">18 mai 2026</p>
+        <p class="news-summary">
+          La startup parisienne Dust a bouclé une Série B de 40 millions de dollars menée par
+          Abstract et Sequoia, avec la participation de Snowflake Ventures et Datadog, portant
+          son financement total à plus de 60 millions. La plateforme permet aux entreprises de
+          déployer et gouverner des flottes d'agents IA spécialisés qui collaborent avec les
+          équipes humaines. Dust revendique plus de 3 000 organisations clientes, un NRR de
+          240 % en 2025 et zéro churn sur l'exercice, avec plus de 300 000 agents déployés.
+        </p>
+        <p class="news-source">Source : <a href="https://www.axios.com/pro/enterprise-software-deals/2026/05/18/agentic-ai-dust-snowflake-sequoia" target="_blank">Axios — 18 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Anthropic et PwC étendent leur alliance : 30 000 professionnels formés à Claude</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Partenariat · Enterprise</span>
+        <p class="news-date">14–15 mai 2026</p>
+        <p class="news-summary">
+          Anthropic et PwC ont annoncé l'élargissement de leur accord stratégique : le cabinet
+          déploiera Claude Code et Claude Cowork auprès de ses équipes américaines en première
+          phase, avant une extension mondiale, et certifiera 30 000 professionnels sur les
+          produits Claude dans le cadre d'un Centre d'Excellence commun. PwC lance également
+          un nouveau pôle dédié à la transformation des fonctions finance de ses clients via
+          Claude. Selon les deux parties, certains déploiements en production ont réduit des
+          cycles de souscription d'assurance de dix semaines à dix jours.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/pwc-expanded-partnership" target="_blank">Anthropic — 14 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Sierra lève 950 M$, valorisée à plus de 15 Md$, pour l'IA d'entreprise conversationnelle</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA d'entreprise</span>
+        <p class="news-date">4 mai 2026</p>
+        <p class="news-summary">
+          Sierra, la startup co-fondée par Bret Taylor (ex-co-CEO de Salesforce), a annoncé une
+          levée de 950 millions de dollars menée par Tiger Global et GV (Google Ventures), portant
+          sa valorisation post-money à plus de 15 milliards de dollars. La société développe
+          des agents IA conversationnels destinés au service client et aux opérations d'entreprise.
+          Ce tour de table est l'un des plus importants jamais réalisés pour une startup spécialisée
+          dans les agents IA d'entreprise.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/" target="_blank">TechCrunch — 4 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Google s'engage à investir jusqu'à 40 Md$ dans Anthropic, avec 5 GW de capacité cloud inclus</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Investissement · Infrastructure</span>
+        <p class="news-date">24 avril 2026</p>
+        <p class="news-summary">
+          Google a annoncé un engagement d'investissement pouvant atteindre 40 milliards de dollars
+          dans Anthropic sur la base d'une valorisation de 350 milliards : 10 milliards de dollars
+          en liquidités immédiates, le solde conditionné à des jalons de performance. L'accord
+          inclut la mise à disposition par Google Cloud de 5 gigawatts de capacité de calcul sur
+          cinq ans, extensible au-delà. Il s'agit du plus grand engagement financier unique envers
+          une startup IA en dehors du partenariat Microsoft-OpenAI, selon Bloomberg et TechCrunch.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/04/24/google-to-invest-up-to-40b-in-anthropic-in-cash-and-compute/" target="_blank">TechCrunch — 24 avril 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 19 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
