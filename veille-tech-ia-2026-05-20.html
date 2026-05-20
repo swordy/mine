@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 20 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>20 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Google I/O 2026 — Gemini Spark et Omni : l'IA passe en mode agentique</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Agent</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Lors de Google I/O 2026, Google a annoncé Gemini Spark, un agent proactif intégré à
+          Gmail, Docs et Calendar capable d'agir pour le compte de l'utilisateur sans
+          intervention manuelle, et Gemini Omni, un modèle multimodal permettant de générer et
+          d'éditer des vidéos cinématiques par instruction en langage naturel. Gemini Spark est
+          déployé cette semaine auprès de testeurs de confiance, avec un lancement bêta
+          pour les abonnés Google AI Ultra prévu la semaine suivante.
+        </p>
+        <p class="news-source">Source : <a href="https://9to5google.com/2026/05/19/google-io-2026-news/" target="_blank">9to5Google — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Google I/O 2026 — Gemini 3.5 Flash en disponibilité générale, 4× plus rapide que les modèles frontier</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Google a mis Gemini 3.5 Flash en disponibilité générale, affichant selon ses propres
+          benchmarks des performances supérieures à Gemini 3.1 Pro en code, tâches agentiques et
+          multimodalité, à une vitesse de génération 4× supérieure aux modèles frontier concurrents.
+          Le modèle est tarifé à 1,50 $ le million de tokens en entrée et 9 $ en sortie, avec une
+          fenêtre de contexte d'un million de tokens.
+        </p>
+        <p class="news-source">Source : <a href="https://www.androidauthority.com/google-gemini-neural-expressive-gemini-spark-daily-brief-omni-updates-3668384/" target="_blank">Android Authority — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Google et Blackstone lancent une coentreprise cloud IA à 25 Md$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Finance</span>
+        <p class="news-date">18 mai 2026</p>
+        <p class="news-summary">
+          Google et Blackstone ont annoncé la création d'une joint-venture pour commercialiser
+          les puces TPU de Google en mode compute-as-a-service, avec un engagement initial de
+          Blackstone de 5 Md$ et une capacité visée de 500 MW à déployer d'ici 2027.
+          L'investissement total, incluant la dette, est estimé à 25 Md$ ; la nouvelle entité
+          sera dirigée par Benjamin Treynor Sloss, cadre Google depuis plus de vingt ans.
+        </p>
+        <p class="news-source">Source : <a href="https://www.blackstone.com/news/press/blackstone-announces-joint-venture-with-google-to-create-new-tpu-cloud/" target="_blank">Blackstone Press Release — 18 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Recursive Superintelligence sort de stealth avec 650 M$ levés auprès de Nvidia et GV</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds</span>
+        <p class="news-date">Mai 2026</p>
+        <p class="news-summary">
+          La startup britannique fondée par d'anciens chercheurs de Google DeepMind est sortie de
+          sa phase confidentielle en annonçant une levée de 650 M$ codirigée par Nvidia et Google
+          Ventures, valorisant la société à 4,65 Md$. Elle développe un modèle d'IA conçu pour
+          s'améliorer de façon autonome en identifiant et corrigeant ses propres lacunes de
+          raisonnement, sans intervention humaine directe.
+        </p>
+        <p class="news-source">Source : <a href="https://techfundingnews.com/uk-ai-startup-recursive-hits-4-65b-valuation-with-650m-raise-from-nvidia-and-gv/" target="_blank">Tech Funding News — Mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">GitHub Copilot bascule vers une facturation par crédits IA au 1er juin</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit</span>
+        <p class="news-date">Mai 2026 · Effectif le 1er juin 2026</p>
+        <p class="news-summary">
+          GitHub a annoncé que tous ses plans Copilot adopteront au 1er juin 2026 un système
+          de crédits IA (1 crédit = 0,01 $) en remplacement du comptage de requêtes premium :
+          Copilot Pro passera à 10 $/mois et Pro+ à 39 $/mois, chaque plan incluant l'équivalent
+          en crédits mensuels. Les utilisateurs en abonnement annuel resteront sur leur plan
+          jusqu'à expiration, puis basculeront automatiquement vers Copilot Free avec option de
+          mise à niveau.
+        </p>
+        <p class="news-source">Source : <a href="https://github.blog/news-insights/company-news/github-copilot-is-moving-to-usage-based-billing/" target="_blank">GitHub Blog — Mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Anthropic lance Claude pour les PME avec 15 workflows pré-configurés</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit</span>
+        <p class="news-date">13 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a lancé Claude for Small Business, une offre de connecteurs agentiques et de
+          workflows intégrés à QuickBooks, PayPal, HubSpot, Canva, Docusign, Google Workspace et
+          Microsoft 365, avec 15 « skills » pré-configurés couvrant la paie, la comptabilité, le
+          marketing et l'onboarding. Disponible via un plan Claude Team ou Enterprise, l'offre
+          s'accompagne d'une tournée de formation gratuite dans dix villes américaines débutée le
+          14 mai à Chicago.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/claude-for-small-business" target="_blank">Anthropic — 13 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Mistral Medium 3.5 : 128 Md de paramètres, agents cloud asynchrones et mode Work dans Le Chat</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Agent</span>
+        <p class="news-date">2 mai 2026</p>
+        <p class="news-summary">
+          Mistral AI a lancé Medium 3.5, un modèle de 128 milliards de paramètres affichant
+          77,6 % sur SWE-Bench Verified avec raisonnement activable à la demande, accompagné
+          d'agents distants asynchrones dans sa plateforme Vibe capables d'exécuter des tâches
+          de développement en isolation, sans supervision humaine continue. En parallèle, Le Chat
+          intègre un mode Work permettant de gérer des workflows multi-étapes avec accès aux emails
+          et calendriers via des connecteurs natifs, sous approbation explicite de l'utilisateur.
+        </p>
+        <p class="news-source">Source : <a href="https://www.marktechpost.com/2026/05/02/mistral-ai-launches-remote-agents-in-vibe-and-mistral-medium-3-5-with-77-6-swe-bench-verified-score/" target="_blank">MarkTechPost — 2 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 20 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
