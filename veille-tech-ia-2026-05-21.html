@@ -1,0 +1,376 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 21 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>21 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Google I/O 2026 : Gemini 3.5 Flash annoncé, 4× plus rapide sur les tâches agentiques</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">19 mai 2026 — Google I/O</p>
+        <p class="news-summary">
+          Google a présenté Gemini 3.5 Flash lors de Google I/O 2026, un modèle qui surpasse
+          Gemini 3.1 Pro sur les benchmarks de code, d'agentique et multimodaux tout en produisant
+          des tokens de sortie quatre fois plus rapidement que les autres modèles de la gamme frontier.
+          Il est déployé dès le 19 mai dans l'application Gemini, dans Google Search et via l'API Gemini.
+        </p>
+        <p class="news-source">Source : <a href="https://9to5google.com/2026/05/19/google-io-2026-news/" target="_blank">9to5Google — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Google I/O 2026 : des lunettes Android XR annoncées avec Samsung, Warby Parker et Gentle Monster</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Hardware · IA</span>
+        <p class="news-date">19 mai 2026 — Google I/O</p>
+        <p class="news-summary">
+          Google a confirmé la sortie prévue à l'automne de lunettes audio Android XR capables de
+          restituer des informations vocales en privé dans l'oreille et de gérer des fonctions
+          mains-libres via Gemini, sans écran. Samsung, Warby Parker et Gentle Monster sont les
+          trois partenaires hardware retenus pour concevoir les montures.
+        </p>
+        <p class="news-source">Source : <a href="https://www.androidcentral.com/phones/live/google-i-o-2026-live-blog-android-17-android-xr-glasses-and-all-the-gemini-ai-news" target="_blank">Android Central — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Google I/O 2026 : Gemini Spark devient un assistant proactif au sein de Google Workspace</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit</span>
+        <p class="news-date">19 mai 2026 — Google I/O</p>
+        <p class="news-summary">
+          Gemini Spark est présenté comme une évolution de l'assistant Gemini capable d'agir de
+          manière autonome dans Gmail, Docs et les autres applications Workspace, sans nécessiter
+          de prompt explicite à chaque étape. Le déploiement est annoncé la semaine suivante pour
+          les abonnés Google AI Ultra aux États-Unis.
+        </p>
+        <p class="news-source">Source : <a href="https://9to5google.com/2026/05/19/google-io-2026-news/" target="_blank">9to5Google — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Armada lève 230 M$ en Série B à une valorisation de 2 Md$ pour ses data centers modulaires</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Infrastructure</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Armada, qui conçoit des data centers IA modulaires et portables destinés aux environnements
+          isolés (défense, énergie, industrie), a bouclé une Série B de 230 millions de dollars
+          co-dirigée par Overmatch, BlackRock et 8090 Industries, portant sa valorisation à
+          2 milliards. Simultanément, l'entreprise a signé avec Johnson Controls un accord de
+          fabrication pour construire l'usine Galleon Forge One en Arizona, d'une surface prévue
+          de 400 000 m² et 500 emplois directs.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/19/modular-data-center-builder-armada-raises-230-million.html" target="_blank">CNBC — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Meta entame la suppression de 8 000 postes pour réallouer du capital vers l'IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Entreprise</span>
+        <p class="news-date">20 mai 2026</p>
+        <p class="news-summary">
+          Meta a lancé le 20 mai la première vague de licenciements représentant environ 10 % de
+          ses effectifs mondiaux, auxquels s'ajoutent 6 000 postes vacants non pourvus supprimés,
+          soit un impact total de près de 14 000 positions. L'objectif affiché est de libérer du
+          capital en faveur d'un plan d'investissement IA de 115 à 135 milliards de dollars prévu
+          sur l'exercice 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://dcod.ch/2026/05/20/ia-cybersecurite-les-11-actus-cles-du-20-mai-2026/" target="_blank">DCOD.ch — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">OpenAI crée l'OpenAI Deployment Company avec plus de 4 Md$ d'investissement initial</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Business</span>
+        <p class="news-date">Mai 2026</p>
+        <p class="news-summary">
+          OpenAI a annoncé la création d'une entité distincte, l'OpenAI Deployment Company,
+          dédiée à accompagner les organisations dans la conception et le déploiement de systèmes
+          IA à l'échelle industrielle. Cette nouvelle structure est lancée avec plus de 4 milliards
+          de dollars de capital initial engagé par des partenaires, et s'ajoute aux offres
+          existantes API et ChatGPT Enterprise.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/openai-launches-the-deployment-company/" target="_blank">OpenAI — mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">OpenAI ouvre ChatGPT Ads Manager en accès libre, sans minimum de dépense</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Publicité · Produit</span>
+        <p class="news-date">5 mai 2026</p>
+        <p class="news-summary">
+          OpenAI a supprimé le seuil minimum de 50 000 $ qui conditionnait l'accès à sa plateforme
+          publicitaire dans ChatGPT, en lançant une interface en self-service (Ads Manager) permettant
+          à tout annonceur de créer, piloter et mesurer des campagnes directement via un portail dédié,
+          avec des modèles d'achat au coût par clic et au coût pour mille impressions. La société cible
+          2,5 milliards de dollars de revenus publicitaires pour 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/new-ways-to-buy-chatgpt-ads/" target="_blank">OpenAI — mai 2026</a> · <a href="https://www.axios.com/2026/05/05/openai-self-serve-ad-platform" target="_blank">Axios — 5 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 21 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
