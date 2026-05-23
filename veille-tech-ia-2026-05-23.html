@@ -1,0 +1,386 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 23 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>23 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anthropic s'apprête à boucler une levée de plus de 30 Mds$ à une valorisation de 900 Mds$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds</span>
+        <p class="news-date">22 mai 2026</p>
+        <p class="news-summary">
+          Bloomberg rapporte qu'Anthropic est en passe de clôturer un tour de financement supérieur à
+          30 milliards de dollars, à une valorisation pré-money dépassant 900 milliards de dollars — ce
+          qui ferait de la société la startup privée la plus valorisée au monde, devant OpenAI. Sequoia
+          Capital, Dragoneer Investment Group, Altimeter Capital et Greenoaks Capital Partners co-mènent
+          le tour, chacun prévoyant d'investir environ 2 milliards de dollars ; Founders Fund et General
+          Catalyst participent également. La clôture du deal est attendue d'ici la fin du mois, aucune
+          term sheet définitive n'ayant encore été signée selon Bloomberg.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-05-22/anthropic-to-close-over-30-billion-round-as-soon-as-next-week" target="_blank">Bloomberg — 22 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Hark lève 700 M$ en Série A à 6 Mds$ de valorisation pour son interface IA universelle</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Matériel</span>
+        <p class="news-date">21 mai 2026</p>
+        <p class="news-summary">
+          Hark, la startup fondée par Brett Adcock (précédemment Figure AI et Archer Aviation), a levé
+          700 millions de dollars en Série A auprès de Parkway Venture Capital, avec la participation
+          de Nvidia, AMD Ventures, Intel Capital, Qualcomm Ventures, Brookfield et Salesforce Ventures.
+          La société, qui avait initialement été financée à hauteur de 100 millions de dollars par son
+          fondateur, développe une plateforme combinant modèles de fondation, logiciel et matériel
+          dédié en un seul produit ; elle prévoit de déployer ses modèles d'IA personnelle cet été, avant
+          de lancer des terminaux physiques dédiés.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/21/hark-raises-700m-series-a-for-its-secretive-universal-ai-interface/" target="_blank">TechCrunch — 21 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Andrej Karpathy rejoint Anthropic pour diriger la recherche en pré-entraînement</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Ressources · Recherche</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Andrej Karpathy, co-fondateur d'OpenAI et ancien responsable de l'IA chez Tesla, a annoncé
+          le 19 mai avoir rejoint Anthropic au sein de l'équipe de pré-entraînement dirigée par Nick
+          Joseph. Il y constitue une équipe dédiée à l'utilisation de Claude pour accélérer la
+          recherche en pré-entraînement, phase responsable des grands runs d'entraînement qui fondent
+          les capacités de base du modèle. Karpathy avait fondé Eureka Labs en 2024 après son second
+          passage chez OpenAI.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/19/openai-co-founder-andrej-karpathy-joins-anthropics-pre-training-team/" target="_blank">TechCrunch — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Google I/O 2026 : Gemini 3.5 Flash lancé avec des capacités agentiques inédites</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">19–20 mai 2026</p>
+        <p class="news-summary">
+          Lors de Google I/O 2026, Google a présenté Gemini 3.5 Flash, premier modèle de la nouvelle
+          série combinant performances de niveau flagship et vitesse d'inférence élevée ; le modèle
+          surpasse Gemini 3.1 Pro sur les benchmarks de code et d'agentique selon Google. L'annonce
+          s'est accompagnée du lancement des Managed Agents dans l'API Gemini — un environnement Linux
+          distant isolé dans lequel un agent peut raisonner, exécuter du code, gérer des fichiers et
+          naviguer sur le web — ainsi que d'Antigravity 2.0, une application de bureau pour orchestrer
+          ces agents.
+        </p>
+        <p class="news-source">Source : <a href="https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" target="_blank">Google Blog — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Google Search refondu : l'AI Mode avec Gemini 3.5 Flash devient universel</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Search</span>
+        <p class="news-date">19–20 mai 2026</p>
+        <p class="news-summary">
+          Google a annoncé à I/O 2026 la refonte la plus profonde de son moteur de recherche depuis
+          25 ans : Gemini 3.5 Flash devient le modèle par défaut de l'AI Mode, désormais disponible
+          pour tous les utilisateurs dans le monde. La barre de recherche est entièrement repensée pour
+          accepter des requêtes conversationnelles longues, des images et des fichiers, tandis que les
+          résultats peuvent être affinés par des agents de recherche autonomes qui consultent plusieurs
+          sources avant de synthétiser une réponse.
+        </p>
+        <p class="news-source">Source : <a href="https://blog.google/products-and-platforms/products/search/search-io-2026/" target="_blank">Google Blog — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">OpenAI accorde à l'UE l'accès à GPT-5.5-Cyber ; Anthropic maintient Mythos hors diffusion</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Réglementation</span>
+        <p class="news-date">11 mai 2026</p>
+        <p class="news-summary">
+          OpenAI a confirmé qu'il donnera aux partenaires institutionnels européens l'accès à
+          GPT-5.5-Cyber, sa variante dédiée à la cyberdéfense, dans le cadre d'une extension de son
+          déploiement limité. L'annonce intervient alors qu'Anthropic continue de suspendre la diffusion
+          de Mythos, son modèle de recherche jugé trop avancé pour une mise à disposition générale ;
+          la société n'a pas communiqué de calendrier de release.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/11/openai-eu-cyber-model-anthropic-mythos-gpt.html" target="_blank">CNBC — 11 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Exa clôture une Série C de 250 M$ à 2,2 Mds$ de valorisation</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Infrastructure</span>
+        <p class="news-date">20 mai 2026</p>
+        <p class="news-summary">
+          Exa, spécialisée dans la recherche web sémantique pour agents IA, a annoncé une Série C de
+          250 millions de dollars portant sa valorisation à 2,2 milliards de dollars. La startup fournit
+          une API de recherche utilisée par de nombreux pipelines d'agents pour récupérer des
+          informations en temps réel sur le web, positionnant l'entreprise sur le segment de
+          l'infrastructure agentique en forte croissance.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/05/20/venture-capital-startup-funding-roundup-may-20-2026/" target="_blank">Tech Startups — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 23 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
