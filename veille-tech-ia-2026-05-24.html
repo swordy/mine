@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 24 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>24 mai 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs de la semaine du 18 au 24 mai 2026.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anthropic sur le point de boucler un tour de plus de 30 Md$ à une valorisation de 900 Md$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds</span>
+        <p class="news-date">22 mai 2026</p>
+        <p class="news-summary">
+          Selon Bloomberg, Anthropic finaliserait dès cette semaine un nouveau tour de financement
+          de plus de 30 milliards de dollars, co-dirigé par Sequoia Capital, Dragoneer, Altimeter
+          et Greenoaks, chaque firme investissant environ 2 milliards. Cette valorisation de plus
+          de 900 milliards de dollars ferait d'Anthropic la startup d'IA la plus valorisée au monde,
+          devant OpenAI — portée par un chiffre d'affaires annualisé de 14 milliards de dollars,
+          dont 2,5 milliards générés par Claude Code seul.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-05-22/anthropic-to-close-over-30-billion-round-as-soon-as-next-week" target="_blank">Bloomberg — 22 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Google I/O 2026 : Gemini 3.5 Flash disponible pour tous, Gemini Spark en bêta</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Lors de Google I/O 2026, Google a déployé Gemini 3.5 Flash comme nouveau modèle par défaut
+          dans son AI Mode, affiché 4× plus rapide que les modèles comparables au même tarif
+          (1,50 $ / 9 $ par million de tokens). L'agent personnel Gemini Spark, capable de raisonner
+          sur Gmail, Docs et Workspace pour automatiser des tâches complexes, est désormais en bêta
+          pour les abonnés Google AI Ultra.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/19/google-ai-ultra-gemini-spark-omni.html" target="_blank">CNBC — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Un modèle de raisonnement OpenAI réfute de manière autonome une conjecture mathématique d'Erdős (1946)</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · IA</span>
+        <p class="news-date">20 mai 2026</p>
+        <p class="news-summary">
+          OpenAI a annoncé qu'un de ses modèles de raisonnement général a invalidé de façon autonome
+          une conjecture centrale en géométrie discrète posée par le mathématicien Paul Erdős en 1946,
+          sur laquelle aucun progrès n'avait été enregistré depuis des décennies. C'est la première
+          fois qu'un système d'IA contribue à résoudre un problème mathématique ouvert de ce niveau
+          sans intervention humaine directe dans la résolution.
+        </p>
+        <p class="news-source">Source : <a href="https://medium.com/@davidakpovi/ai-news-week-of-may-18-to-may-24-2026-6cb451ecb766" target="_blank">Medium / David Akpovi — semaine du 18 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Sierra lève 950 M$ ; sa valorisation dépasse 15 Md$</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA d'entreprise</span>
+        <p class="news-date">4 mai 2026</p>
+        <p class="news-summary">
+          Sierra, la startup d'agents IA pour entreprises cofondée par Bret Taylor (ex-PDG de
+          Salesforce), a levé 950 millions de dollars auprès de Tiger Global et GV dans un tour
+          qui valorise la société à plus de 15 milliards de dollars. La société se positionne sur
+          le segment de l'IA agentique dédiée aux interactions client et aux processus internes
+          dans les grandes entreprises.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/04/sierra-raises-950m-as-the-race-to-own-enterprise-ai-gets-serious/" target="_blank">TechCrunch — 4 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Nvidia annonce un nouveau marché de 200 Md$ autour des CPU Vera pour l'IA agentique</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Matériel</span>
+        <p class="news-date">20 mai 2026</p>
+        <p class="news-summary">
+          Jensen Huang a annoncé que les CPU Vera de Nvidia, conçus pour les charges de travail
+          d'IA agentique et d'IA robotique physique, ont déjà généré 20 milliards de dollars de
+          ventes en 2026. Il estime le marché adressable à 200 milliards de dollars, présentant
+          ce segment comme distinct et complémentaire du marché GPU.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/20/jensen-huang-says-hes-found-a-brand-new-200b-market-for-nvidia/" target="_blank">TechCrunch — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Anthropic et la Fondation Gates s'associent pour un programme IA de 200 M$ dans les pays en développement</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Partenariat · IA pour le bien commun</span>
+        <p class="news-date">Semaine du 18 mai 2026</p>
+        <p class="news-summary">
+          Anthropic et la Bill &amp; Melinda Gates Foundation ont annoncé un partenariat de 200 millions
+          de dollars sur quatre ans pour développer et déployer des outils IA dans les secteurs de
+          la santé, de l'éducation et de l'agriculture dans les régions défavorisées. Le programme
+          cible des cas d'usage concrets — diagnostic médical assisté, tutorat adaptatif, prévision
+          des rendements agricoles — dans des pays à revenu faible ou intermédiaire.
+        </p>
+        <p class="news-source">Source : <a href="https://www.crescendo.ai/news/latest-ai-news-and-updates" target="_blank">Crescendo AI — mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Trump reporte la signature d'un décret sur les évaluations de sécurité préalables des modèles IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Régulation · États-Unis</span>
+        <p class="news-date">21 mai 2026</p>
+        <p class="news-summary">
+          Le président Trump a retardé la signature d'un décret qui aurait exigé des audits de
+          sécurité gouvernementaux avant la mise sur le marché de nouveaux modèles d'IA, estimant
+          que la formulation actuelle du texte pourrait freiner l'innovation américaine. Cette
+          décision intervient dans un contexte de pression croissante des acteurs de l'industrie
+          et relance le débat sur l'équilibre entre régulation et compétitivité dans le secteur IA.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/21/trump-delays-ai-security-executive-order-i-dont-want-to-get-in-the-way-of-that-leading/" target="_blank">TechCrunch — 21 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 24 mai 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
