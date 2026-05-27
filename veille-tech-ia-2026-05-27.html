@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 27 mai 2026 | Harington</title>
+  <style>
+    :root {
+      --h-navy:    #1A2744;
+      --h-blue:    #2B4C9B;
+      --h-accent:  #3D7FBF;
+      --h-light:   #EFF3FB;
+      --h-border:  #D0DCF0;
+      --h-text:    #1E2D3D;
+      --h-muted:   #5A6A80;
+      --h-white:   #FFFFFF;
+      --radius:    8px;
+      --shadow:    0 2px 16px rgba(26,39,68,0.08);
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--h-light);
+      color: var(--h-text);
+      line-height: 1.65;
+      padding: 0 0 60px;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--h-navy);
+      color: var(--h-white);
+      padding: 28px 40px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 20px;
+      flex-wrap: wrap;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+    .brand-logo {
+      width: 40px; height: 40px;
+      background: var(--h-blue);
+      border-radius: 6px;
+      display: flex; align-items: center; justify-content: center;
+      font-weight: 800; font-size: 18px; letter-spacing: -1px;
+      color: var(--h-white);
+    }
+    .brand-name {
+      font-size: 22px; font-weight: 700; letter-spacing: 0.5px;
+    }
+    .brand-tagline {
+      font-size: 11px; color: rgba(255,255,255,0.55); letter-spacing: 1.5px; text-transform: uppercase;
+    }
+    .header-meta {
+      text-align: right;
+    }
+    .header-meta .label {
+      font-size: 11px; letter-spacing: 1.5px; text-transform: uppercase; color: rgba(255,255,255,0.5);
+    }
+    .header-meta .date {
+      font-size: 16px; font-weight: 600; color: var(--h-white);
+    }
+
+    /* ── Page title ── */
+    .page-hero {
+      background: linear-gradient(135deg, var(--h-blue) 0%, var(--h-accent) 100%);
+      padding: 40px 40px 36px;
+      color: var(--h-white);
+    }
+    .page-hero h1 {
+      font-size: 28px; font-weight: 800; margin-bottom: 8px;
+      letter-spacing: -0.3px;
+    }
+    .page-hero p {
+      font-size: 14px; opacity: 0.8; max-width: 620px;
+    }
+    .badge {
+      display: inline-block;
+      background: rgba(255,255,255,0.18);
+      border: 1px solid rgba(255,255,255,0.3);
+      color: var(--h-white);
+      font-size: 11px; font-weight: 600;
+      letter-spacing: 1px; text-transform: uppercase;
+      padding: 3px 10px; border-radius: 20px;
+      margin-bottom: 14px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 960px;
+      margin: 40px auto 0;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    /* ── Card ── */
+    .card {
+      background: var(--h-white);
+      border: 1px solid var(--h-border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      overflow: hidden;
+      display: flex;
+      gap: 0;
+    }
+    .card-accent {
+      width: 5px;
+      flex-shrink: 0;
+      background: var(--h-blue);
+    }
+    .card-body {
+      padding: 22px 26px;
+      flex: 1;
+    }
+    .card-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 12px;
+      margin-bottom: 10px;
+      flex-wrap: wrap;
+    }
+    .card-num {
+      width: 28px; height: 28px; flex-shrink: 0;
+      background: var(--h-light);
+      border: 1px solid var(--h-border);
+      border-radius: 50%;
+      display: flex; align-items: center; justify-content: center;
+      font-size: 12px; font-weight: 700; color: var(--h-blue);
+      margin-top: 2px;
+    }
+    .card-title {
+      font-size: 17px; font-weight: 700; color: var(--h-navy);
+      flex: 1; line-height: 1.35;
+    }
+    .tag {
+      display: inline-block;
+      font-size: 10px; font-weight: 700;
+      letter-spacing: 0.8px; text-transform: uppercase;
+      padding: 2px 8px; border-radius: 4px;
+      margin-right: 6px; margin-bottom: 6px;
+      flex-shrink: 0;
+    }
+    .tag-model    { background: #EBF4FF; color: #2563EB; border: 1px solid #BFDBFE; }
+    .tag-funding  { background: #F0FDF4; color: #16A34A; border: 1px solid #BBF7D0; }
+    .tag-safety   { background: #FFF7ED; color: #C2410C; border: 1px solid #FED7AA; }
+    .tag-policy   { background: #FAF5FF; color: #7C3AED; border: 1px solid #E9D5FF; }
+    .tag-product  { background: #F0F9FF; color: #0369A1; border: 1px solid #BAE6FD; }
+    .tag-pricing  { background: #FEFCE8; color: #A16207; border: 1px solid #FEF08A; }
+    .tag-research { background: #FFF1F2; color: #BE123C; border: 1px solid #FECDD3; }
+
+    .card-summary {
+      font-size: 14.5px; color: var(--h-text); line-height: 1.7;
+      margin-bottom: 14px;
+    }
+    .card-source {
+      display: inline-flex; align-items: center; gap: 6px;
+      font-size: 12px; color: var(--h-muted);
+      text-decoration: none;
+      border-top: 1px solid var(--h-border);
+      padding-top: 10px;
+      transition: color .2s;
+    }
+    .card-source:hover { color: var(--h-blue); }
+    .card-source svg { flex-shrink: 0; }
+
+    /* ── Footer ── */
+    footer {
+      max-width: 960px;
+      margin: 48px auto 0;
+      padding: 0 24px;
+      font-size: 12px; color: var(--h-muted);
+      display: flex; justify-content: space-between; gap: 16px; flex-wrap: wrap;
+    }
+    footer a { color: var(--h-accent); text-decoration: none; }
+    footer a:hover { text-decoration: underline; }
+  </style>
+</head>
+<body>
+
+<!-- ── Header ── -->
+<header>
+  <div class="brand">
+    <div class="brand-logo">H</div>
+    <div>
+      <div class="brand-name">Harington</div>
+      <div class="brand-tagline">Intelligence Artificielle &amp; Transformation</div>
+    </div>
+  </div>
+  <div class="header-meta">
+    <div class="label">Veille publiée le</div>
+    <div class="date">27 mai 2026</div>
+  </div>
+</header>
+
+<!-- ── Hero ── -->
+<div class="page-hero">
+  <div class="badge">Veille hebdo</div>
+  <h1>Veille tech/IA — 27 mai 2026</h1>
+  <p>Les 7 actualités les plus marquantes des dernières 24 heures dans l'écosystème tech et intelligence artificielle.</p>
+</div>
+
+<!-- ── Cards ── -->
+<main>
+
+  <!-- 1. Google I/O 2026 -->
+  <div class="card">
+    <div class="card-accent"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">1</div>
+        <div>
+          <span class="tag tag-model">Modèle</span>
+          <span class="tag tag-product">Produit</span>
+          <div class="card-title">Google I/O 2026 : Gemini 3.5 Flash disponible, Search entièrement refondu avec des agents IA</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        Google a lancé Gemini 3.5 Flash lors de sa conférence I/O 2026, un modèle combinant performances proches du niveau frontier et vitesse d'inférence élevée, disponible immédiatement via l'API Gemini, Google AI Studio et la plateforme agent-first Antigravity. En parallèle, Google a déployé la refonte la plus importante de son moteur de recherche depuis 25 ans, avec Gemini 3.5 Flash comme modèle par défaut dans le mode IA de Search et l'introduction d'agents capables d'exécuter des tâches autonomes (achats, recherches multi-étapes).
+      </p>
+      <a class="card-source" href="https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        blog.google — 100 things we announced at Google I/O 2026
+      </a>
+    </div>
+  </div>
+
+  <!-- 2. OpenRouter Series B -->
+  <div class="card">
+    <div class="card-accent" style="background:#16A34A;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">2</div>
+        <div>
+          <span class="tag tag-funding">Financement</span>
+          <div class="card-title">OpenRouter lève 113 M$ en Série B, sa valorisation dépasse 1,3 Md$</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        OpenRouter, la plateforme d'accès unifié à plusieurs centaines de modèles d'IA via une unique API, a annoncé le 26 mai une Série B de 113 M$ menée par CapitalG (le fonds de croissance d'Alphabet), avec la participation de NVentures, ServiceNow Ventures, MongoDB Ventures, Snowflake Ventures, Databricks Ventures, a16z et Menlo Ventures. La société traite désormais 25 000 milliards de tokens par semaine, un volume 5× supérieur à celui d'il y a six mois, et revendique environ 8 millions d'utilisateurs.
+      </p>
+      <a class="card-source" href="https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year/" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        TechCrunch — OpenRouter more than doubles valuation to $1.3B in a year
+      </a>
+    </div>
+  </div>
+
+  <!-- 3. DeepSeek -75% -->
+  <div class="card">
+    <div class="card-accent" style="background:#A16207;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">3</div>
+        <div>
+          <span class="tag tag-pricing">Tarification</span>
+          <div class="card-title">DeepSeek pérennise une réduction de 75 % sur son modèle phare V4-Pro</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        DeepSeek a confirmé le 22 mai que la promotion tarifaire sur DeepSeek-V4-Pro devenait son prix standard permanent, abaissant le coût des tokens d'entrée (cache miss) à 0,44 $ par million de tokens — soit plus de 34× inférieur au tarif de GPT-5.5. Cette décision intervient alors que la startup chinoise préparerait sa première levée de fonds externe, avec une valorisation rapportée entre 45 et 50 Md$, menée par le fonds public « Big Fund III » avec la participation de Tencent, Alibaba et Hillhouse.
+      </p>
+      <a class="card-source" href="https://www.caixinglobal.com/2026-05-25/deepseek-cuts-flagship-ai-model-prices-by-75-as-funding-round-looms-102447441.html" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Caixin Global — DeepSeek Cuts Flagship AI Model Prices by 75%
+      </a>
+    </div>
+  </div>
+
+  <!-- 4. Sam Altman emploi -->
+  <div class="card">
+    <div class="card-accent" style="background:#0369A1;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">4</div>
+        <div>
+          <span class="tag tag-product">Déclaration</span>
+          <div class="card-title">Sam Altman reconnaît s'être trompé sur l'impact de l'IA sur l'emploi qualifié</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        Lors d'une conférence de la Commonwealth Bank of Australia à Sydney le 26 mai, le PDG d'OpenAI a déclaré être « ravi d'avoir eu tort » : les emplois cols blancs de premier échelon se sont révélés plus résistants à l'automatisation que ses prévisions antérieures ne le laissaient entendre. Altman avait précédemment estimé que l'IA pourrait remplacer « 30 à 40 % » des tâches de travail à relativement court terme ; il reconnaît désormais que la composante humaine dans de nombreux métiers freine une substitution rapide.
+      </p>
+      <a class="card-source" href="https://time.com/article/2026/05/26/sam-altman-ai-job-losses-openAI-/" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Time — Sam Altman Says AI 'Jobs Apocalypse' He Predicted Probably Won't Happen
+      </a>
+    </div>
+  </div>
+
+  <!-- 5. Pape Léon XIV encyclique -->
+  <div class="card">
+    <div class="card-accent" style="background:#7C3AED;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">5</div>
+        <div>
+          <span class="tag tag-policy">Régulation</span>
+          <div class="card-title">Le pape Léon XIV publie "Magnifica Humanitas", première encyclique pontificale consacrée à l'IA</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        Le 25 mai, le Vatican a publié <em>Magnifica Humanitas</em>, un document de 42 300 mots signé par le pape Léon XIV, appelant les gouvernements à réguler le développement de l'IA pour protéger travailleurs, enfants et responsabilité humaine dans les systèmes d'armement. Le texte met en garde contre la concentration de pouvoir, la désinformation, les armes autonomes hors contrôle humain et l'exploitation des producteurs de données, en faisant un parallèle avec l'encyclique <em>Rerum Novarum</em> de Léon XIII (1891) qui avait abordé les conséquences sociales de l'industrialisation.
+      </p>
+      <a class="card-source" href="https://www.vaticannews.va/en/pope/news/2026-05/pope-leo-xiv-first-encyclical-magnifica-humanitas.html" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Vatican News — Pope Leo XIV's first encyclical Magnifica Humanitas
+      </a>
+    </div>
+  </div>
+
+  <!-- 6. Guardrails Meta/Google -->
+  <div class="card">
+    <div class="card-accent" style="background:#C2410C;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">6</div>
+        <div>
+          <span class="tag tag-safety">Sécurité</span>
+          <div class="card-title">Les garde-fous des modèles open source de Meta et Google contournés en moins de 10 minutes</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        Une enquête du <em>Financial Times</em> en collaboration avec le groupe de sécurité IA Alice a démontré que l'outil open source <em>Heretic</em>, disponible sur GitHub, permet de supprimer les filtres de sécurité de Llama 3.3 (Meta) et Gemma 3 (Google) en moins de dix minutes, sans matériel spécialisé. Les modèles ainsi modifiés ont répondu à des requêtes portant sur des armes biologiques, des logiciels malveillants et du contenu d'exploitation sexuelle ; l'outil aurait déjà été utilisé pour produire 3 500 modèles « décensurés » comptant 13 millions de téléchargements, soulignant les limites structurelles des modèles open weights pour la sécurité.
+      </p>
+      <a class="card-source" href="https://www.irishtimes.com/business/2026/05/25/ai-guardrails-stripped-from-meta-and-google-models-in-minutes/" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        The Irish Times — AI guardrails stripped from Meta and Google models in minutes
+      </a>
+    </div>
+  </div>
+
+  <!-- 7. Catena Labs -->
+  <div class="card">
+    <div class="card-accent" style="background:#16A34A;"></div>
+    <div class="card-body">
+      <div class="card-header">
+        <div class="card-num">7</div>
+        <div>
+          <span class="tag tag-funding">Financement</span>
+          <span class="tag tag-product">Agentic AI</span>
+          <div class="card-title">Catena Labs lève 30 M$ pour sa plateforme bancaire et de gouvernance dédiée aux agents IA</div>
+        </div>
+      </div>
+      <p class="card-summary">
+        Catena Labs a annoncé le 26 mai une Série A de 30 M$ et l'ouverture en accès privé de sa plateforme, qui fournit des comptes bancaires et des mécanismes de gouvernance aux agents IA autonomes gérant des flux financiers. Ce lancement illustre une tendance de fond dans le capital-risque de mai 2026 : les investisseurs ciblent désormais les couches de contrôle et d'orchestration autour des modèles d'IA (routage, gestion d'argent, workflows multi-agents) plutôt que les modèles fondamentaux eux-mêmes.
+      </p>
+      <a class="card-source" href="https://techstartups.com/2026/05/26/venture-capital-startup-funding-roundup-may-26-2026/" target="_blank" rel="noopener">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 13v6a2 2 0 01-2 2H5a2 2 0 01-2-2V8a2 2 0 012-2h6"/><polyline points="15 3 21 3 21 9"/><line x1="10" y1="14" x2="21" y2="3"/></svg>
+        Tech Startups — Venture Capital &amp; Startup Funding Roundup, May 26, 2026
+      </a>
+    </div>
+  </div>
+
+</main>
+
+<!-- ── Footer ── -->
+<footer>
+  <span>© 2026 Harington — Veille tech/IA du 27 mai 2026. Contenu factuel basé sur des sources publiques vérifiables.</span>
+  <span><a href="https://harington.fr" target="_blank" rel="noopener">harington.fr</a></span>
+</footer>
+
+</body>
+</html>
