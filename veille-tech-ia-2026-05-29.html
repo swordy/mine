@@ -1,0 +1,356 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 29 mai 2026 | Harington</title>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600;700&family=Inter:wght@300;400;500;600&display=swap" rel="stylesheet" />
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #1a2744;
+      --navy-lt: #223060;
+      --gold:    #c9a84c;
+      --gold-lt: #e8c97a;
+      --light:   #f7f6f2;
+      --white:   #ffffff;
+      --text:    #2c2c2c;
+      --muted:   #6b7280;
+      --border:  #e2ddd5;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.7;
+      font-size: 15px;
+    }
+
+    /* ── HEADER ────────────────────────────────────────────── */
+    header {
+      background: var(--navy);
+      padding: 32px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    .logo {
+      font-family: 'Playfair Display', serif;
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      letter-spacing: 0.04em;
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .header-meta {
+      font-size: 12px;
+      color: rgba(255,255,255,0.55);
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      text-align: right;
+    }
+
+    /* ── HERO BAND ─────────────────────────────────────────── */
+    .hero {
+      background: linear-gradient(135deg, var(--navy-lt) 0%, var(--navy) 100%);
+      padding: 56px 48px 48px;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .hero-label {
+      font-size: 10px;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--gold);
+      font-weight: 600;
+      margin-bottom: 14px;
+    }
+
+    .hero h1 {
+      font-family: 'Playfair Display', serif;
+      font-size: 36px;
+      color: var(--white);
+      font-weight: 700;
+      line-height: 1.2;
+      max-width: 640px;
+    }
+
+    .hero-sub {
+      margin-top: 16px;
+      color: rgba(255,255,255,0.65);
+      font-size: 14px;
+      max-width: 560px;
+    }
+
+    /* ── MAIN GRID ─────────────────────────────────────────── */
+    main {
+      max-width: 960px;
+      margin: 0 auto;
+      padding: 48px 24px 80px;
+    }
+
+    .section-title {
+      font-size: 10px;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: var(--muted);
+      font-weight: 600;
+      padding-bottom: 12px;
+      border-bottom: 1px solid var(--border);
+      margin-bottom: 32px;
+    }
+
+    /* ── NEWS CARD ─────────────────────────────────────────── */
+    .news-grid {
+      display: grid;
+      gap: 24px;
+    }
+
+    .card {
+      background: var(--white);
+      border-radius: 6px;
+      border: 1px solid var(--border);
+      overflow: hidden;
+      display: grid;
+      grid-template-columns: 4px 1fr;
+      transition: box-shadow .2s;
+    }
+
+    .card:hover {
+      box-shadow: 0 6px 24px rgba(26,39,68,.10);
+    }
+
+    .card-accent {
+      background: var(--gold);
+    }
+
+    .card-accent.blue { background: var(--navy); }
+    .card-accent.navy-lt { background: var(--navy-lt); }
+
+    .card-body {
+      padding: 28px 32px;
+    }
+
+    .card-tag {
+      font-size: 10px;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      font-weight: 600;
+      color: var(--gold);
+      margin-bottom: 10px;
+    }
+
+    .card-tag.blue { color: var(--navy); }
+
+    .card h2 {
+      font-family: 'Playfair Display', serif;
+      font-size: 19px;
+      font-weight: 600;
+      color: var(--navy);
+      margin-bottom: 12px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 14px;
+      color: #444;
+      line-height: 1.75;
+      margin-bottom: 18px;
+    }
+
+    .card a.source {
+      font-size: 12px;
+      color: var(--navy);
+      font-weight: 500;
+      text-decoration: none;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color .15s;
+    }
+
+    .card a.source:hover {
+      color: var(--gold);
+    }
+
+    .card a.source::before {
+      content: '↗ ';
+      font-size: 11px;
+    }
+
+    /* ── TOP 2 HIGHLIGHTED ─────────────────────────────────── */
+    .card.featured {
+      grid-template-columns: 1fr;
+      border-top: 4px solid var(--gold);
+    }
+
+    .card.featured .card-body {
+      padding: 32px 36px;
+    }
+
+    .card.featured h2 {
+      font-size: 22px;
+    }
+
+    .highlight-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 24px;
+      margin-bottom: 24px;
+    }
+
+    /* ── FOOTER ────────────────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      padding: 28px 48px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+    }
+
+    footer .logo-sm {
+      font-family: 'Playfair Display', serif;
+      font-size: 16px;
+      color: rgba(255,255,255,0.6);
+    }
+
+    footer .logo-sm span { color: var(--gold); }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.4);
+    }
+
+    /* ── RESPONSIVE ────────────────────────────────────────── */
+    @media (max-width: 680px) {
+      header, footer { padding: 24px 20px; flex-direction: column; gap: 12px; }
+      .hero { padding: 36px 20px 32px; }
+      .hero h1 { font-size: 26px; }
+      .highlight-row { grid-template-columns: 1fr; }
+      main { padding: 32px 16px 60px; }
+      .card-body { padding: 20px; }
+    }
+  </style>
+</head>
+<body>
+
+<!-- HEADER -->
+<header>
+  <div class="logo">H<span>A</span>RINGTON</div>
+  <div class="header-meta">
+    Veille tech &amp; IA<br />
+    29 mai 2026
+  </div>
+</header>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="hero-label">Bulletin hebdomadaire · Édition du jour</div>
+  <h1>Veille tech/IA — 29 mai 2026</h1>
+  <p class="hero-sub">Sept actualités marquantes sélectionnées pour leur impact sur l'écosystème technologique et le marché de l'intelligence artificielle. Sources vérifiées, faits uniquement.</p>
+</div>
+
+<!-- MAIN -->
+<main>
+  <div class="section-title">À la une — Financement &amp; valorisations</div>
+
+  <!-- Top 2 featured -->
+  <div class="highlight-row">
+
+    <!-- 1 -->
+    <div class="card featured">
+      <div class="card-body">
+        <div class="card-tag">Levée de fonds · 28 mai</div>
+        <h2>Anthropic lève 65 milliards de dollars en Série H et frôle la valorisation de 1 000 milliards</h2>
+        <p>La startup d'IA Anthropic a annoncé le 28 mai une levée de 65 milliards de dollars (Série H), portant sa valorisation post-money à 965 milliards de dollars — la plus haute jamais atteinte par une entreprise d'IA non cotée. Le tour a été co-mené par Altimeter Capital, Sequoia, Coatue et GIC, avec la participation de plus de vingt autres investisseurs institutionnels ; il inclut 15 milliards d'engagements préexistants de partenaires hyperscalers dont Amazon (5 milliards), ainsi que des partenaires stratégiques mémoire et stockage — Micron, Samsung et SK hynix.</p>
+        <a href="https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/" class="source" target="_blank" rel="noopener">TechCrunch</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card featured">
+      <div class="card-body">
+        <div class="card-tag">Levée de fonds · 27 mai</div>
+        <h2>Cognition (Devin) lève 1 milliard de dollars et est valorisée à 26 milliards</h2>
+        <p>Cognition AI, éditeur de l'agent de codage autonome Devin, a bouclé un tour supérieur à 1 milliard de dollars co-mené par Lux Capital, General Catalyst et 8VC, avec la participation de Founders Fund de Peter Thiel. La startup était valorisée 10,2 milliards en septembre 2025 ; elle a plus que doublé sa valorisation en huit mois, portée par un run-rate de revenus de 492 millions de dollars et une adoption enterprise de Devin multipliée par dix depuis janvier 2026.</p>
+        <a href="https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/" class="source" target="_blank" rel="noopener">TechCrunch</a>
+      </div>
+    </div>
+
+  </div>
+
+  <!-- Cards 3–7 -->
+  <div class="news-grid">
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-accent blue"></div>
+      <div class="card-body">
+        <div class="card-tag blue">Infrastructure · 28 mai</div>
+        <h2>Mistral AI lève 830 millions de dollars en dette pour son data center en région parisienne</h2>
+        <p>La startup française Mistral AI a annoncé le 28 mai une facilité de dette de 830 millions de dollars destinée à financer la construction d'un data center près de Paris, dont un premier site de 10 mégawatts à Les Ulis (Essonne) prévu d'ouvrir au second semestre 2026. Cette initiative s'inscrit dans un plan d'investissement de 4 milliards d'euros visant une capacité totale de 200 mégawatts fin 2027 et 1 gigawatt d'ici 2030, en partie louée à d'autres acteurs du secteur.</p>
+        <a href="https://www.datacenterdynamics.com/en/news/mistral-ai-raises-830m-in-debt-financing-for-data-center-in-paris-france/" class="source" target="_blank" rel="noopener">Data Center Dynamics</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-tag">Levée de fonds · 26 mai</div>
+        <h2>OpenRouter lève 113 millions de dollars en Série B menée par CapitalG (Google Ventures)</h2>
+        <p>OpenRouter, plateforme d'accès unifié à plus de 300 modèles d'IA via une API unique, a clôturé un tour de 113 millions de dollars mené par CapitalG — le bras investissement de Google — avec NVentures (NVIDIA), ServiceNow Ventures et Databricks Ventures. La valorisation atteint 1,3 milliard de dollars, plus du double de celle affichée il y a un an ; la plateforme traite désormais 100 000 milliards de tokens par mois, soit cinq fois plus qu'en novembre 2025.</p>
+        <a href="https://techcrunch.com/2026/05/26/openrouter-more-than-doubles-valuation-to-1-3b-in-a-year/" class="source" target="_blank" rel="noopener">TechCrunch</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-accent navy-lt"></div>
+      <div class="card-body">
+        <div class="card-tag">Industrie · 28 mai</div>
+        <h2>Mistral rejette la critique du pape Léon XIV sur l'usage militaire de l'IA</h2>
+        <p>Le PDG de Mistral AI a publiquement réfuté les déclarations du pape Léon XIV condamnant l'utilisation de l'intelligence artificielle à des fins militaires, affirmant que l'IA peut au contraire réduire les pertes humaines en rendant les systèmes d'armement plus précis et discriminants. L'incident survient alors que Mistral développe des offres à destination de la défense et illustre les tensions croissantes entre acteurs de l'IA et instances religieuses ou éthiques sur la gouvernance des usages sensibles.</p>
+        <a href="https://www.rte.ie/news/business/2026/0528/1575749-mistral-defends-military-ai-expands-data-centres/" class="source" target="_blank" rel="noopener">RTÉ News</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-accent blue"></div>
+      <div class="card-body">
+        <div class="card-tag blue">Cybersécurité · Mai 2026</div>
+        <h2>Le Forum économique mondial classe l'IA comme première menace cybersécurité de 2026</h2>
+        <p>Un rapport du Forum économique mondial publié en mai 2026 révèle que 94 % des organisations interrogées considèrent l'IA comme le principal facteur d'aggravation du risque cyber cette année, surpassant tous les autres vecteurs d'attaque. La Banque centrale européenne a parallèlement mis en garde les établissements financiers : les grands modèles de langage sont désormais capables d'identifier des vulnérabilités dans les infrastructures vieillissantes à une vitesse que la majorité des banques ne parvient pas à suivre.</p>
+        <a href="https://techstartups.com/2026/05/28/top-tech-news-today-may-28-2026/" class="source" target="_blank" rel="noopener">Tech Startups</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-accent"></div>
+      <div class="card-body">
+        <div class="card-tag">Emploi &amp; IA · Mai 2026</div>
+        <h2>Wix supprime 1 000 postes en invoquant les gains de productivité générés par l'IA</h2>
+        <p>La plateforme de création de sites web Wix a annoncé la suppression d'environ 1 000 emplois, citant explicitement les gains de productivité liés à l'intelligence artificielle parmi les causes de cette réduction d'effectifs. Cette annonce s'inscrit dans un mouvement plus large : le PDG d'OpenAI Sam Altman a déclaré dans la même période qu'un effondrement généralisé de l'emploi restait improbable, tout en reconnaissant que certaines catégories de métiers — dont le support client — pourraient quasiment disparaître à court terme.</p>
+        <a href="https://techstartups.com/2026/05/28/top-tech-news-today-may-28-2026/" class="source" target="_blank" rel="noopener">Tech Startups</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<!-- FOOTER -->
+<footer>
+  <div class="logo-sm">H<span>A</span>RINGTON</div>
+  <p>Veille tech &amp; IA · 29 mai 2026 · Diffusion interne</p>
+</footer>
+
+</body>
+</html>
