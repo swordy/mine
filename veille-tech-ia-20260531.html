@@ -1,0 +1,404 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille tech/IA — 31 mai 2026</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Helvetica, Arial, sans-serif;
+      background: #f0f2f5;
+      color: #1a1a2e;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    .header {
+      background: #0f1d2e;
+      padding: 36px 48px 28px;
+      border-bottom: 3px solid #2563eb;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #2563eb;
+      margin-bottom: 6px;
+    }
+    .header h1 {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: -0.02em;
+    }
+    .header-meta {
+      text-align: right;
+    }
+    .edition-label {
+      font-size: 11px;
+      color: #64748b;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      display: block;
+      margin-bottom: 4px;
+    }
+    .edition-date {
+      font-size: 13px;
+      font-weight: 600;
+      color: #94a3b8;
+    }
+
+    /* ── Chapeau ── */
+    .intro {
+      max-width: 860px;
+      margin: 32px auto 0;
+      padding: 0 24px;
+    }
+    .intro p {
+      font-size: 14px;
+      color: #475569;
+      border-left: 3px solid #2563eb;
+      padding-left: 14px;
+      line-height: 1.7;
+    }
+
+    /* ── Grille des news ── */
+    .news-grid {
+      max-width: 860px;
+      margin: 28px auto 48px;
+      padding: 0 24px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    /* ── Carte ── */
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #e2e8f0;
+      padding: 24px 28px 20px;
+      display: grid;
+      grid-template-columns: 32px 1fr;
+      gap: 0 18px;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.07);
+    }
+
+    .card-number {
+      font-size: 13px;
+      font-weight: 800;
+      color: #2563eb;
+      margin-top: 3px;
+      opacity: 0.7;
+    }
+
+    .card-body {}
+
+    .card-tags {
+      display: flex;
+      gap: 6px;
+      margin-bottom: 9px;
+      flex-wrap: wrap;
+    }
+    .tag {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 2px 8px;
+      border-radius: 3px;
+      border: 1px solid currentColor;
+    }
+    .tag-funding   { color: #0ea5e9; border-color: #bae6fd; background: #f0f9ff; }
+    .tag-model     { color: #7c3aed; border-color: #ddd6fe; background: #f5f3ff; }
+    .tag-product   { color: #059669; border-color: #a7f3d0; background: #ecfdf5; }
+    .tag-pricing   { color: #b45309; border-color: #fde68a; background: #fffbeb; }
+    .tag-research  { color: #dc2626; border-color: #fecaca; background: #fff5f5; }
+    .tag-agent     { color: #0f766e; border-color: #99f6e4; background: #f0fdfa; }
+
+    .card-date {
+      font-size: 11px;
+      color: #94a3b8;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0f1d2e;
+      letter-spacing: -0.01em;
+      line-height: 1.35;
+      margin-bottom: 10px;
+    }
+
+    .card-summary {
+      font-size: 13.5px;
+      color: #374151;
+      line-height: 1.7;
+      margin-bottom: 14px;
+    }
+
+    .card-source {
+      font-size: 12px;
+    }
+    .card-source a {
+      color: #2563eb;
+      text-decoration: none;
+      font-weight: 500;
+    }
+    .card-source a:hover {
+      text-decoration: underline;
+    }
+    .source-icon {
+      margin-right: 4px;
+      opacity: 0.6;
+    }
+
+    /* ── Séparateur thématique ── */
+    .section-label {
+      max-width: 860px;
+      margin: 8px auto -4px;
+      padding: 0 24px;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #94a3b8;
+    }
+
+    /* ── Footer ── */
+    .footer {
+      background: #0f1d2e;
+      padding: 24px 48px;
+      text-align: center;
+    }
+    .footer-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+    .footer p {
+      font-size: 12px;
+      color: #475569;
+      margin-bottom: 4px;
+    }
+    .footer .footer-brand {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: #2563eb;
+    }
+    .footer-disclaimer {
+      font-size: 11px;
+      color: #334155;
+      margin-top: 10px;
+      line-height: 1.5;
+    }
+
+    @media (max-width: 600px) {
+      .header { padding: 24px 20px 20px; }
+      .header-inner { flex-direction: column; align-items: flex-start; }
+      .header-meta { text-align: left; }
+      .news-grid { padding: 0 12px; }
+      .card { padding: 18px 16px; grid-template-columns: 24px 1fr; gap: 0 12px; }
+      .intro { padding: 0 12px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ═══════════════════ HEADER ═══════════════════ -->
+  <header class="header">
+    <div class="header-inner">
+      <div>
+        <div class="brand">Harington · Intelligence &amp; Veille</div>
+        <h1>Veille tech/IA — 31 mai 2026</h1>
+      </div>
+      <div class="header-meta">
+        <span class="edition-label">Édition</span>
+        <span class="edition-date">7 actualités sélectionnées</span>
+      </div>
+    </div>
+  </header>
+
+  <!-- ═══════════════════ INTRO ════════════════════ -->
+  <div class="intro">
+    <p>
+      Sélection des faits marquants des derniers jours dans les domaines de l'IA et de la tech :
+      levées de fonds, sorties de modèles, repositionnements tarifaires et annonces produit vérifiées.
+      Toutes les informations sont sourcées ; les éléments non confirmés ont été écartés.
+    </p>
+  </div>
+
+  <!-- ═══════════════════ NEWS ══════════════════════ -->
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-number">01</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-funding">Levée de fonds</span>
+        </div>
+        <div class="card-date">28 mai 2026</div>
+        <div class="card-title">Anthropic lève 65 Md$ en Série H et dépasse OpenAI en valorisation</div>
+        <div class="card-summary">
+          Anthropic a finalisé un tour de table de 65 milliards de dollars co-piloté par Altimeter Capital, Sequoia Capital, Dragoneer et Greenoaks, portant sa valorisation post-money à 965 milliards de dollars — la plus élevée jamais atteinte par une startup d'IA. Des acteurs industriels tels que Samsung, SK Hynix et Micron ont également participé au tour. Le revenu annualisé de l'entreprise a franchi 47 milliards de dollars plus tôt en mai, porté principalement par la demande pour l'assistant de codage Claude Code.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/" target="_blank">TechCrunch — Anthropic raises $65 billion</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-number">02</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-model">Modèle</span>
+          <span class="tag tag-product">Annonce produit</span>
+        </div>
+        <div class="card-date">28 mai 2026</div>
+        <div class="card-title">Claude Opus 4.8 lancé ; Anthropic annonce le modèle "Mythos" à venir</div>
+        <div class="card-summary">
+          Anthropic a publié Claude Opus 4.8, nouvelle version phare améliorant les capacités agentiques, le codage avancé et la correction de soi du modèle. En marge de la levée de fonds, l'entreprise a annoncé qu'un nouveau modèle dénommé "Mythos" serait disponible en large diffusion dans les prochaines semaines, sans préciser de date exacte.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://fortune.com/2026/05/29/anthropic-raises-65-billion-at-record-965-billion-valuation-promises-mythos-ai-model-in-wide-release-in-coming-weeks-releases-claude-opus-4-8/" target="_blank">Fortune — Anthropic raises $65B, Mythos model coming soon</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-number">03</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-product">Annonce produit</span>
+          <span class="tag tag-agent">Agents</span>
+          <span class="tag tag-model">Modèle</span>
+        </div>
+        <div class="card-date">Mai 2026 — Google I/O</div>
+        <div class="card-title">Google I/O 2026 : Gemini 3.5 Flash, Gemini Omni et l'agent autonome Gemini Spark</div>
+        <div class="card-summary">
+          Google a présenté Gemini 3.5 Flash, premier modèle d'une famille alliant intelligence de niveau frontier et rapidité d'exécution, affichant des performances supérieures à Gemini 3.1 Pro sur les benchmarks de codage et d'agentique. Gemini Omni cible la compréhension multimodale avancée (texte, image, vidéo, audio). Gemini Spark est un agent 24/7 fonctionnant en arrière-plan sur des machines virtuelles cloud, capable d'exécuter des tâches longue durée même lorsque l'appareil de l'utilisateur est éteint.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://blog.google/innovation-and-ai/technology/ai/google-io-2026-all-our-announcements/" target="_blank">Google Blog — 100 things announced at Google I/O 2026</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-number">04</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-funding">Levée de fonds</span>
+          <span class="tag tag-agent">Agents</span>
+        </div>
+        <div class="card-date">27–30 mai 2026</div>
+        <div class="card-title">Cognition AI lève 1 Md$ à 26 Md$ de valorisation pour son agent de codage Devin</div>
+        <div class="card-summary">
+          Cognition, créateur de l'agent autonome de développement Devin, a levé plus d'un milliard de dollars auprès de Lux Capital, General Catalyst et 8VC, accompagnés de Founders Fund, Ribbit Capital et plusieurs autres. Le revenu annualisé de l'entreprise s'établit à 492 millions de dollars, avec une croissance de 50 % par mois sur six mois consécutifs. Mercedes-Benz, NASA et Goldman Sachs figurent parmi ses clients entreprises.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://techcrunch.com/2026/05/27/ai-coding-startup-cognition-raises-1b-at-25b-pre-money-valuation/" target="_blank">TechCrunch — Cognition raises $1B at $25B pre-money valuation</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-number">05</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-model">Modèle</span>
+          <span class="tag tag-agent">Agents</span>
+        </div>
+        <div class="card-date">20 mai 2026</div>
+        <div class="card-title">Alibaba lance Qwen3.7-Max avec une fenêtre de contexte de 1 million de tokens</div>
+        <div class="card-summary">
+          Alibaba a présenté Qwen3.7-Max à l'Alibaba Cloud Summit, un modèle de raisonnement agentique doté d'une fenêtre de contexte de 1 million de tokens et d'un mode de réflexion étendue (chain-of-thought). Le modèle peut maintenir une exécution autonome continue pendant plus de 35 heures sur une tâche unique. Il est disponible uniquement en API à 2,50 $ par million de tokens en entrée ; aucune version open-weight n'est prévue à ce stade.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://www.marktechpost.com/2026/05/21/qwen-introduces-qwen3-7-max-a-reasoning-agent-model-with-a-1m-token-context-window/" target="_blank">MarkTechPost — Qwen3.7-Max, a Reasoning Agent Model With a 1M-Token Context Window</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-number">06</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-pricing">Tarification</span>
+        </div>
+        <div class="card-date">22 mai 2026</div>
+        <div class="card-title">DeepSeek officialise une réduction tarifaire permanente de 75 % sur son modèle V4-Pro</div>
+        <div class="card-summary">
+          DeepSeek a confirmé que le tarif promotionnel appliqué à son modèle V4-Pro — soit un quart du prix initial — devenait le tarif officiel permanent à compter du 22 mai, date initialement prévue pour la fin de la période promotionnelle. Cette décision accentue la pression concurrentielle sur les fournisseurs d'API de modèles, notamment dans le segment entreprise où DeepSeek gagne en adoption.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://llm-stats.com/ai-news" target="_blank">LLM Stats — LLM News Today (May 2026)</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-number">07</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag tag-model">Modèle</span>
+          <span class="tag tag-agent">Agents</span>
+        </div>
+        <div class="card-date">4 mai 2026</div>
+        <div class="card-title">Google publie la famille Gemma 4, optimisée pour le raisonnement et les workflows agentiques</div>
+        <div class="card-summary">
+          Google a mis à disposition la famille de modèles open Gemma 4, conçue spécifiquement pour les tâches de raisonnement avancé et les pipelines agentiques, avec un ratio intelligence/paramètre revendiqué comme supérieur aux précédentes versions. La mise à jour embarque également l'algorithme TurboQuant, qui réduit significativement l'empreinte mémoire du cache KV, permettant aux modèles à grande fenêtre de contexte de fonctionner avec moins de ressources.
+        </div>
+        <div class="card-source">
+          <span class="source-icon">↗</span>
+          <a href="https://www.devflokers.com/blog/ai-news-may-2026-models-papers-open-source" target="_blank">devFlokers — AI News May 3–4, 2026: Models, Papers &amp; Open Source</a>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /news-grid -->
+
+  <!-- ═══════════════════ FOOTER ════════════════════ -->
+  <footer class="footer">
+    <div class="footer-inner">
+      <div class="footer-brand">Harington · Veille Intelligence Artificielle</div>
+      <p style="margin-top:8px;">Produit le 31 mai 2026 · Usage interne</p>
+      <p class="footer-disclaimer">
+        Ce bulletin est généré à partir de sources publiques vérifiables. Les informations non confirmées ont été écartées.<br>
+        Sources principales : TechCrunch, Fortune, CNBC, Google Blog, MarkTechPost, LLM Stats, devFlokers.
+      </p>
+    </div>
+  </footer>
+
+</body>
+</html>
