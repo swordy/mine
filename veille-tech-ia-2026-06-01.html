@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 1er juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>1er juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anthropic lève 65 milliards de dollars et frôle la valorisation au billion</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a annoncé une Série H de 65 milliards de dollars, portant sa valorisation
+          post-money à 965 milliards — dépassant pour la première fois celle d'OpenAI. Le tour
+          est co-mené par Altimeter Capital, Sequoia Capital et plusieurs grands fonds institutionnels,
+          dont 5 milliards supplémentaires d'Amazon. Le chiffre d'affaires annualisé (run-rate)
+          de la société a franchi les 47 milliards de dollars ce même mois.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/28/anthropic-raises-65-billion-nears-1t-valuation-ahead-of-ipo/" target="_blank">TechCrunch — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Anthropic lance Claude Opus 4.8 avec les workflows dynamiques dans Claude Code</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          Simultanément à sa levée de fonds, Anthropic a rendu Claude Opus 4.8 disponible en
+          général. Le modèle introduit les workflows dynamiques dans Claude Code, permettant
+          d'orchestrer des centaines de sous-agents en parallèle au sein d'une même session
+          pour des migrations de bases de code à grande échelle. Sur SWE-Bench Pro, le modèle
+          atteint 69,2 %, dépassant GPT-5.5 et Gemini 3.1 Pro sur ce benchmark.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank">Anthropic — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Google rend Gemini 3.5 Flash disponible en général, premier Flash à surpasser un modèle Pro</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">19 mai 2026</p>
+        <p class="news-summary">
+          Google a mis Gemini 3.5 Flash en disponibilité générale, avec une fenêtre de contexte
+          d'un million de tokens et une vitesse de génération quatre fois supérieure aux modèles
+          de même niveau. Il s'agit du premier modèle de la gamme Flash à dépasser un modèle Pro
+          (Gemini 3.1 Pro) sur les benchmarks de codage et de tâches agentiques. La tarification
+          est fixée à 1,50 $ par million de tokens en entrée et 9 $ par million en sortie.
+        </p>
+        <p class="news-source">Source : <a href="https://datanorth.ai/news/google-releases-gemini-3-5-flash" target="_blank">DataNorth AI — mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">NVIDIA dévoile le SoC N1X à Computex 2026, premiers PC Windows sur architecture ARM NVIDIA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Matériel · Annonce</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          Jensen Huang a présenté le N1X lors de Computex 2026 à Taïwan : un SoC ARM à 20 cœurs
+          CPU (conçu avec MediaTek) associé à 6 144 cœurs CUDA Blackwell, gravé en 3 nm TSMC.
+          Les performances graphiques sont annoncées au niveau d'une RTX 5070. Dell, HP, Lenovo,
+          ASUS et Microsoft Surface commercialiseront des laptops équipés N1X à partir de la fin
+          2026.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/31/nvidias-new-chip-to-power-fresh-line-of-windows-laptops-by-dell-hp.html" target="_blank">CNBC — 31 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">GitHub Copilot bascule en facturation par token le 1er juin, suscitant des inquiétudes chez les développeurs</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Tarification</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          À compter de ce jour, tous les abonnements GitHub Copilot passent à un modèle de
+          facturation fondé sur la consommation de tokens (1 AI Credit = 0,01 $) en lieu et
+          place des requêtes forfaitaires. Les complétions de code standard ne consomment pas
+          de crédits, mais l'utilisation des modèles avancés (GPT-5.x, Claude Opus) en consomme.
+          Plusieurs développeurs estiment que leurs coûts effectifs pourraient être multipliés
+          par dix à cinquante selon leur usage.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/30/what-a-joke-github-copilots-new-token-based-billing-spurs-consternation-among-devs/" target="_blank">TechCrunch — 30 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Thea Energy lève 100 millions de dollars pour construire un démonstrateur de fusion nucléaire</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Énergie</span>
+        <p class="news-date">27 mai 2026</p>
+        <p class="news-summary">
+          La startup de Princeton a bouclé une Série B de 100 millions de dollars conduite par
+          l'US Innovative Technology Fund, portant son financement total à 130 millions. Les
+          fonds financeront la construction du démonstrateur Eos — un réacteur à stellarateur
+          à aimants modulaires imprimables — dont la mise en service est prévue pour 2030. Une
+          centrale commerciale nommée Helios est visée pour 2034.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/27/with-a-new-100m-raise-princetons-thea-energy-is-now-a-top-funded-fusion-startup/" target="_blank">TechCrunch — 27 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">CVPR 2026 enregistre un record de 16 000 soumissions de papers, Apple présente 14 travaux de recherche</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Conférence</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          La conférence CVPR 2026 (Denver) a reçu 16 092 soumissions de papers, soit une hausse
+          de 24 % par rapport à 2025 ; environ un quart ont été acceptés, donnant lieu à
+          4 089 présentations. Apple y soumettra 14 travaux couvrant la génération d'images,
+          la compréhension spatiale et le raisonnement multimodal — une présentation notable
+          compte tenu de la discrétion habituelle de l'entreprise dans les publications académiques.
+        </p>
+        <p class="news-source">Source : <a href="https://www.prnewswire.com/news-releases/cvpr-2026-fields-16-000-paper-submissions-on-technical-advances-in-ai-302784529.html" target="_blank">PR Newswire — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 1er juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
