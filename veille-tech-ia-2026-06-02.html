@@ -1,0 +1,450 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 2 juin 2026</title>
+  <style>
+    :root {
+      --navy: #0f1f3d;
+      --navy-mid: #1a3260;
+      --gold: #c9a84c;
+      --gold-light: #e8c97a;
+      --white: #ffffff;
+      --off-white: #f7f6f3;
+      --text: #1c1c1e;
+      --text-muted: #5a5a6e;
+      --border: #ddd8ce;
+      --tag-bg: #eef1f8;
+      --tag-color: #1a3260;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Georgia', 'Times New Roman', serif;
+      background: var(--off-white);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* HEADER */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0;
+    }
+
+    .header-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 22px 48px;
+      border-bottom: 1px solid rgba(255,255,255,0.1);
+    }
+
+    .logo {
+      font-family: 'Georgia', serif;
+      font-size: 1.5rem;
+      font-weight: normal;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--white);
+    }
+
+    .logo span {
+      color: var(--gold);
+    }
+
+    .header-meta {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+
+    .header-body {
+      padding: 40px 48px 36px;
+    }
+
+    .edition-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.7rem;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 14px;
+    }
+
+    .header-body h1 {
+      font-size: 2.1rem;
+      font-weight: normal;
+      color: var(--white);
+      line-height: 1.25;
+      max-width: 680px;
+    }
+
+    .header-body h1 em {
+      color: var(--gold-light);
+      font-style: normal;
+    }
+
+    .header-subtitle {
+      margin-top: 14px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.88rem;
+      color: rgba(255,255,255,0.55);
+      max-width: 560px;
+    }
+
+    .gold-bar {
+      height: 3px;
+      background: linear-gradient(90deg, var(--gold) 0%, var(--gold-light) 60%, transparent 100%);
+    }
+
+    /* MAIN */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 48px 24px 64px;
+    }
+
+    /* ARTICLE CARD */
+    .article {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--navy);
+      margin-bottom: 28px;
+      padding: 28px 32px 24px;
+      position: relative;
+    }
+
+    .article:hover {
+      border-left-color: var(--gold);
+      box-shadow: 0 2px 12px rgba(15,31,61,0.07);
+    }
+
+    .article-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .article-number {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.7rem;
+      font-weight: bold;
+      letter-spacing: 0.1em;
+      color: var(--white);
+      background: var(--navy);
+      min-width: 28px;
+      height: 28px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .article-title-block {
+      flex: 1;
+    }
+
+    .article-tag {
+      display: inline-block;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.65rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--tag-color);
+      background: var(--tag-bg);
+      padding: 2px 8px;
+      margin-bottom: 8px;
+    }
+
+    .article-title {
+      font-size: 1.15rem;
+      font-weight: normal;
+      color: var(--navy);
+      line-height: 1.35;
+    }
+
+    .article-date {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      color: var(--text-muted);
+      margin-bottom: 12px;
+      padding-left: 44px;
+    }
+
+    .article-summary {
+      padding-left: 44px;
+      font-size: 0.95rem;
+      color: #2c2c3a;
+      line-height: 1.7;
+    }
+
+    .article-summary p + p {
+      margin-top: 8px;
+    }
+
+    .article-source {
+      padding-left: 44px;
+      margin-top: 16px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.75rem;
+    }
+
+    .article-source a {
+      color: var(--gold);
+      text-decoration: none;
+      border-bottom: 1px solid rgba(201,168,76,0.3);
+      transition: border-color 0.2s;
+    }
+
+    .article-source a:hover {
+      border-color: var(--gold);
+    }
+
+    .source-label {
+      color: var(--text-muted);
+      margin-right: 6px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+    }
+
+    /* DIVIDER */
+    .section-divider {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      margin: 36px 0 28px;
+    }
+
+    .section-divider-label {
+      font-family: 'Arial', sans-serif;
+      font-size: 0.68rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--text-muted);
+      white-space: nowrap;
+    }
+
+    .section-divider-line {
+      flex: 1;
+      height: 1px;
+      background: var(--border);
+    }
+
+    /* FOOTER */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.4);
+      text-align: center;
+      padding: 28px 24px;
+      font-family: 'Arial', sans-serif;
+      font-size: 0.72rem;
+      letter-spacing: 0.06em;
+      line-height: 1.8;
+    }
+
+    footer strong {
+      color: var(--gold);
+      font-weight: normal;
+    }
+
+    footer .disclaimer {
+      margin-top: 8px;
+      font-size: 0.67rem;
+      color: rgba(255,255,255,0.25);
+      max-width: 540px;
+      margin-left: auto;
+      margin-right: auto;
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-top">
+    <div class="logo">H<span>A</span>RINGTON</div>
+    <div class="header-meta">Intelligence &amp; Veille Stratégique</div>
+  </div>
+  <div class="header-body">
+    <div class="edition-label">Veille Tech / IA &nbsp;·&nbsp; Édition quotidienne</div>
+    <h1>Les 7 actualités marquantes<br/>de la <em>tech et de l'IA</em></h1>
+    <p class="header-subtitle">Sélection factuelle des faits saillants des dernières 24–48 heures, à destination des équipes Harington.</p>
+  </div>
+  <div class="gold-bar"></div>
+</header>
+
+<main>
+
+  <p style="font-family:'Arial',sans-serif;font-size:0.8rem;color:var(--text-muted);margin-bottom:32px;">
+    <strong style="color:var(--navy);">2 juin 2026</strong> &nbsp;·&nbsp; Sources primaires vérifiées &nbsp;·&nbsp; 7 actualités sélectionnées
+  </p>
+
+  <!-- 1 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">01</div>
+      <div class="article-title-block">
+        <div class="article-tag">IPO · Financement</div>
+        <h2 class="article-title">Anthropic dépose un S-1 confidentiel auprès de la SEC en vue d'une introduction en bourse</h2>
+      </div>
+    </div>
+    <div class="article-date">1er juin 2026</div>
+    <div class="article-summary">
+      <p>La startup d'IA Anthropic a soumis de façon confidentielle un formulaire S-1 à la Securities and Exchange Commission, ouvrant formellement la voie à une éventuelle IPO. Sa valorisation est estimée à environ 965 milliards de dollars après un Series H de 65 milliards, avec un chiffre d'affaires annualisé déclaré de 47 milliards de dollars.</p>
+      <p>Anthropic rejoint OpenAI et SpaceX dans ce qui se présente comme l'une des vagues d'introductions en bourse tech les plus denses jamais observées. Le nombre d'actions et le prix de l'offre n'ont pas encore été fixés.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/" target="_blank">TechCrunch — Anthropic files to go public</a>
+    </div>
+  </article>
+
+  <!-- 2 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">02</div>
+      <div class="article-title-block">
+        <div class="article-tag">Infrastructure · Investissement</div>
+        <h2 class="article-title">SoftBank s'engage à investir 75 milliards d'euros dans des data centers IA en France</h2>
+      </div>
+    </div>
+    <div class="article-date">1er juin 2026 — Sommet Choose France, Versailles</div>
+    <div class="article-summary">
+      <p>À l'occasion du sommet Choose France, SoftBank a annoncé la construction de 5 GW de data centers dédiés à l'intelligence artificielle sur le territoire français, dont une première tranche de 45 milliards d'euros d'ici 2031 concentrée sur trois sites dans les Hauts-de-France (Dunkerque, Bosquel, Bouchain).</p>
+      <p>Le projet mobilise Schneider Electric pour l'installation modulaire au port de Dunkerque, EDF pour la mise à disposition d'un site industriel à Bouchain, et la startup française Sesterce pour un campus d'un gigawatt à Bosquel. SoftBank évoque la création de plusieurs milliers d'emplois.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://www.bloomberg.com/news/articles/2026-05-30/softbank-to-invest-some-75-billion-in-ai-in-france-reports-say" target="_blank">Bloomberg — SoftBank to Build AI Data Centers in France With €75 Billion Investment</a>
+    </div>
+  </article>
+
+  <!-- 3 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">03</div>
+      <div class="article-title-block">
+        <div class="article-tag">Politique industrielle · IA</div>
+        <h2 class="article-title">Choose France 2026 : 93 milliards d'euros d'investissements étrangers annoncés en une journée</h2>
+      </div>
+    </div>
+    <div class="article-date">1er juin 2026 — Château de Versailles</div>
+    <div class="article-summary">
+      <p>La 9e édition du sommet Choose France, présidée par Emmanuel Macron, a enregistré 93 milliards d'euros d'engagements d'investissement et la création annoncée de plus de 15 000 emplois. Outre SoftBank, figurent parmi les annonceurs le fonds canadien Brookfield (10 milliards d'euros en infrastructures), le fonds émirati MGX associé à Bpifrance (7,5 milliards d'euros pour un second campus de calcul), Salesforce (2 milliards de dollars d'ici 2030) et Databricks (plus de 300 millions de dollars d'ici 2028).</p>
+      <p>La majorité des engagements cible directement les infrastructures d'IA, confirmant la France comme un axe prioritaire d'implantation pour les acteurs mondiaux du secteur.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://www.franceinfo.fr/economie/investissements-massifs-dans-l-ia-nouveaux-sites-amazon-decouvrez-les-principales-annonces-du-sommet-choose-france_8039438.html" target="_blank">Franceinfo — Principales annonces du sommet Choose France</a>
+    </div>
+  </article>
+
+  <div class="section-divider">
+    <span class="section-divider-label">Modèles &amp; Produits</span>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- 4 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">04</div>
+      <div class="article-title-block">
+        <div class="article-tag">Hardware · IA embarquée</div>
+        <h2 class="article-title">NVIDIA dévoile le RTX Spark au Computex 2026 : un superchip conçu pour les agents IA sur PC Windows</h2>
+      </div>
+    </div>
+    <div class="article-date">Fin mai 2026 — Computex, Taipei</div>
+    <div class="article-summary">
+      <p>NVIDIA a présenté le RTX Spark, un superchip intégrant un GPU Blackwell (6 144 cœurs CUDA), jusqu'à 20 cœurs CPU Arm, et 128 Go de mémoire LPDDR5X unifiée. La puce offre 1 pétaflop de performance IA et 300 Go/s de bande passante mémoire, dans une enveloppe énergétique pensée pour les laptops et mini-PCs Windows.</p>
+      <p>Les premiers appareils équipés seront commercialisés à l'automne 2026 par ASUS, Dell, HP, Lenovo et Microsoft Surface. Adobe a annoncé une refonte de Photoshop et Premiere pour tirer parti du RTX Spark, avec des gains de performance IA annoncés à ×2.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://www.tomshardware.com/laptops/nvidia-unveils-rtx-spark-superchip-at-computex-2026-new-platform-promises-to-turn-windows-into-an-agentic-ai-os-with-arm-cpu-blackwell-gpu-and-128gb-unified-memory" target="_blank">Tom's Hardware — Nvidia unveils RTX Spark Superchip at Computex 2026</a>
+    </div>
+  </article>
+
+  <!-- 5 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">05</div>
+      <div class="article-title-block">
+        <div class="article-tag">Modèle IA · Google</div>
+        <h2 class="article-title">Google lance Gemini 3.5 Flash avec des capacités agentiques natives à Google I/O 2026</h2>
+      </div>
+    </div>
+    <div class="article-date">19 mai 2026 — Google I/O</div>
+    <div class="article-summary">
+      <p>Gemini 3.5 Flash dépasse Gemini 3.1 Pro sur les benchmarks de code, d'agents et de compréhension multimodale, avec une vitesse d'inférence 4 fois supérieure et un tarif environ 40 % inférieur (1,50 $ par million de tokens en entrée). La fenêtre de contexte atteint 1 048 576 tokens avec support texte, image, audio et vidéo.</p>
+      <p>Google a simultanément lancé les Managed Agents dans l'API Gemini : un seul appel API orchestre un agent complet disposant d'outils, d'exécution de code dans un conteneur Linux isolé et d'une capacité de raisonnement dynamique. Gemini 3.5 Flash est désormais le modèle par défaut dans Google Search pour tous les utilisateurs.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://www.marktechpost.com/2026/05/20/google-introduces-gemini-3-5-flash-at-i-o-2026-a-faster-and-cheaper-model-for-ai-agents-and-coding/" target="_blank">MarkTechPost — Google Introduces Gemini 3.5 Flash at I/O 2026</a>
+    </div>
+  </article>
+
+  <div class="section-divider">
+    <span class="section-divider-label">Acquisitions &amp; Robotique</span>
+    <div class="section-divider-line"></div>
+  </div>
+
+  <!-- 6 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">06</div>
+      <div class="article-title-block">
+        <div class="article-tag">Acquisitions · DeepMind</div>
+        <h2 class="article-title">Google DeepMind recrute les équipes de Contextual AI via un accord de ~100 millions de dollars</h2>
+      </div>
+    </div>
+    <div class="article-date">19 mai 2026</div>
+    <div class="article-summary">
+      <p>Google DeepMind a conclu un accord de licence technologique avec la startup Contextual AI pour recruter plus de 20 chercheurs, dont son co-fondateur et CEO Douwe Kiela. Le montant de la transaction est estimé entre 80 et 100 millions de dollars selon les sources.</p>
+      <p>La structure de l'opération — licence technologique assortie d'un transfert de talents — reproduit le schéma des précédents accords de Google avec Windsurf (2,4 milliards de dollars) et Character.AI (2024), permettant d'éviter l'examen des autorités antitrust américaines.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://www.bloomberg.com/news/articles/2026-05-19/google-hires-staff-from-bezos-backed-contextual-ai-in-licensing-deal" target="_blank">Bloomberg — Google Hires Staff From Bezos-Backed Contextual AI In Licensing Deal</a>
+    </div>
+  </article>
+
+  <!-- 7 -->
+  <article class="article">
+    <div class="article-header">
+      <div class="article-number">07</div>
+      <div class="article-title-block">
+        <div class="article-tag">Robotique · Financement</div>
+        <h2 class="article-title">Robotera lève plus de 200 millions de dollars pour ses robots humanoïdes déployés dans la logistique</h2>
+      </div>
+    </div>
+    <div class="article-date">Mai 2026</div>
+    <div class="article-summary">
+      <p>La startup chinoise Robotera a bouclé un tour de financement supérieur à 200 millions de dollars mené par SF Group, avec une croissance déclarée de plus de 300 % sur la période. Ses robots humanoïdes opèrent dans plus de 10 centres logistiques en partenariat avec China Post et SF Group, avec des livraisons en milliers d'unités amorcées au deuxième trimestre 2026.</p>
+      <p>Cette levée s'inscrit dans une dynamique sectorielle soutenue : selon les données disponibles, la robotique humanoïde pourrait attirer plus de 20 milliards de dollars d'investissements sur l'ensemble de l'année 2026, après la validation commerciale réalisée par Figure AI.</p>
+    </div>
+    <div class="article-source">
+      <span class="source-label">Source</span>
+      <a href="https://theaiinsider.tech/2026/05/08/chinas-humanoid-robot-maker-robotera-raises-over-usd-200m-in-new-funding-round/" target="_blank">The AI Insider — China's Humanoid Robot Maker Robotera Raises Over USD $200M</a>
+    </div>
+  </article>
+
+</main>
+
+<footer>
+  <strong>HARINGTON</strong> &nbsp;·&nbsp; Veille Stratégique Tech &amp; IA<br/>
+  Édition du 2 juin 2026 &nbsp;·&nbsp; Diffusion interne
+  <p class="disclaimer">
+    Ce document est produit à des fins d'information interne. Les informations présentées sont issues de sources publiques vérifiées à la date de publication. Harington ne saurait être tenu responsable d'éventuelles inexactitudes ou évolutions postérieures à la date de parution.
+  </p>
+</footer>
+
+</body>
+</html>
