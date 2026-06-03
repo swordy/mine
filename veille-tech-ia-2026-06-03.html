@@ -1,0 +1,302 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Veille tech/IA — 3 juin 2026</title>
+  <style>
+    :root {
+      --primary: #1a2d5a;
+      --accent: #0072ce;
+      --light: #f4f7fc;
+      --border: #d0daea;
+      --text: #1e2a3a;
+      --muted: #5c6d82;
+      --card-bg: #ffffff;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Helvetica Neue, Arial, sans-serif;
+      background: var(--light);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    header {
+      background: var(--primary);
+      color: white;
+      padding: 36px 48px;
+      border-bottom: 4px solid var(--accent);
+    }
+
+    header .brand {
+      font-size: 11px;
+      letter-spacing: 3px;
+      text-transform: uppercase;
+      color: #8aaede;
+      margin-bottom: 10px;
+    }
+
+    header h1 {
+      font-size: 26px;
+      font-weight: 700;
+      letter-spacing: -0.3px;
+    }
+
+    header .meta {
+      margin-top: 8px;
+      font-size: 13px;
+      color: #8aaede;
+    }
+
+    main {
+      max-width: 860px;
+      margin: 40px auto;
+      padding: 0 24px;
+    }
+
+    .intro {
+      font-size: 13.5px;
+      color: var(--muted);
+      margin-bottom: 32px;
+      padding-bottom: 18px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 18px;
+    }
+
+    .news-card {
+      background: var(--card-bg);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 6px;
+      padding: 22px 26px;
+    }
+
+    .card-header {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-bottom: 10px;
+    }
+
+    .card-number {
+      display: inline-block;
+      background: var(--accent);
+      color: white;
+      font-size: 10px;
+      font-weight: 700;
+      padding: 2px 8px;
+      border-radius: 10px;
+      letter-spacing: 0.5px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--light);
+      color: var(--muted);
+      border: 1px solid var(--border);
+      font-size: 10px;
+      font-weight: 600;
+      padding: 2px 8px;
+      border-radius: 10px;
+      text-transform: uppercase;
+      letter-spacing: 0.5px;
+    }
+
+    .news-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--primary);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .news-card p {
+      font-size: 13.5px;
+      color: var(--text);
+      margin-bottom: 14px;
+      line-height: 1.7;
+    }
+
+    .source-link {
+      font-size: 12px;
+      color: var(--accent);
+      text-decoration: none;
+      font-weight: 500;
+    }
+
+    .source-link::before {
+      content: "→ ";
+    }
+
+    .source-link:hover {
+      text-decoration: underline;
+    }
+
+    footer {
+      max-width: 860px;
+      margin: 40px auto 60px;
+      padding: 20px 24px;
+      border-top: 1px solid var(--border);
+      font-size: 11.5px;
+      color: var(--muted);
+      text-align: center;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 24px 20px; }
+      main { padding: 0 12px; }
+      .news-card { padding: 16px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="brand">Harington — Intelligence économique</div>
+  <h1>Veille tech/IA — 3 juin 2026</h1>
+  <div class="meta">7 actualités marquantes des dernières 24 h &nbsp;·&nbsp; Édition quotidienne</div>
+</header>
+
+<main>
+  <p class="intro">
+    Sélection factuelle des annonces les plus significatives : modèles IA, hardware, marchés, véhicules
+    autonomes, cybersécurité et financement. Sources primaires uniquement ; aucun élément non vérifiable
+    n'est inclus.
+  </p>
+
+  <div class="news-grid">
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">01</span>
+        <span class="card-tag">Modèles IA</span>
+      </div>
+      <h2>Microsoft dévoile 7 modèles IA maison à Build 2026, dont MAI-Thinking-1 et MAI-Code-1-Flash</h2>
+      <p>
+        Lors de sa conférence Build à San Francisco, Microsoft a présenté sa famille de modèles MAI,
+        entraînés intégralement sur des données sous licence commerciale, sans distillation de modèles
+        tiers dont ceux d'OpenAI. MAI-Thinking-1 est le premier modèle de raisonnement interne de la
+        firme ; MAI-Code-1-Flash, dédié à la génération de code, est déployé dans GitHub Copilot pour
+        les utilisateurs Visual Studio Code et affiche une meilleure efficacité prix/performance que
+        Claude Haiku 4.5 selon Microsoft.
+      </p>
+      <a class="source-link" href="https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html" target="_blank">CNBC — 2 juin 2026</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">02</span>
+        <span class="card-tag">Hardware</span>
+      </div>
+      <h2>Nvidia présente le RTX Spark, son premier SoC IA pour PC, à Computex 2026</h2>
+      <p>
+        À Taipei, Jensen Huang a dévoilé la puce RTX Spark (processeur N1X), fruit d'un partenariat
+        avec Microsoft et MediaTek : elle associe un GPU Blackwell et un CPU Arm en un seul
+        System-on-Chip doté de 128 Go de mémoire unifiée, supprimant le goulot d'étranglement
+        CPU/GPU pour les charges IA locales. Le chip sera disponible à l'automne sur des PC Windows
+        de Dell, HP, ASUS, Lenovo et MSI ; son annonce a entraîné un recul des actions AMD, Intel
+        et Qualcomm.
+      </p>
+      <a class="source-link" href="https://www.cnbc.com/2026/06/02/nvidias-new-pc-chips-are-ceos-bid-to-own-every-part-of-ai-stack.html" target="_blank">CNBC — 2 juin 2026</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">03</span>
+        <span class="card-tag">Marchés</span>
+      </div>
+      <h2>SpaceX prépare son roadshow IPO autour du 8 juin, avec xAI intégré dans l'offre</h2>
+      <p>
+        SpaceX prévoit de débuter son roadshow institutionnel la semaine du 8 juin pour une
+        introduction en bourse sur le Nasdaq (ticker SPCX) ciblant une valorisation de
+        1 750 milliards de dollars. La société travaille avec ses banques pour affiner le récit
+        autour de xAI, son activité d'intelligence artificielle déficitaire ; une large part des
+        actions serait réservée aux investisseurs individuels, une pratique inédite à cette échelle
+        selon le directeur financier de SpaceX.
+      </p>
+      <a class="source-link" href="https://www.cnbc.com/video/2026/06/02/spacex-working-to-fine-tune-xai-story-ahead-of-ipo-roadshow.html" target="_blank">CNBC — 2 juin 2026</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">04</span>
+        <span class="card-tag">Classements IA</span>
+      </div>
+      <h2>Alibaba s'impose dans le top 5 mondial du classement coding IA avec Qwen3.7-Max</h2>
+      <p>
+        Le modèle Qwen3.7-Max d'Alibaba a atteint la 4e place du Code Arena — leaderboard mesurant
+        la capacité des modèles à construire des applications web — avec un score de 1 541, devançant
+        les modèles d'OpenAI et de Google. Alibaba devient le seul acteur autre qu'Anthropic à
+        figurer dans le top 5 ; les quatre autres places sont occupées par des variantes de Claude,
+        et OpenAI est sorti du top 10 selon le classement de juin 2026.
+      </p>
+      <a class="source-link" href="https://www.scmp.com/tech/tech-trends/article/3355039/alibabas-new-ai-model-scores-higher-openai-google-rivals-coding-ranking" target="_blank">South China Morning Post</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">05</span>
+        <span class="card-tag">Véhicules autonomes</span>
+      </div>
+      <h2>Uber, Autobrains et Nvidia lancent un programme de robotaxis à Munich sur NVIDIA DRIVE Hyperion</h2>
+      <p>
+        Annoncé à la GPU Technology Conference Taipei, le programme associe le réseau Uber, la
+        technologie de conduite autonome par agents spécialisés d'Autobrains et la plateforme
+        NVIDIA DRIVE Hyperion de niveau 4. Munich a été retenu comme premier site de déploiement
+        européen pour sa réglementation et ses infrastructures ; le lancement commercial reste
+        soumis à l'approbation des autorités, et le modèle est conçu pour être agnostique du
+        constructeur automobile.
+      </p>
+      <a class="source-link" href="https://investor.uber.com/news-events/news/press-release-details/2026/Autobrains-and-Uber-to-Launch-Agentic-AI-Robotaxi-Program-in-Munich-built-on-NVIDIA-DRIVE-Hyperion-2026-yMEt3xDSDA/default.aspx" target="_blank">Uber Investor Relations — 2 juin 2026</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">06</span>
+        <span class="card-tag">Cybersécurité IA</span>
+      </div>
+      <h2>Anthropic étend l'accès à Claude Mythos Preview à 150 organisations via Project Glasswing</h2>
+      <p>
+        Claude Mythos Preview, un modèle capable d'identifier des vulnérabilités zero-day dans les
+        principaux systèmes d'exploitation et navigateurs, n'est pas mis à disposition publiquement
+        par Anthropic en raison des risques de sécurité. L'accès est contrôlé via le consortium
+        Project Glasswing, étendu à 150 nouvelles organisations dont des opérateurs d'infrastructures
+        critiques, pour coordonner la détection et la correction de failles avant toute diffusion
+        plus large.
+      </p>
+      <a class="source-link" href="https://www.cybersecuritydive.com/news/ai-anthropic-claude-mythos-project-glasswing-expand/821714/" target="_blank">Cybersecurity Dive</a>
+    </div>
+
+    <div class="news-card">
+      <div class="card-header">
+        <span class="card-number">07</span>
+        <span class="card-tag">Financement</span>
+      </div>
+      <h2>Shield AI lève 1,5 milliard de dollars en Série G, valorisée à 12,7 milliards</h2>
+      <p>
+        La startup spécialisée en IA pour la défense a bouclé un tour de Série G de 1,5 milliard
+        de dollars, dans le cadre d'un package de financement total de 2,25 milliards de dollars.
+        Cette levée s'inscrit dans un contexte de financement record pour le secteur defense-tech :
+        selon Crunchbase, les cinq premiers mois de 2026 ont déjà dépassé le total annuel établi
+        en 2025.
+      </p>
+      <a class="source-link" href="https://news.crunchbase.com/defense-tech/startup-venture-funding-all-time-record-ai-anduril/" target="_blank">Crunchbase News</a>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  Harington — Veille tech/IA &nbsp;·&nbsp; Édition du 3 juin 2026 &nbsp;·&nbsp; Sources : presse spécialisée et communiqués officiels uniquement
+</footer>
+
+</body>
+</html>
