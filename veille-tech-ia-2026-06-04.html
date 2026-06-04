@@ -1,0 +1,382 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 4 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>4 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">DeepSeek prépare un premier tour de table de 7,4 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds</span>
+        <p class="news-date">3–4 juin 2026</p>
+        <p class="news-summary">
+          La startup chinoise DeepSeek, connue pour ses modèles V3 et R1, prépare son premier
+          tour de table externe pour lever environ 7,4 milliards de dollars, ce qui pourrait la
+          valoriser entre 52 et 59 milliards selon les sources. Tencent envisagerait une
+          contribution de 10 milliards de yuans et CATL de 5 milliards ; le fondateur Liang
+          Wenfeng apporterait lui-même environ 40 % du total.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/06/03/deepseek-set-to-raise-7-4-billion-in-first-funding-round-targeting-valuation-as-high-as-59-billion/" target="_blank">Tech Startups — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Gemini 3.5 Flash passe en disponibilité générale</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">4 juin 2026</p>
+        <p class="news-summary">
+          Google a rendu Gemini 3.5 Flash accessible en disponibilité générale via l'API Gemini,
+          Vertex AI et les produits grand public (Gemini app, AI mode dans Search). Annoncé à
+          Google I/O le 19 mai, le modèle affiche 76,2 % sur Terminal-Bench 2.1 et 83,6 % sur
+          MCP Atlas, dépassant Gemini 3.1 Pro sur les benchmarks de coding et d'agents, pour un
+          tarif de 1,50 $/9 $ par million de tokens entrée/sortie.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/19/with-gemini-3-5-flash-google-bets-its-next-ai-wave-on-agents-not-chatbots/" target="_blank">TechCrunch — 19 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Microsoft dévoile MAI-Code-1-Flash à Build 2026, son premier modèle sans données OpenAI</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          À la conférence Build 2026, Microsoft a présenté MAI-Code-1-Flash (5 milliards de
+          paramètres) et MAI-Thinking-1, ses premiers modèles de fondation développés entièrement
+          sans données d'OpenAI. MAI-Code-1-Flash est disponible dans GitHub Copilot et VS Code ;
+          il devance Claude Haiku 4.5 sur les quatre benchmarks de coding évalués, avec une
+          avance de 16 points sur SWE-Bench Pro.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html" target="_blank">CNBC — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Trump signe un décret sur la revue préalable des modèles IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Réglementation</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          Le président américain a signé l'ordre exécutif "Promoting Advanced Artificial
+          Intelligence Innovation and Security", qui invite les entreprises d'IA à soumettre
+          volontairement leurs modèles les plus puissants à un examen gouvernemental 30 jours
+          avant leur publication. Le texte mandate également les agences fédérales pour
+          développer des benchmarks d'évaluation des capacités cyber des modèles et crée un
+          "clearinghouse" de cybersécurité IA destiné à partager les informations sur les
+          vulnérabilités.
+        </p>
+        <p class="news-source">Source : <a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/" target="_blank">Maison-Blanche — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Alphabet lève 84,75 milliards de dollars pour financer son infrastructure IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · Infrastructure</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          La maison-mère de Google a annoncé une émission d'actions représentant au total
+          84,75 milliards de dollars, dont un programme ATM de 40 milliards prévu au troisième
+          trimestre et un placement privé de 10 milliards accordé à Berkshire Hathaway (5 Mds$
+          en actions de classe A à 351,81 $ et 5 Mds$ en classe C à 348,20 $). Les fonds sont
+          destinés aux dépenses en capital pour la mise à l'échelle des data centers et de la
+          capacité de calcul IA.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/06/01/alphabet-plans-to-raise-80-billion-to-pay-for-ai-buildout/" target="_blank">TechCrunch — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Anthropic publie Claude Opus 4.8 : nouveau leader sur SWE-bench et l'AI Index</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Recherche</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a lancé Opus 4.8 le 28 mai, 41 jours après Opus 4.7, au même tarif (5 $/25 $
+          par million de tokens). Le modèle atteint 88,6 % sur SWE-bench Verified, 69,2 % sur
+          SWE-bench Pro et prend la première place de l'Artificial Analysis Intelligence Index
+          avec 61,4 points, devançant GPT-5.5. Le fast mode (2,5× la vitesse standard) est
+          désormais proposé à un tarif trois fois inférieur aux versions précédentes.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/claude-opus-4-8" target="_blank">Anthropic — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Google confirme Gemini 3.5 Pro en préversion Vertex pour les entreprises</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">Juin 2026 · GA attendue fin juin</p>
+        <p class="news-summary">
+          Google a confirmé que Gemini 3.5 Pro est accessible en aperçu limité pour les clients
+          Vertex AI Enterprise, avec une disponibilité générale attendue avant la fin juin 2026.
+          Selon les tests internes de Google, le modèle est capable de mener des pipelines de
+          coding autonomes et a conçu un système d'exploitation complet de A à Z ; ses
+          benchmarks dépassent ceux de Gemini 3.1 Pro sur l'ensemble des évaluations
+          d'agents et de raisonnement multimodal.
+        </p>
+        <p class="news-source">Source : <a href="https://blog.google/innovation-and-ai/models-and-research/gemini-models/gemini-3-5/" target="_blank">Google Blog — mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 4 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
