@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 6 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>6 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Switch Data Centers en discussions pour une levée à plus de 50 Md$ de valorisation</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Levée de fonds</span>
+        <p class="news-date">5 juin 2026</p>
+        <p class="news-summary">
+          L'opérateur de data centers Switch est en discussions avancées pour lever plusieurs
+          milliards de dollars à une valorisation dépassant 50 milliards, selon The Information.
+          Brookfield Asset Management, KKR et d'autres investisseurs institutionnels participent
+          aux négociations, portées par Goldman Sachs et JP Morgan. La levée, qui pourrait
+          précéder une introduction en bourse, intervient dans un contexte de demande sans précédent
+          en infrastructures de calcul liée à l'IA. Parmi les clients de Switch figurent Nvidia,
+          Tesla et FedEx.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/06/05/switch-in-talks-to-raise-funding-at-50-billion-plus-valuation-as-ai-data-center-demand-surges/" target="_blank">Tech Startups — 5 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">CVPR 2026 : record historique de soumissions, les modèles vision-langage dominent</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Conférence</span>
+        <p class="news-date">5 juin 2026 (ouverture de la conférence principale)</p>
+        <p class="news-summary">
+          La conférence CVPR 2026, ouverte le 5 juin à Denver, a accepté 4 089 papiers sur
+          16 092 soumissions — un record absolu représentant une hausse de 42 % par rapport
+          aux 2 878 papiers acceptés en 2025. Les modèles vision-langage (VLM et LMM) ont
+          plus que doublé leur part parmi les travaux mis en avant, passant de 4,9 % à 10,6 %,
+          ce qui en fait le sous-domaine le plus représenté de la conférence. L'IA pour la
+          robotique incarnée a également progressé de 2,9 % à 6,2 % des papiers.
+        </p>
+        <p class="news-source">Source : <a href="https://www.techtimes.com/articles/317852/20260605/cvpr-2026-breaks-records-multimodal-ai-doubles-share-4089-papers-rewrite-field-direction.htm" target="_blank">TechTimes — 5 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">DeepSeek en passe de lever 7,4 milliards de dollars dans son premier tour de financement externe</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Chine</span>
+        <p class="news-date">3 juin 2026</p>
+        <p class="news-summary">
+          La startup chinoise DeepSeek, connue pour ses modèles open-weight V3 et R1, est
+          proche de finaliser son tout premier tour de financement externe pour un montant
+          de 50 milliards de yuans (7,4 Md$), selon Bloomberg. Tencent et le fabricant de
+          batteries CATL figurent parmi les investisseurs, aux côtés du Fonds national
+          d'investissement en IA soutenu par l'État. La valorisation cible se situe entre
+          350 et 400 milliards de yuans, soit jusqu'à 59 milliards de dollars.
+        </p>
+        <p class="news-source">Source : <a href="https://www.bloomberg.com/news/articles/2026-06-03/deepseek-close-to-sealing-7-billion-funding-in-historic-ai-deal" target="_blank">Bloomberg — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Microsoft lance MAI-Thinking-1 et MAI-Code-1-Flash lors de Build 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Microsoft</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          Lors de Microsoft Build 2026 à San Francisco, Microsoft a présenté MAI-Thinking-1,
+          son premier modèle de raisonnement développé en interne sans recours aux données
+          ou à la distillation d'OpenAI. Le modèle, en architecture MoE avec 35 milliards
+          de paramètres actifs et une fenêtre contextuelle de 256 000 tokens, atteint 97 %
+          sur le benchmark AIME 2025. MAI-Code-1-Flash (137 Md de paramètres, 5 Md actifs)
+          est déployé dans GitHub Copilot pour tous les utilisateurs Visual Studio Code.
+        </p>
+        <p class="news-source">Source : <a href="https://www.neowin.net/news/microsoft-unveils-mai-thinking-1-reasoning-and-mai-code-1-coding-models/" target="_blank">Neowin — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Anthropic dépose confidentiellement un dossier d'introduction en bourse</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          Anthropic a déposé confidentiellement une déclaration d'enregistrement auprès de
+          la SEC en vue d'une introduction en bourse, quelques jours après la clôture de sa
+          Série H à 65 milliards de dollars. La levée, menée par Altimeter Capital, Sequoia
+          et d'autres investisseurs, valorise la société à 965 milliards de dollars
+          post-money — soit presque le triple de sa valorisation de février 2026 — et inclut
+          15 milliards d'investissements préengagés par des hyperscalers, dont 5 milliards
+          d'Amazon. Le chiffre d'affaires annualisé de la société dépasse 47 milliards de dollars.
+        </p>
+        <p class="news-source">Source : <a href="https://fortune.com/2026/06/01/anthropic-confidentially-files-ipo-965-billion-valuation/" target="_blank">Fortune — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Sakana AI : "The AI Scientist" publie un article qui passe le premier tour de la revue par les pairs</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Nature</span>
+        <p class="news-date">Publication dans Nature — juin 2026</p>
+        <p class="news-summary">
+          Sakana AI, en collaboration avec l'Université de Colombie-Britannique, le Vector
+          Institute et Oxford, a publié dans Nature un article détaillant "The AI Scientist",
+          un système capable d'automatiser l'intégralité du cycle de recherche scientifique —
+          de la génération d'idées à la rédaction du manuscrit et à l'auto-évaluation. Un
+          article produit sans intervention humaine a franchi le premier tour de revue par
+          les pairs lors d'un workshop ICLR, surpassant 55 % des soumissions humaines sur
+          le même critère de scoring.
+        </p>
+        <p class="news-source">Source : <a href="https://www.nature.com/articles/s41586-026-10265-5" target="_blank">Nature — 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Google DeepMind's Co-Scientist passe du statut de démo de recherche à une publication dans Nature</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Google DeepMind</span>
+        <p class="news-date">21 mai 2026</p>
+        <p class="news-summary">
+          Google DeepMind a annoncé la publication dans Nature de son système Co-Scientist,
+          un agent IA conçu pour assister les chercheurs dans la formulation d'hypothèses
+          scientifiques, la revue de la littérature et la conception d'expériences. Le passage
+          d'une démonstration interne à une publication dans une revue à comité de lecture
+          constitue une validation externe de l'approche. Le système vise à accélérer la
+          recherche dans des domaines à forte intensité de données comme la biologie et la chimie.
+        </p>
+        <p class="news-source">Source : <a href="https://labcritics.com/blog/2026/05/21/google-deepminds-co-scientist-graduates-from-research-demo-to-nature-paper/" target="_blank">Labcritics — 21 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 6 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
