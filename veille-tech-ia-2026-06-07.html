@@ -1,0 +1,378 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 7 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>7 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anthropic dépose confidentiellement son S-1 en vue d'une introduction en bourse</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          Anthropic a soumis de façon confidentielle un document S-1 à la SEC le 1er juin 2026,
+          en vue d'une introduction en bourse dont la date et le prix restent à définir selon les
+          conditions de marché. Le dépôt intervient quelques jours après la clôture d'une levée
+          Series H de 65 milliards de dollars qui valorise la société à 965 milliards, devançant
+          OpenAI dans la course aux IPO du secteur IA.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/" target="_blank">TechCrunch — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Anthropic lance Claude Opus 4.8 avec des "dynamic workflows" pour agents à grande échelle</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a mis en disponibilité générale Claude Opus 4.8, doté d'une fonctionnalité
+          "dynamic workflows" permettant à Claude Code de décomposer et d'exécuter des projets
+          de très grande envergure de façon autonome. Sur le benchmark Online-Mind2Web de navigation
+          web et d'utilisation d'ordinateur, le modèle atteint 84 %, devançant GPT-5.5 à coût
+          équivalent; le mode rapide est désormais trois fois moins cher que pour les versions précédentes.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/05/28/anthropic-releases-opus-4-8-with-new-dynamic-workflow-tool/" target="_blank">TechCrunch — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Un modèle OpenAI réfute la conjecture d'Erdős, ouverte depuis 80 ans</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Mathématiques</span>
+        <p class="news-date">20 mai 2026</p>
+        <p class="news-summary">
+          Un modèle interne d'OpenAI a réfuté la conjecture de distance unitaire d'Erdős —
+          un problème ouvert en géométrie discrète depuis 1946 — en produisant une famille
+          infinie de contre-exemples représentant une amélioration polynomiale sur les bornes connues.
+          La preuve a été vérifiée par des mathématiciens externes, dont le médaillé Fields
+          Tim Gowers, qui la qualifie de "jalon dans les mathématiques de l'IA."
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/model-disproves-discrete-geometry-conjecture/" target="_blank">OpenAI — 20 mai 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">ChatGPT franchit 1 milliard d'utilisateurs actifs mensuels</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Adoption</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          ChatGPT a dépassé 1 milliard d'utilisateurs actifs mensuels en mai 2026, devenant
+          l'application la plus rapide à atteindre ce palier — moins de trois ans après son
+          lancement — devant TikTok, Instagram et YouTube selon les données Sensor Tower citées
+          par Reuters. À titre de comparaison, Claude d'Anthropic compte 56 millions d'utilisateurs
+          mais affiche une croissance de 640 % sur un an.
+        </p>
+        <p class="news-source">Source : <a href="https://americanbazaaronline.com/2026/06/03/chatgpt-reaches-1-billion-monthly-users-becoming-fastest-app-to-hit-milestone-482055/" target="_blank">American Bazaar — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">WeRide, Uber et AVOMO lancent le premier service de robotaxi commercial en Espagne</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Mobilité autonome</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          WeRide, Uber et AVOMO ont annoncé le 2 juin le lancement d'un pilote de robotaxi
+          commercial à Madrid, premier service de ce type en Espagne, accessible via l'application
+          Uber avec des opérateurs à bord dans un premier temps. Madrid constitue la quatrième
+          des 15 villes prévues dans l'accord global WeRide-Uber; le service est déjà opérationnel
+          sans conducteur à Abu Dhabi et Dubaï.
+        </p>
+        <p class="news-source">Source : <a href="https://www.globenewswire.com/news-release/2026/06/02/3304896/0/en/WeRide-Uber-and-AVOMO-Bring-Robotaxis-to-Madrid.html" target="_blank">GlobeNewswire — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">BYD confirme le développement de robots humanoïdes sous le nom de projet "Yao-Shun-Yu"</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Robotique · Hardware</span>
+        <p class="news-date">4 juin 2026</p>
+        <p class="news-summary">
+          BYD a officiellement confirmé le développement de robots humanoïdes via son projet
+          "Yao-Shun-Yu", initié en 2022 au sein de sa 15e unité commerciale dédiée à l'intégration
+          électronique et à l'intelligence. Environ 150 prototypes sont en test dans les usines du
+          groupe; l'objectif affiché est de déployer 20 000 unités en interne d'ici fin 2026 et
+          de produire 50 000 robots par an dans un nouveau parc industriel à Xi'an.
+        </p>
+        <p class="news-source">Source : <a href="https://carnewschina.com/2026/06/04/byd-confirms-humanoid-robot-development-says-future-sales-could-use-dealer-network/" target="_blank">Car News China — 4 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Microsoft présente MAI-Code-1-Flash, son premier modèle de code développé en interne</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">2–3 juin 2026</p>
+        <p class="news-summary">
+          Lors de sa conférence Build 2026, Microsoft a dévoilé MAI-Code-1-Flash, son premier
+          modèle de génération de code développé entièrement en interne, sans recours à OpenAI.
+          L'annonce marque un pivot stratégique : Copilot évolue en plateforme agnostique en
+          termes de modèles, réduisant la dépendance de Microsoft vis-à-vis d'OpenAI tout en
+          abaissant les coûts d'inférence pour les développeurs.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html" target="_blank">CNBC — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 7 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
