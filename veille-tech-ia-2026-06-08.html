@@ -1,0 +1,473 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 8 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --brand-dark:   #1a1e2e;
+      --brand-navy:   #232a42;
+      --brand-gold:   #c9a84c;
+      --brand-gold-light: #e4c97a;
+      --brand-text:   #1c1c2e;
+      --brand-muted:  #6b7280;
+      --brand-border: #e5e7eb;
+      --brand-bg:     #f8f9fb;
+      --card-bg:      #ffffff;
+      --tag-bg:       #f0f4ff;
+      --tag-text:     #3b4fb8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+      background: var(--brand-bg);
+      color: var(--brand-text);
+      line-height: 1.6;
+      min-height: 100vh;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--brand-dark);
+      padding: 0 2.5rem;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      height: 64px;
+      border-bottom: 3px solid var(--brand-gold);
+    }
+
+    .logo {
+      font-size: 1.25rem;
+      font-weight: 700;
+      color: #fff;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+    }
+
+    .logo span { color: var(--brand-gold); }
+
+    header nav {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    /* ── Hero band ── */
+    .hero {
+      background: var(--brand-navy);
+      padding: 2.5rem 2.5rem 2rem;
+      border-bottom: 1px solid rgba(201,168,76,0.25);
+    }
+
+    .hero-eyebrow {
+      font-size: 0.7rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-gold);
+      margin-bottom: 0.6rem;
+    }
+
+    .hero h1 {
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.2;
+      margin-bottom: 0.5rem;
+    }
+
+    .hero-meta {
+      font-size: 0.85rem;
+      color: rgba(255,255,255,0.45);
+    }
+
+    /* ── Content wrapper ── */
+    .wrapper {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 2.5rem 1.5rem 4rem;
+    }
+
+    /* ── Section label ── */
+    .section-label {
+      font-size: 0.7rem;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--brand-muted);
+      margin-bottom: 1.25rem;
+      padding-bottom: 0.5rem;
+      border-bottom: 1px solid var(--brand-border);
+    }
+
+    /* ── News cards ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 1.25rem;
+    }
+
+    .card {
+      background: var(--card-bg);
+      border: 1px solid var(--brand-border);
+      border-radius: 10px;
+      padding: 1.5rem 1.75rem;
+      display: grid;
+      grid-template-columns: 3rem 1fr;
+      gap: 0 1.25rem;
+      transition: box-shadow 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 20px rgba(0,0,0,0.06);
+      border-color: rgba(201,168,76,0.35);
+    }
+
+    .card-number {
+      font-size: 2rem;
+      font-weight: 800;
+      color: var(--brand-gold-light);
+      line-height: 1;
+      padding-top: 0.2rem;
+      opacity: 0.55;
+    }
+
+    .card-body {}
+
+    .card-tags {
+      display: flex;
+      gap: 0.4rem;
+      flex-wrap: wrap;
+      margin-bottom: 0.65rem;
+    }
+
+    .tag {
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.06em;
+      text-transform: uppercase;
+      padding: 0.2rem 0.55rem;
+      border-radius: 100px;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+    }
+
+    .tag.funding  { background: #f0fdf4; color: #166534; }
+    .tag.model    { background: #eff6ff; color: #1e40af; }
+    .tag.product  { background: #faf5ff; color: #6b21a8; }
+    .tag.research { background: #fff7ed; color: #9a3412; }
+    .tag.event    { background: #fdf2f8; color: #86198f; }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--brand-text);
+      margin-bottom: 0.5rem;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 0.9rem;
+      color: #374151;
+      line-height: 1.65;
+      margin-bottom: 0.9rem;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 0.5rem;
+    }
+
+    .card-date {
+      font-size: 0.75rem;
+      color: var(--brand-muted);
+    }
+
+    .card-source a {
+      font-size: 0.78rem;
+      font-weight: 500;
+      color: var(--brand-gold);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 0.25rem;
+    }
+
+    .card-source a:hover { text-decoration: underline; }
+
+    .card-source a::after {
+      content: '↗';
+      font-size: 0.65rem;
+      opacity: 0.7;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--brand-dark);
+      text-align: center;
+      padding: 1.25rem;
+      font-size: 0.75rem;
+      color: rgba(255,255,255,0.3);
+      border-top: 1px solid rgba(201,168,76,0.15);
+    }
+
+    footer strong { color: var(--brand-gold); }
+
+    /* ── Disclaimer ── */
+    .disclaimer {
+      margin-top: 2.5rem;
+      padding: 1rem 1.25rem;
+      background: #fff;
+      border: 1px solid var(--brand-border);
+      border-left: 3px solid var(--brand-gold);
+      border-radius: 6px;
+      font-size: 0.78rem;
+      color: var(--brand-muted);
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 0 1rem; }
+      .hero  { padding: 1.5rem 1rem 1.25rem; }
+      .hero h1 { font-size: 1.35rem; }
+      .card { grid-template-columns: 1fr; }
+      .card-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="logo">H<span>.</span>arington</div>
+    <nav>Intelligence &amp; Veille</nav>
+  </header>
+
+  <div class="hero">
+    <div class="hero-eyebrow">Veille hebdomadaire</div>
+    <h1>Veille tech / IA — 8 juin 2026</h1>
+    <div class="hero-meta">7 actualités marquantes · Sources vérifiées · Édition du soir</div>
+  </div>
+
+  <div class="wrapper">
+
+    <div class="section-label">Actualités du jour et de la semaine</div>
+
+    <div class="news-list">
+
+      <!-- 1 -->
+      <article class="card">
+        <div class="card-number">01</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag event">Événement</span>
+            <span class="tag product">Produit</span>
+            <span class="tag model">IA</span>
+          </div>
+          <h2>Apple dévoile iOS 27, macOS 27 et une refonte de Siri propulsée par Google Gemini</h2>
+          <p>
+            Lors de la keynote d'ouverture de WWDC 2026, Apple a annoncé iOS 27 et macOS 27,
+            accompagnés d'une refonte complète de Siri transformée en chatbot conversationnel
+            basé sur les modèles Gemini de Google, sous licence depuis janvier 2026.
+            iOS 27 introduit également une nouvelle interface "Liquid Glass", des outils
+            d'édition photo génératifs (Extend, Enhance, Reframe) et une fenêtre de contexte
+            étendue pour Siri, qui peut désormais gérer des tâches multi-étapes complexes.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">8 juin 2026</span>
+            <span class="card-source">
+              <a href="https://cryptobriefing.com/apple-wwdc-2026-siri-ai-overhaul/" target="_blank" rel="noopener">
+                Crypto Briefing / CravingTech
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 2 -->
+      <article class="card">
+        <div class="card-number">02</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag funding">Levée de fonds</span>
+          </div>
+          <h2>Supabase lève 500 M$ en Série F à une valorisation de 10,5 Mds</h2>
+          <p>
+            La plateforme open source Supabase a annoncé le 4 juin une Série F de 500 millions
+            de dollars menée par GIC, avec Accel, Stripe, Coatue et Y Combinator, portant sa
+            valorisation à 10,5 milliards — soit un doublement en huit mois.
+            La croissance est alimentée par l'essor du "vibe coding" : les agents IA,
+            dont Claude Code (premier contributeur en 2026), sont désormais responsables de la
+            majorité des bases de données créées sur la plateforme.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">4–5 juin 2026</span>
+            <span class="card-source">
+              <a href="https://www.cnbc.com/2026/06/04/database-startup-supabase-raises-500-million-10point5-billion-valuation.html" target="_blank" rel="noopener">
+                CNBC / TechCrunch
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 3 -->
+      <article class="card">
+        <div class="card-number">03</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag funding">Levée de fonds</span>
+            <span class="tag model">IA générative</span>
+          </div>
+          <h2>Suno lève 400 M$ en Série D : la génération musicale IA franchit les 5 Mds de valorisation</h2>
+          <p>
+            Le 3 juin, Suno a annoncé une Série D de 400 millions de dollars à une valorisation
+            de 5,4 milliards, menée par Bond Capital et rejointe par IVP, Union Square Ventures
+            et Alkeon Capital — un chiffre plus de deux fois supérieur à sa valorisation de
+            novembre 2025.
+            La plateforme dépasse 2 millions d'abonnés payants et génère plus de 7 millions de
+            chansons par jour, malgré des litiges en cours avec Universal Music Group et Sony Music.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">3 juin 2026</span>
+            <span class="card-source">
+              <a href="https://techcrunch.com/2026/06/03/still-facing-copyright-lawsuits-ai-music-generator-suno-raises-another-400m/" target="_blank" rel="noopener">
+                TechCrunch / Variety
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 4 -->
+      <article class="card">
+        <div class="card-number">04</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag product">Programme partenaires</span>
+          </div>
+          <h2>Anthropic lance le Claude Partner Hub et un Services Track à trois niveaux</h2>
+          <p>
+            Anthropic a ouvert le 3 juin le Claude Partner Hub, un portail donnant aux
+            cabinets partenaires une visibilité sur leur niveau de certification, et un
+            Services Track structuré en trois paliers (Select, Preferred, Global Premier)
+            basé sur des critères objectifs de déploiement.
+            Depuis le lancement du Claude Partner Network en mars, plus de 40 000 entreprises
+            ont candidaté et 10 000 consultants ont obtenu une certification Claude.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">3 juin 2026</span>
+            <span class="card-source">
+              <a href="https://www.anthropic.com/news/services-track-partner-hub" target="_blank" rel="noopener">
+                Anthropic.com
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 5 -->
+      <article class="card">
+        <div class="card-number">05</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag model">Modèle IA</span>
+            <span class="tag product">Produit</span>
+          </div>
+          <h2>Microsoft présente MAI-Thinking-1 et MAI-Code-1-Flash lors de Build 2026</h2>
+          <p>
+            Le 2 juin, lors de la conférence Build 2026, Microsoft a dévoilé ses premiers modèles
+            d'IA maison : MAI-Thinking-1, un modèle de raisonnement Mixture of Experts de
+            35 milliards de paramètres actifs (256k tokens de contexte) entraîné sans distillation
+            de données tierces, et MAI-Code-1-Flash, un modèle de code optimisé pour GitHub Copilot.
+            MAI-Thinking-1 atteint 97 % sur le benchmark AIME 25 ; MAI-Code-1-Flash dépasse
+            Claude Haiku 4.5 sur les benchmarks de code, avec une avance de 16 points sur SWE-Bench Pro.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">2 juin 2026</span>
+            <span class="card-source">
+              <a href="https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html" target="_blank" rel="noopener">
+                CNBC / TechTimes
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 6 -->
+      <article class="card">
+        <div class="card-number">06</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag funding">Levée de fonds</span>
+            <span class="tag model">IA</span>
+          </div>
+          <h2>Anthropic clôture une Série H de 65 Mds$ à 965 Mds de valorisation</h2>
+          <p>
+            Anthropic a bouclé le 28 mai une Série H de 65 milliards de dollars à une valorisation
+            post-money de 965 milliards, codirigée par Capital Group, Coatue, ICONIQ et Sequoia,
+            avec la participation d'Amazon (5 Mds$) — dépassant OpenAI et visant une introduction
+            en bourse pour octobre 2026.
+            Le run-rate de revenus de l'entreprise a franchi 47 milliards de dollars, contre
+            une fraction de ce chiffre lors de son tour précédent en février.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">28 mai 2026</span>
+            <span class="card-source">
+              <a href="https://www.anthropic.com/news/series-h" target="_blank" rel="noopener">
+                Anthropic.com / TechCrunch
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+      <!-- 7 -->
+      <article class="card">
+        <div class="card-number">07</div>
+        <div class="card-body">
+          <div class="card-tags">
+            <span class="tag research">Recherche</span>
+          </div>
+          <h2>Sakana AI publie "AI Scientist v2" dans Nature : premier paper IA à passer le peer review</h2>
+          <p>
+            Sakana AI (Tokyo) a publié dans la revue Nature un article décrivant AI Scientist v2,
+            un système qui automatise l'intégralité du cycle de recherche scientifique : génération
+            d'idées, code, expériences, analyse et rédaction du manuscript.
+            Un article entièrement généré par le système a obtenu un score moyen de 6,33 lors d'un
+            processus de peer review rigoureux, surpassant 55 % des articles rédigés par des humains
+            — une première publiée dans une revue scientifique de premier rang.
+          </p>
+          <div class="card-footer">
+            <span class="card-date">Printemps 2026</span>
+            <span class="card-source">
+              <a href="https://sakana.ai/ai-scientist-nature/" target="_blank" rel="noopener">
+                Sakana AI / Nature
+              </a>
+            </span>
+          </div>
+        </div>
+      </article>
+
+    </div>
+
+    <div class="disclaimer">
+      Cette veille est générée à partir de sources ouvertes vérifiées. Les informations présentées
+      correspondent à l'état public des annonces au 8 juin 2026. Les valorisations et montants
+      sont ceux indiqués dans les communications officielles ou rapportés par des médias spécialisés.
+    </div>
+
+  </div>
+
+  <footer>
+    <strong>Harington</strong> · Veille Intelligence Artificielle · 8 juin 2026
+  </footer>
+
+</body>
+</html>
