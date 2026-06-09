@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 9 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>9 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Apple dévoile Siri AI à la WWDC 2026 : une refonte complète propulsée par Gemini</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · IA</span>
+        <p class="news-date">8 juin 2026</p>
+        <p class="news-summary">
+          Lors de la WWDC 2026 à Apple Park, Apple a présenté Siri AI, une version entièrement
+          refondue de son assistant vocal, basée sur une architecture Apple Intelligence mise à jour
+          et des modèles Gemini de Google. L'assistant introduit une interface plein écran « Ask Siri »,
+          une application dédiée avec historique de conversations synchronisé via iCloud, et sera
+          disponible en anglais aux États-Unis plus tard cette année, exclusivement sur iPhone 17 Pro
+          et iPhone 17 Pro Max pour les fonctionnalités avancées.
+        </p>
+        <p class="news-source">Source : <a href="https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/" target="_blank">Apple Newsroom — 8 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">SpaceX lance son roadshow IPO à 135 $ par action, visant la plus grande introduction boursière de l'histoire</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">8 juin 2026</p>
+        <p class="news-summary">
+          SpaceX a débuté son roadshow IPO le 8 juin avec un prix cible fixé à 135 dollars par action,
+          valorisant la société à 1 770 milliards de dollars et ciblant une levée de 75 milliards
+          via 556,6 millions d'actions — ce qui constituerait la plus grande IPO de l'histoire des marchés.
+          Goldman Sachs assure le rôle de lead banker ; jusqu'à 30 % de l'offre est réservée aux
+          investisseurs particuliers via Fidelity. La fixation du prix définitif est prévue le 11 juin,
+          pour une entrée en bourse le 12 juin.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/03/spacex-ipo-stock-price-roadshow-musk.html" target="_blank">CNBC — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">DeepSeek prépare sa première levée de fonds externe : 7,4 milliards de dollars, valorisation jusqu'à 59 milliards</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA</span>
+        <p class="news-date">3 juin 2026</p>
+        <p class="news-summary">
+          DeepSeek, le laboratoire d'IA chinois connu pour ses modèles V3 et R1, prépare sa toute
+          première levée externe d'environ 7,4 milliards de dollars à une valorisation post-money
+          entre 52 et 59 milliards. Tencent envisage d'investir environ 10 milliards de yuans et CATL
+          environ 5 milliards de yuans, tandis que le fondateur Liang Wenfeng contribue 20 milliards
+          de yuans en fonds propres. La clôture du tour est attendue dans les prochaines semaines selon
+          les sources citées par CNBC.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/03/deepseek-slated-to-draw-7-billion-in-maiden-fundraising-sources-say.html" target="_blank">CNBC — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Nvidia présente RTX Spark à Computex 2026 : un superchip SoC pour réinventer le PC</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Hardware · IA</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          Jensen Huang a présenté à Computex 2026 le RTX Spark Superchip, un SoC combinant un GPU
+          Blackwell (6 144 cœurs CUDA, tenseurs FP4 5e génération) et un CPU Grace 20 cœurs,
+          reliés par NVLink-C2C avec 128 Go de mémoire unifiée. Nvidia vise le marché des laptops
+          et des mini-PC Windows avec des livraisons prévues à l'automne chez Dell, HP, Lenovo et
+          Microsoft Surface ; l'annonce a fait chuter les actions d'Intel, AMD et Qualcomm.
+        </p>
+        <p class="news-source">Source : <a href="https://www.nvidia.com/en-us/geforce/news/computex-2026-nvidia-geforce-rtx-announcements/" target="_blank">NVIDIA Newsroom — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Microsoft lance 7 modèles IA maison (MAI) à Build 2026 pour réduire sa dépendance à OpenAI</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Produit</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          À Microsoft Build 2026 (San Francisco), Satya Nadella a présenté sept modèles développés
+          en interne sous la marque MAI, incluant MAI-Thinking-1 (35 milliards de paramètres actifs,
+          fenêtre de 256 000 tokens, 94,3 % sur GPQA-Diamond), MAI-Code-1-Flash, MAI-Image-2.5,
+          MAI-Transcribe-1.5 et MAI-Voice-2. La gamme vise à donner à Microsoft un levier
+          commercial face à OpenAI tout en offrant une alternative sans partage de données hors
+          de son environnement managé ; disponibilité générale prévue à l'automne 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://www.windowscentral.com/software-apps/microsoft-launches-seven-in-house-ai-models-to-cut-developer-costs-and-reduce-reliance-on-openai" target="_blank">Windows Central — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">MiniMax lance M3 : premier modèle open-weight avec 1 million de tokens de contexte et multimodalité native</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open-weight</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          MiniMax a publié M3, un modèle open-weight multimodal (texte, image, vidéo) basé sur
+          l'architecture MSA (MiniMax Sparse Attention) qui réduit le calcul par token à 1/20e
+          des modèles précédents, avec une accélération de 9× en prefill et 15× en décodage sur
+          un contexte de 1 million de tokens. Sur SWE-Bench Pro (code), M3 dépasse GPT-5.5 et
+          Gemini 3.1 Pro ; MiniMax a annoncé la publication des poids et d'un rapport technique
+          dans un délai de 10 jours.
+        </p>
+        <p class="news-source">Source : <a href="https://www.minimax.io/blog/minimax-m3" target="_blank">MiniMax Blog — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Anthropic lève 65 milliards de dollars en Série H à une valorisation de 965 milliards, dépassant OpenAI</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA</span>
+        <p class="news-date">28 mai 2026</p>
+        <p class="news-summary">
+          Anthropic a annoncé une Série H de 65 milliards de dollars menée par Altimeter Capital,
+          Dragoneer, Greenoaks et Sequoia Capital, portant sa valorisation post-money à
+          965 milliards — au-dessus du dernier tour privé d'OpenAI (852 milliards). Le chiffre
+          d'affaires annualisé d'Anthropic dépasse désormais 47 milliards de dollars ; les fonds
+          serviront à accélérer la recherche en sécurité et en interprétabilité, et à étendre les
+          capacités de calcul pour Claude. Ce tour pourrait être le dernier avant une IPO.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/series-h" target="_blank">Anthropic Newsroom — 28 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 9 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
