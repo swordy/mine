@@ -1,0 +1,334 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 11 juin 2026 | Harington</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    :root {
+      --navy:    #0d1b2a;
+      --navy-mid:#1a3250;
+      --accent:  #1d6fa4;
+      --accent-light: #2e9fd8;
+      --bg:      #f5f7fa;
+      --white:   #ffffff;
+      --text:    #1e2e3d;
+      --muted:   #6b7f92;
+      --border:  #dde4ec;
+      --tag-bg:  #e4f0f9;
+      --tag-text:#1d6fa4;
+      --font:    'Segoe UI', system-ui, -apple-system, sans-serif;
+    }
+
+    body {
+      font-family: var(--font);
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      color: var(--white);
+      padding: 0;
+    }
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 24px 28px;
+      display: flex;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      flex-wrap: wrap;
+    }
+    .logo-block {
+      display: flex;
+      flex-direction: column;
+      gap: 2px;
+    }
+    .logo {
+      font-size: 1.6rem;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      color: var(--white);
+      text-decoration: none;
+    }
+    .logo span {
+      color: var(--accent-light);
+    }
+    .tagline {
+      font-size: 0.72rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.5);
+    }
+    .header-meta {
+      text-align: right;
+    }
+    .header-meta .edition {
+      font-size: 0.72rem;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(255,255,255,0.45);
+    }
+    .header-meta .date-str {
+      font-size: 0.95rem;
+      color: rgba(255,255,255,0.8);
+      margin-top: 2px;
+    }
+
+    /* ── Title bar ── */
+    .title-bar {
+      background: var(--navy-mid);
+      border-bottom: 3px solid var(--accent);
+    }
+    .title-bar-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 18px 24px;
+    }
+    .title-bar h1 {
+      font-size: 1.35rem;
+      font-weight: 600;
+      color: var(--white);
+      letter-spacing: 0.01em;
+    }
+    .title-bar .sub {
+      font-size: 0.8rem;
+      color: rgba(255,255,255,0.5);
+      margin-top: 4px;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 36px 24px 60px;
+    }
+
+    /* ── Cards ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 24px 28px;
+      position: relative;
+      transition: box-shadow 0.15s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 18px rgba(13,27,42,0.09);
+    }
+
+    .card-num {
+      position: absolute;
+      top: 22px;
+      right: 24px;
+      font-size: 2.4rem;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      user-select: none;
+    }
+
+    .card-tag {
+      display: inline-block;
+      background: var(--tag-bg);
+      color: var(--tag-text);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      padding: 3px 9px;
+      border-radius: 4px;
+      margin-bottom: 10px;
+    }
+
+    .card h2 {
+      font-size: 1.05rem;
+      font-weight: 700;
+      color: var(--navy);
+      line-height: 1.35;
+      margin-bottom: 10px;
+      padding-right: 40px;
+    }
+
+    .card p {
+      font-size: 0.88rem;
+      color: #374858;
+      margin-bottom: 14px;
+      line-height: 1.65;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+      flex-wrap: wrap;
+    }
+    .card-footer a {
+      font-size: 0.78rem;
+      color: var(--accent);
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-weight: 500;
+    }
+    .card-footer a:hover { text-decoration: underline; }
+    .card-footer a::before {
+      content: '↗';
+      font-size: 0.75rem;
+    }
+
+    /* ── Divider ── */
+    .section-label {
+      font-size: 0.7rem;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 18px;
+      padding-bottom: 10px;
+      border-bottom: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      padding: 22px 24px;
+      font-size: 0.75rem;
+      letter-spacing: 0.04em;
+    }
+    footer strong { color: rgba(255,255,255,0.7); }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo-block">
+      <a class="logo" href="#">Harin<span>gton</span></a>
+      <span class="tagline">Intelligence &amp; Conseil</span>
+    </div>
+    <div class="header-meta">
+      <div class="edition">Veille Tech / IA</div>
+      <div class="date-str">Mercredi 11 juin 2026</div>
+    </div>
+  </div>
+</header>
+
+<div class="title-bar">
+  <div class="title-bar-inner">
+    <h1>Veille tech/IA — 11 juin 2026</h1>
+    <div class="sub">7 actualités marquantes des dernières 24–48 heures · Sources vérifiées</div>
+  </div>
+</div>
+
+<main>
+  <div class="section-label">Sélection de la rédaction</div>
+
+  <div class="news-list">
+
+    <!-- 1 -->
+    <div class="card">
+      <span class="card-num">01</span>
+      <span class="card-tag">IPO</span>
+      <h2>SpaceX fixe son prix d'introduction à 135 $ — la plus grande IPO de l'histoire des marchés</h2>
+      <p>SpaceX a arrêté un prix de 135 $ par action pour son introduction en bourse sur le Nasdaq (ticker : SPCX), sans fourchette indicative, avec 555,6 millions d'actions proposées, ce qui représente une levée de 75 milliards de dollars et valorise la société à environ 1 750 milliards de dollars. La date de tarification officielle est attendue le 11 juin après clôture, pour un premier jour de cotation le 12 juin ; SpaceX prévoit d'allouer 30 % des titres au public non institutionnel, bien au-delà de la pratique habituelle (5–10 %).</p>
+      <div class="card-footer">
+        <a href="https://www.cnbc.com/2026/06/09/spacex-ipo-explained-stock-price-date.html" target="_blank" rel="noopener">CNBC — SpaceX IPO explained</a>
+        <a href="https://www.cnbc.com/2026/06/03/spacex-ipo-stock-price-roadshow-musk.html" target="_blank" rel="noopener">CNBC — Prix roadshow</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <span class="card-num">02</span>
+      <span class="card-tag">Financement</span>
+      <h2>Anthropic dépose confidentiellement son S-1 auprès de la SEC en vue d'une introduction en bourse</h2>
+      <p>Le 1er juin 2026, Anthropic a soumis un projet de prospectus confidentiel (Form S-1) à la SEC, moins d'une semaine après la clôture d'une Série H de 65 milliards de dollars qui a porté sa valorisation à 965 milliards de dollars. La société affiche un taux de revenus annualisé de 47 milliards de dollars et anticipe un premier bénéfice opérationnel d'environ 559 millions de dollars au deuxième trimestre 2026 ; la date et le prix de l'offre ne sont pas encore fixés.</p>
+      <div class="card-footer">
+        <a href="https://www.anthropic.com/news/confidential-draft-s1-sec" target="_blank" rel="noopener">Anthropic — Communiqué officiel</a>
+        <a href="https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/" target="_blank" rel="noopener">TechCrunch</a>
+        <a href="https://www.cnbc.com/2026/06/01/anthropic-ipo-s1-prospectus.html" target="_blank" rel="noopener">CNBC</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <span class="card-num">03</span>
+      <span class="card-tag">Financement</span>
+      <h2>DeepSeek proche de finaliser une levée de 7,4 milliards de dollars lors de sa première ouverture à des investisseurs externes</h2>
+      <p>La startup chinoise d'IA DeepSeek serait en passe de boucler sa toute première levée de fonds externe, d'un montant d'environ 7,4 milliards de dollars (50 milliards de yuans), pour une valorisation post-money comprise entre 52 et 59 milliards de dollars. Tencent, CATL et le fonds étatique National Artificial Intelligence Industry Investment Fund figurent parmi les principaux signataires ; le fondateur Liang Wenfeng y contribuerait personnellement à hauteur de 20 milliards de yuans.</p>
+      <div class="card-footer">
+        <a href="https://www.bloomberg.com/news/articles/2026-06-03/deepseek-close-to-sealing-7-billion-funding-in-historic-ai-deal" target="_blank" rel="noopener">Bloomberg</a>
+        <a href="https://www.cnbc.com/2026/06/03/deepseek-slated-to-draw-7-billion-in-maiden-fundraising-sources-say.html" target="_blank" rel="noopener">CNBC</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <span class="card-num">04</span>
+      <span class="card-tag">Modèles IA</span>
+      <h2>Microsoft dévoile 7 modèles MAI maison lors de Build 2026, réduisant sa dépendance à OpenAI</h2>
+      <p>Lors de la conférence Build 2026 (2 juin, San Francisco), Microsoft a annoncé une famille de sept modèles développés en interne : MAI-Thinking-1 (raisonnement, comparable aux meilleurs modèles sur les benchmarks de génie logiciel), MAI-Code-1-Flash (5 milliards de paramètres actifs, intégré à GitHub Copilot), MAI-Image-2.5 (génération et édition d'images), MAI-Transcribe-1.5 (transcription 43 langues, cinq fois plus rapide que la concurrence) et MAI-Voice-2 (synthèse vocale 15 langues). Les modèles sont disponibles via Azure Foundry, OpenRouter, Fireworks et Baseten.</p>
+      <div class="card-footer">
+        <a href="https://microsoft.ai/news/building-a-hillclimbing-machine-launching-seven-new-mai-models/" target="_blank" rel="noopener">Microsoft AI — Annonce officielle</a>
+        <a href="https://www.cnbc.com/2026/06/02/microsoft-unveils-new-ai-models-lessen-reliance-on-openai-lower-costs.html" target="_blank" rel="noopener">CNBC</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <span class="card-num">05</span>
+      <span class="card-tag">Produit</span>
+      <h2>Google Gemini déploie ses fonctionnalités IA en direct pour la Coupe du Monde 2026 (coup d'envoi ce 11 juin)</h2>
+      <p>À l'ouverture du tournoi FIFA ce 11 juin, Google Gemini est sponsor officiel de plusieurs sélections nationales (Argentine, France, États-Unis, Maroc, Irak, Turquie) et active des fonctionnalités grand public : scores en direct sur l'écran de verrouillage, création de visuels de supporters via le modèle texte-image, composition d'hymnes via le modèle texte-musique Lyria, et accès aux statistiques en temps réel depuis l'application Gemini. En parallèle, le staff technique argentin utilise Gemini pour l'analyse tactique et la prévention des blessures.</p>
+      <div class="card-footer">
+        <a href="https://www.techtimes.com/articles/318174/20260610/google-gemini-heads-2026-world-cup-argentina-partnership-new-ai-fan-features-go-live.htm" target="_blank" rel="noopener">TechTimes</a>
+        <a href="https://9to5google.com/2026/03/27/google-partnership-argentina-france-world-cup-2026/" target="_blank" rel="noopener">9to5Google</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <span class="card-num">06</span>
+      <span class="card-tag">Recherche</span>
+      <h2>CVPR 2026 : 4 089 articles acceptés, D4RT de Google DeepMind primé pour la reconstruction 4D dynamique</h2>
+      <p>La Conférence on Computer Vision and Pattern Recognition 2026 a sélectionné 4 089 travaux sur 16 092 soumissions. Parmi les papiers distingués figure D4RT (Google DeepMind, University College London, Université d'Oxford), un réseau capable de reconstruire la géométrie et le mouvement de scènes dynamiques en 4D à partir de vidéo seule. Par ailleurs, Google Research a présenté TurboQuant, un algorithme réduisant significativement la mémoire KV-cache, l'un des principaux goulets d'étranglement des grands modèles de langage en inférence.</p>
+      <div class="card-footer">
+        <a href="https://www.newswise.com/articles/cvpr-2026-honors-the-year-s-most-innovative-computer-vision-and-ai-research" target="_blank" rel="noopener">Newswise — CVPR 2026</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <span class="card-num">07</span>
+      <span class="card-tag">Capital-risque</span>
+      <h2>Le capital-risque mondial atteint 300 milliards de dollars au T1 2026 — l'IA capte 80 % des flux</h2>
+      <p>Selon Crunchbase, le premier trimestre 2026 a établi un record absolu de financement venture mondial à 300 milliards de dollars, dont 242 milliards fléchés vers l'IA, soit 80 % du total. Quatre méga-tours ont concentré 188 milliards de dollars : OpenAI (122 Md$), Anthropic (30 Md$), xAI (20 Md$) et Waymo (16 Md$). Morgan Stanley prévoit que l'émission mondiale de dette liée à l'IA doublera pour atteindre 570 milliards de dollars en 2026, alimentée par l'expansion des data centers hyperscalers.</p>
+      <div class="card-footer">
+        <a href="https://news.crunchbase.com/venture/record-breaking-funding-ai-global-q1-2026/" target="_blank" rel="noopener">Crunchbase — Q1 2026 record</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <strong>Harington</strong> · Veille Tech/IA · Édition du 11 juin 2026 · Diffusion interne
+</footer>
+
+</body>
+</html>
