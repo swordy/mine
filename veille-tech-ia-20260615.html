@@ -1,0 +1,368 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 15 juin 2026 | Harington</title>
+  <style>
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', Arial, sans-serif;
+      background: #f4f6f9;
+      color: #1a2233;
+      line-height: 1.6;
+    }
+
+    /* ── Header ── */
+    header {
+      background: #0d1b2e;
+      padding: 32px 48px 28px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      border-bottom: 3px solid #e8a020;
+    }
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      color: #ffffff;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+    }
+    .logo span { color: #e8a020; }
+    .header-meta {
+      text-align: right;
+    }
+    .header-meta .label {
+      font-size: 11px;
+      text-transform: uppercase;
+      letter-spacing: 1.5px;
+      color: #8a9bb0;
+    }
+    .header-meta .date {
+      font-size: 14px;
+      color: #c8d8e8;
+      margin-top: 2px;
+    }
+
+    /* ── Hero ── */
+    .hero {
+      background: linear-gradient(135deg, #122040 0%, #1b3560 100%);
+      padding: 40px 48px 36px;
+      border-bottom: 1px solid #253a5c;
+    }
+    .hero h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: #ffffff;
+      margin-bottom: 8px;
+    }
+    .hero p {
+      font-size: 14px;
+      color: #8aabcc;
+      max-width: 620px;
+    }
+    .badge {
+      display: inline-block;
+      background: #e8a020;
+      color: #0d1b2e;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      padding: 3px 10px;
+      border-radius: 3px;
+      margin-bottom: 14px;
+    }
+
+    /* ── Content ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 40px 24px 60px;
+    }
+
+    /* ── News cards ── */
+    .news-list {
+      display: flex;
+      flex-direction: column;
+      gap: 20px;
+    }
+
+    .card {
+      background: #ffffff;
+      border-radius: 8px;
+      border: 1px solid #dde4ef;
+      padding: 24px 28px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 0 18px;
+      align-items: start;
+      transition: box-shadow 0.2s;
+    }
+    .card:hover {
+      box-shadow: 0 4px 18px rgba(13,27,46,0.09);
+    }
+
+    .card-number {
+      width: 40px;
+      height: 40px;
+      background: #0d1b2e;
+      color: #e8a020;
+      font-size: 16px;
+      font-weight: 700;
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .card-body {}
+
+    .card-category {
+      font-size: 10px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1.2px;
+      color: #e8a020;
+      margin-bottom: 6px;
+    }
+
+    .card-title {
+      font-size: 16px;
+      font-weight: 700;
+      color: #0d1b2e;
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card-summary {
+      font-size: 14px;
+      color: #3d4f6a;
+      line-height: 1.65;
+      margin-bottom: 14px;
+    }
+
+    .card-footer {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .card-date {
+      font-size: 12px;
+      color: #8a9bb0;
+    }
+
+    .card-link {
+      font-size: 12px;
+      font-weight: 600;
+      color: #1a5fa8;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+    }
+    .card-link:hover { text-decoration: underline; color: #0d3d73; }
+    .card-link::after { content: "→"; font-size: 11px; }
+
+    /* ── Tags ── */
+    .tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 0.8px;
+      padding: 2px 8px;
+      border-radius: 3px;
+      margin-right: 4px;
+    }
+    .tag-fintech  { background: #eef4ff; color: #1a5fa8; }
+    .tag-model    { background: #f0faf0; color: #1a7a3a; }
+    .tag-research { background: #fff8ee; color: #b36000; }
+    .tag-policy   { background: #fef0f0; color: #b32020; }
+    .tag-funding  { background: #f5f0ff; color: #5a20b3; }
+    .tag-product  { background: #eefaf8; color: #1a7a6a; }
+
+    /* ── Footer ── */
+    footer {
+      background: #0d1b2e;
+      color: #5a7090;
+      text-align: center;
+      padding: 24px 48px;
+      font-size: 12px;
+      border-top: 2px solid #e8a020;
+    }
+    footer strong { color: #8aabcc; }
+    footer a { color: #e8a020; text-decoration: none; }
+
+    /* ── Responsive ── */
+    @media (max-width: 600px) {
+      header { flex-direction: column; align-items: flex-start; gap: 12px; padding: 24px 20px; }
+      .hero  { padding: 28px 20px; }
+      main   { padding: 28px 16px 48px; }
+      .card  { grid-template-columns: 1fr; }
+      .card-number { width: 32px; height: 32px; font-size: 14px; margin-bottom: 8px; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="logo">HAR<span>INGTON</span></div>
+  <div class="header-meta">
+    <div class="label">Veille hebdomadaire</div>
+    <div class="date">15 juin 2026</div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="badge">Tech &amp; IA</div>
+  <h1>Veille tech/IA — 15 juin 2026</h1>
+  <p>Les 7 actualités marquantes des dernières 24 heures dans l'écosystème intelligence artificielle et technologie. Sélection factuelle, sans sensationnalisme.</p>
+</div>
+
+<main>
+  <div class="news-list">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-number">1</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-fintech">Marchés</span>
+        </div>
+        <div class="card-title">SpaceX entre en bourse sur le Nasdaq au plus haut de l'histoire des IPO américaines</div>
+        <div class="card-summary">
+          SpaceX (ticker : SPCX) a débuté sa cotation sur le Nasdaq le 12 juin 2026 à 135 $ par action, avant de clôturer à 161 $ (+19 %) à l'issue de la première séance. La valorisation implicite atteint environ 1 770 milliards de dollars, faisant de cette introduction en bourse la plus importante jamais réalisée aux États-Unis, devant Saudi Aramco.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">12 juin 2026</span>
+          <a class="card-link" href="https://www.cnbc.com/2026/06/12/spacex-ipo-spcx-live-updates.html" target="_blank">Lire sur CNBC</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-number">2</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-funding">Financement</span>
+        </div>
+        <div class="card-title">Anthropic dépose un S-1 confidentiel auprès de la SEC pour son introduction en bourse</div>
+        <div class="card-summary">
+          Le 1er juin 2026, Anthropic a soumis à la SEC un dossier d'enregistrement préliminaire en vue d'une IPO, sans préciser de date, de fourchette de prix ni de volume d'actions. Ce dépôt intervient moins d'une semaine après la clôture d'une Série H de 65 milliards de dollars, qui valorise la société à environ 965 milliards de dollars.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">1er juin 2026</span>
+          <a class="card-link" href="https://techcrunch.com/2026/06/01/anthropic-files-to-go-public/" target="_blank">Lire sur TechCrunch</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-number">3</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-model">Modèle</span>
+        </div>
+        <div class="card-title">Google Gemini 3.5 Pro attendu en disponibilité générale ce mois-ci, avec 2 M de tokens de contexte</div>
+        <div class="card-summary">
+          Annoncé lors de Google I/O le 19 mai, Gemini 3.5 Pro cible une fenêtre de contexte de 2 millions de tokens et intègre un mode de raisonnement approfondi « Deep Think ». Aucune date précise n'a été communiquée, mais le lancement est confirmé pour juin 2026, au-delà de Gemini 3.5 Flash déjà disponible depuis le 20 mai.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">6 juin 2026</span>
+          <a class="card-link" href="https://www.techtimes.com/articles/317919/20260606/google-gemini-35-pro-nears-june-launch-2-million-token-context-deep-think-reasoning.htm" target="_blank">Lire sur TechTimes</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-number">4</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-policy">Régulation</span>
+        </div>
+        <div class="card-title">Plusieurs États américains avancent sur leur propre cadre de réglementation de l'IA, contre l'avis fédéral</div>
+        <div class="card-summary">
+          Malgré les avertissements du président Trump intimant aux États de ne pas légiférer sur l'IA, plusieurs d'entre eux ont adopté ou préparent des textes encadrant l'usage des systèmes d'intelligence artificielle. Cette tendance crée une fragmentation réglementaire susceptible de compliquer le déploiement d'outils IA à l'échelle nationale.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">14 juin 2026</span>
+          <a class="card-link" href="https://www.usnews.com/news/us/articles/2026-06-14/trump-tried-to-block-state-ai-regulations-but-some-states-are-forging-ahead" target="_blank">Lire sur US News</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-number">5</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-research">Recherche</span>
+        </div>
+        <div class="card-title">Google présente TurboQuant à ICLR 2026, un algorithme réduisant l'empreinte mémoire du cache KV</div>
+        <div class="card-summary">
+          L'équipe de recherche de Google a dévoilé TurboQuant, qui combine rotation vectorielle (PolarQuant) et compression Johnson-Lindenstrauss quantifiée pour alléger significativement le cache KV, principal goulot d'étranglement des LLM à grande fenêtre de contexte. La technique facilite le déploiement de modèles de grande taille sur des infrastructures à ressources limitées, notamment les terminaux embarqués.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">Juin 2026 — ICLR</span>
+          <a class="card-link" href="https://www.crescendo.ai/news/latest-ai-news-and-updates" target="_blank">Lire sur Crescendo AI</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-number">6</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-product">Produit</span>
+        </div>
+        <div class="card-title">Anthropic engage la dépréciation programmée de Claude Sonnet 4 et Opus 4 originaux à compter du 15 juin</div>
+        <div class="card-summary">
+          Les premières versions de Claude Sonnet 4 et Claude Opus 4 entrent aujourd'hui en phase de dépréciation programmée chez Anthropic, conformément au calendrier annoncé. Les utilisateurs et développeurs sont invités à migrer vers les versions plus récentes de la famille Claude 4.x, dont Opus 4.8 et Sonnet 4.6.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">15 juin 2026</span>
+          <a class="card-link" href="https://www.ia-info.fr/02-juin-2026-ce-qu-il-faut-retenir-sur-l-intelligence-artificielle.html" target="_blank">Lire sur IA-info.fr</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-number">7</div>
+      <div class="card-body">
+        <div class="card-category">
+          <span class="tag tag-funding">Financement</span>
+        </div>
+        <div class="card-title">Le financement mondial en IA au T1 2026 dépasse à lui seul le total de l'année 2025</div>
+        <div class="card-summary">
+          Selon les données PitchBook, les investissements en capital-risque dans l'IA ont atteint 255 milliards de dollars au premier trimestre 2026, surpassant le cumul annuel 2025. L'investissement mondial en venture capital toutes catégories confondues a lui-même dépassé 300 milliards de dollars sur la période, un record trimestriel historique.
+        </div>
+        <div class="card-footer">
+          <span class="card-date">Juin 2026 — PitchBook</span>
+          <a class="card-link" href="https://www.crescendo.ai/news/latest-vc-investment-deals-in-ai-startups" target="_blank">Lire sur Crescendo AI</a>
+        </div>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  <p>Produit par <strong>Harington</strong> · <a href="https://harington.fr">harington.fr</a> · Veille automatisée — 15 juin 2026</p>
+  <p style="margin-top:6px;">Les informations contenues dans ce document proviennent de sources publiques. Harington ne garantit pas leur exhaustivité.</p>
+</footer>
+
+</body>
+</html>
