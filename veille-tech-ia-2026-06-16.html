@@ -1,0 +1,340 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 16 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --navy: #1a2744;
+      --navy-light: #223060;
+      --gold: #c9a84c;
+      --gold-light: #e8c96a;
+      --white: #ffffff;
+      --gray-light: #f4f5f7;
+      --gray-mid: #e2e5ec;
+      --gray-text: #6b7280;
+      --text: #1f2937;
+      --radius: 8px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--gray-light);
+      color: var(--text);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--navy);
+      padding: 0;
+      border-bottom: 3px solid var(--gold);
+    }
+
+    .header-inner {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 28px 32px 24px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+
+    .logo-block {
+      display: flex;
+      align-items: center;
+      gap: 14px;
+    }
+
+    .logo-mark {
+      width: 42px;
+      height: 42px;
+      background: var(--gold);
+      border-radius: 6px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-weight: 800;
+      font-size: 18px;
+      color: var(--navy);
+      letter-spacing: -0.5px;
+      flex-shrink: 0;
+    }
+
+    .logo-text {
+      color: var(--white);
+      font-size: 20px;
+      font-weight: 700;
+      letter-spacing: 0.04em;
+      text-transform: uppercase;
+    }
+
+    .header-meta {
+      text-align: right;
+    }
+
+    .header-meta .label {
+      font-size: 10px;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--gold);
+      margin-bottom: 2px;
+    }
+
+    .header-meta .date {
+      font-size: 13px;
+      color: rgba(255,255,255,0.65);
+    }
+
+    /* ── Title block ── */
+    .title-block {
+      background: var(--navy-light);
+      padding: 32px 32px 28px;
+    }
+
+    .title-block-inner {
+      max-width: 860px;
+      margin: 0 auto;
+    }
+
+    .title-block h1 {
+      font-size: 26px;
+      font-weight: 700;
+      color: var(--white);
+      margin-bottom: 8px;
+    }
+
+    .title-block .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+    }
+
+    .gold-bar {
+      width: 40px;
+      height: 3px;
+      background: var(--gold);
+      margin-top: 16px;
+    }
+
+    /* ── Main ── */
+    main {
+      max-width: 860px;
+      margin: 0 auto;
+      padding: 32px 32px 56px;
+    }
+
+    /* ── Cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .news-card {
+      background: var(--white);
+      border-radius: var(--radius);
+      border: 1px solid var(--gray-mid);
+      padding: 24px 28px;
+      position: relative;
+      transition: box-shadow 0.15s;
+    }
+
+    .news-card:hover {
+      box-shadow: 0 4px 18px rgba(26,39,68,0.10);
+    }
+
+    .card-number {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      width: 26px;
+      height: 26px;
+      background: var(--navy);
+      color: var(--white);
+      font-size: 11px;
+      font-weight: 700;
+      border-radius: 50%;
+      flex-shrink: 0;
+      margin-bottom: 12px;
+    }
+
+    .card-tag {
+      display: inline-block;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.10em;
+      text-transform: uppercase;
+      color: var(--gold);
+      background: rgba(201,168,76,0.10);
+      border-radius: 3px;
+      padding: 2px 8px;
+      margin-left: 8px;
+      vertical-align: middle;
+      position: relative;
+      top: -1px;
+    }
+
+    .news-card h2 {
+      font-size: 16px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.4;
+    }
+
+    .news-card p {
+      font-size: 14px;
+      color: #374151;
+      margin-bottom: 14px;
+    }
+
+    .source-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      font-size: 12px;
+      color: var(--gray-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--gray-mid);
+      padding-bottom: 1px;
+      transition: color 0.12s, border-color 0.12s;
+    }
+
+    .source-link:hover {
+      color: var(--navy);
+      border-color: var(--navy);
+    }
+
+    .source-link::before {
+      content: "↗";
+      font-size: 11px;
+      color: var(--gold);
+    }
+
+    /* ── Divider ── */
+    .section-label {
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--gray-text);
+      margin-bottom: 16px;
+      margin-top: 8px;
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--navy);
+      border-top: 3px solid var(--gold);
+      padding: 20px 32px;
+      text-align: center;
+    }
+
+    footer p {
+      font-size: 12px;
+      color: rgba(255,255,255,0.40);
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+  </style>
+</head>
+<body>
+
+  <header>
+    <div class="header-inner">
+      <div class="logo-block">
+        <div class="logo-mark">H</div>
+        <span class="logo-text">Harington</span>
+      </div>
+      <div class="header-meta">
+        <div class="label">Veille automatisée</div>
+        <div class="date">16 juin 2026</div>
+      </div>
+    </div>
+  </header>
+
+  <div class="title-block">
+    <div class="title-block-inner">
+      <h1>Veille tech / IA — 16 juin 2026</h1>
+      <p class="subtitle">7 actualités marquantes des dernières 24–48 heures en intelligence artificielle et technologie</p>
+      <div class="gold-bar"></div>
+    </div>
+  </div>
+
+  <main>
+    <p class="section-label">Sélection du jour</p>
+
+    <div class="news-grid">
+
+      <!-- 1 -->
+      <div class="news-card">
+        <div><span class="card-number">1</span><span class="card-tag">Réglementation</span></div>
+        <h2>Anthropic suspend ses modèles Fable 5 et Mythos 5 après une directive fédérale américaine</h2>
+        <p>Le 12 juin, le gouvernement américain a émis une directive de contrôle des exportations ordonnant à Anthropic de suspendre l'accès de tout ressortissant étranger à ses modèles Claude Fable 5 et Mythos 5, invoquant un risque pour la sécurité nationale après un jailbreak viral publié le 10 juin sur X. Anthropic a coupé l'accès mondial aux deux modèles — y compris pour ses clients entreprise — et conteste la portée de la mesure, estimant qu'elle reviendrait à interrompre tout nouveau déploiement commercial à l'échelle de l'industrie.</p>
+        <a class="source-link" href="https://fortune.com/2026/06/13/anthropic-disables-fable-mythos-export-controls-national-security-threat/" target="_blank" rel="noopener">Fortune — 13 juin 2026</a>
+      </div>
+
+      <!-- 2 -->
+      <div class="news-card">
+        <div><span class="card-number">2</span><span class="card-tag">Politique IA</span></div>
+        <h2>Anthropic rencontre l'administration Trump pour tenter de résoudre le litige sur l'export ban</h2>
+        <p>Des dirigeants d'Anthropic se sont rendus à Washington le 15 juin pour des discussions avec des responsables de la Maison Blanche, sans qu'un accord soit trouvé à l'issue de la réunion. Les deux parties ont indiqué vouloir trouver rapidement une solution ; des échanges techniques entre équipes avaient déjà eu lieu par visioconférence depuis la première prise de contact du 12 juin.</p>
+        <a class="source-link" href="https://www.cnbc.com/2026/06/15/anthropic-mythos-trump-ai.html" target="_blank" rel="noopener">CNBC — 15 juin 2026</a>
+      </div>
+
+      <!-- 3 -->
+      <div class="news-card">
+        <div><span class="card-number">3</span><span class="card-tag">Diplomatie</span></div>
+        <h2>G7 à Évian-les-Bains : Altman, Amodei et Hassabis réunis pour la première fois face aux dirigeants mondiaux</h2>
+        <p>Les PDG d'OpenAI (Sam Altman), d'Anthropic (Dario Amodei) et de Google DeepMind (Demis Hassabis) participent au 52e sommet du G7 en France du 15 au 17 juin, à l'invitation personnelle d'Emmanuel Macron — une première pour ces trois rivaux réunis dans un cadre intergouvernemental. La France, présidente tournante du G7, a placé l'IA en tête de l'agenda avec un déjeuner de travail dédié le 17 juin, centré sur un déploiement sûr et rapide des technologies.</p>
+        <a class="source-link" href="https://thenextweb.com/news/g7-ai-summit-altman-amodei-hassabis" target="_blank" rel="noopener">The Next Web — 12 juin 2026</a>
+      </div>
+
+      <!-- 4 -->
+      <div class="news-card">
+        <div><span class="card-number">4</span><span class="card-tag">Financement</span></div>
+        <h2>PhysicsX lève 300 millions de dollars en Série C pour l'IA physique industrielle</h2>
+        <p>La startup londonienne PhysicsX a bouclé le 8 juin un tour de Série C sursouscrit de 300 millions de dollars à une valorisation d'environ 2,4 milliards, mené par le fonds souverain singapourien Temasek, avec la participation de M&G Investments et Intrepid Growth, aux côtés d'investisseurs existants dont NVIDIA et Siemens. L'entreprise, dont le chiffre d'affaires a doublé et la base clients plus que doublé en un an, prévoit d'accélérer sa plateforme d'ingénierie IA native et d'ouvrir un bureau à Singapour.</p>
+        <a class="source-link" href="https://www.physicsx.ai/newsroom/physicsx-announces-300m-series-c-to-accelerate-physics-ai-for-industrial-engineering" target="_blank" rel="noopener">PhysicsX Newsroom — 8 juin 2026</a>
+      </div>
+
+      <!-- 5 -->
+      <div class="news-card">
+        <div><span class="card-number">5</span><span class="card-tag">Infrastructure</span></div>
+        <h2>NVIDIA et SK Hynix annoncent un partenariat pluriannuel pour les mémoires dédiées à l'IA</h2>
+        <p>NVIDIA et SK Hynix ont signé début juin un accord de co-développement pluriannuel pour les mémoires de prochaine génération destinées aux superordinateurs IA Vera Rubin, aux CPU Vera, aux PC RTX Spark et aux plateformes robotiques Jetson Thor. Les deux groupes appliqueront également l'IA à la conception de puces et à la fabrication de semi-conducteurs via les outils CUDA-X et PhysicsNeMo de NVIDIA, et développeront des jumeaux numériques de fab via NVIDIA Omniverse.</p>
+        <a class="source-link" href="https://nvidianews.nvidia.com/news/sk-hynix-ai-factory" target="_blank" rel="noopener">NVIDIA Newsroom — 7 juin 2026</a>
+      </div>
+
+      <!-- 6 -->
+      <div class="news-card">
+        <div><span class="card-number">6</span><span class="card-tag">Modèles</span></div>
+        <h2>Claude Opus 4.8 prend la première place de l'Artificial Analysis Intelligence Index</h2>
+        <p>Lancé le 27 mai, Claude Opus 4.8 d'Anthropic a atteint un score de 61,4 sur l'Artificial Analysis Intelligence Index, devenant le premier modèle à dépasser le seuil de 60. Ce résultat s'inscrit dans une période particulièrement dense pour les sorties de modèles, avec en juin le Gemini 3.5 Pro de Google, le Grok 5 d'xAI et plusieurs variantes de GPT annoncés en parallèle.</p>
+        <a class="source-link" href="https://llm-stats.com/ai-news" target="_blank" rel="noopener">LLM Stats — juin 2026</a>
+      </div>
+
+      <!-- 7 -->
+      <div class="news-card">
+        <div><span class="card-number">7</span><span class="card-tag">Coding IA</span></div>
+        <h2>Microsoft et Google entrent en compétition directe avec OpenAI et Anthropic sur les modèles de code</h2>
+        <p>Début juin, Microsoft et Google ont annoncé de nouveaux modèles spécialisés dans l'assistance au développement logiciel, se positionnant directement face à OpenAI (Codex) et Anthropic (Claude pour le code) sur un segment en forte croissance. Cette multiplication des offres de coding IA reflète la bataille qui se joue entre grandes plateformes pour capter les développeurs, un point d'entrée stratégique vers les écosystèmes cloud et outils de productivité.</p>
+        <a class="source-link" href="https://www.cnbc.com/2026/06/01/microsoft-and-google-take-on-anthropic-and-openai-in-ai-coding-models.html" target="_blank" rel="noopener">CNBC — 1er juin 2026</a>
+      </div>
+
+    </div>
+  </main>
+
+  <footer>
+    <p>Produit par <strong>Harington</strong> · Veille automatisée · 16 juin 2026 · Sources vérifiées, contenu non vérifié manuellement</p>
+  </footer>
+
+</body>
+</html>
