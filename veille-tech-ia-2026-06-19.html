@@ -1,0 +1,381 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 19 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>19 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des dernières 24 à 48 heures.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Claude Fable 5 rétabli après six jours de suspension gouvernementale</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Réglementation</span>
+        <p class="news-date">18 juin 2026</p>
+        <p class="news-summary">
+          Anthropic a rétabli l'accès à Claude Fable 5 et Mythos 5 le 18 juin, six jours après
+          avoir reçu une directive d'export control du gouvernement américain interdisant tout accès
+          à ces modèles par des ressortissants étrangers. Le gouvernement invoquait un risque de
+          contournement des garde-fous, qu'Anthropic a contesté, qualifiant la mesure de
+          « malentendu ». La résolution est intervenue après des négociations entre des responsables
+          techniques d'Anthropic et des représentants de la Maison Blanche.
+        </p>
+        <p class="news-source">Source : <a href="https://www.anthropic.com/news/fable-mythos-access" target="_blank">Anthropic — Statement on the US government directive</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Google remplace le Gemini CLI par l'Antigravity CLI</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Outillage</span>
+        <p class="news-date">18 juin 2026</p>
+        <p class="news-summary">
+          Google a officialisé le 18 juin la migration du Gemini CLI vers l'Antigravity CLI,
+          un outil en ligne de commande présenté à Google I/O 2026 et conçu pour la famille de
+          modèles Gemini 3.5 agentiques. L'ancien Gemini CLI, orienté requêtes ponctuelles, cède
+          la place à une interface restructurée autour des workflows agentiques et de la gestion
+          d'état multi-étapes.
+        </p>
+        <p class="news-source">Source : <a href="https://medium.com/adi-insights-innovations-collective/ai-update-thursday-june-18-2026-f74c93022f92" target="_blank">AI Update — 18 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">OpenAI lance GPT-Rosalind, modèle dédié aux sciences du vivant</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Santé</span>
+        <p class="news-date">17 juin 2026</p>
+        <p class="news-summary">
+          OpenAI a introduit GPT-Rosalind, un modèle de raisonnement spécialisé en biologie,
+          découverte de médicaments, génomique et médecine translationnelle. En parallèle,
+          OpenAI et Molecule.one ont publié une étude montrant un chimiste IA quasi-autonome
+          basé sur GPT-5.4 capable d'améliorer de façon autonome une réaction clé de synthèse
+          médicamenteuse, avançant ainsi la recherche en chimie médicinale.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/introducing-gpt-rosalind/" target="_blank">OpenAI — Introducing GPT-Rosalind</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">SpaceX réalise la plus grande introduction en bourse de l'histoire</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">12 juin 2026</p>
+        <p class="news-summary">
+          SpaceX a levé 75 milliards de dollars lors de son introduction en bourse sur le Nasdaq
+          le 12 juin, à une valorisation de 1 750 milliards de dollars — un record absolu,
+          surpassant l'IPO de Saudi Aramco (29,4 Md$ en 2019). L'action SPCX a clôturé en
+          hausse de 19 % le premier jour, portant la capitalisation boursière à environ
+          2 100 milliards de dollars.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/12/spacex-ipo-spcx-live-updates.html" target="_blank">CNBC — SpaceX IPO live updates, 12 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Anthropic déploie la gestion centralisée MCP Enterprise avec Okta</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Entreprise</span>
+        <p class="news-date">Juin 2026</p>
+        <p class="news-summary">
+          Anthropic a lancé l'autorisation MCP gérée par les administrateurs pour les plans
+          Claude Team et Enterprise, avec Okta comme premier fournisseur d'identité partenaire.
+          Les administrateurs provisionnent les connecteurs une seule fois ; les employés héritent
+          automatiquement des accès lors de leur première connexion, sans configuration manuelle.
+          Des éditeurs comme Asana, Atlassian, Figma, Linear et Supabase prennent en charge cette
+          authentification dès le lancement.
+        </p>
+        <p class="news-source">Source : <a href="https://www.okta.com/en-ca/newsroom/press-releases/okta-becomes-a-featured-identity-provider-powering-secure-ai-agent-connections-for-claude-enterprise/" target="_blank">Okta Newsroom — Okta & Claude Enterprise</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">CVPR 2026 récompense deux papers sur la génération 3D et les scènes dynamiques</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche · Vision</span>
+        <p class="news-date">5–6 juin 2026</p>
+        <p class="news-summary">
+          La conférence CVPR 2026, qui a reçu 16 092 soumissions (4 089 acceptées), a décerné
+          ses Best Papers à « Native and Compact Structured Latents for 3D Generation »
+          (Tsinghua / Microsoft Research, représentation O-Voxel pour la génération 3D haute
+          fidélité) et à « Efficiently Reconstructing Dynamic Scenes One D4RT at a Time »
+          (reconstruction de scènes dynamiques). Les récompenses ont été remises lors de la
+          cérémonie d'ouverture du 5 juin.
+        </p>
+        <p class="news-source">Source : <a href="https://cvpr.thecvf.com/Conferences/2026/News/Best_Papers" target="_blank">CVPR 2026 — Best Papers</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Cerebras IPO : +68 % le premier jour, déclencheur de la vague de cotations IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO · Infrastructure IA</span>
+        <p class="news-date">14 mai 2026</p>
+        <p class="news-summary">
+          Cerebras a levé 5,6 milliards de dollars lors de son introduction en bourse mi-mai
+          2026, avec un bond de 68 % dès le premier jour de cotation — la plus forte hausse
+          d'une IPO technologique américaine depuis Snowflake. Cet événement a déclenché une
+          série d'introductions en bourse dans le secteur IA, dont SpaceX (12 juin), OpenAI et
+          Anthropic, dont les cotations sont attendues au second semestre 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/05/16/cerebras-blockbuster-ipo-boosts-hype-for-spacex-openai-anthropic.html" target="_blank">CNBC — Cerebras blockbuster IPO, 16 mai 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 19 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
