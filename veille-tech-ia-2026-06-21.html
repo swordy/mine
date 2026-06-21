@@ -1,0 +1,388 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 21 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>21 juin 2026</h1>
+  <p class="meta">7 actualités marquantes de la semaine · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs de la semaine écoulée.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Anthropic dépose confidentiellement son dossier d'introduction en bourse, valorisée 965 milliards de dollars</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Business · IPO</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          Anthropic a soumis confidentiellement un prospectus S-1 à la SEC en vue d'une introduction
+          en bourse prévue sur le Nasdaq en octobre 2026, avec Goldman Sachs, JPMorgan et Morgan Stanley
+          comme banques pilotes pour une levée attendue supérieure à 60 milliards de dollars. La société
+          avait clôturé une Série H de 65 milliards de dollars fin mai à une valorisation post-money de
+          965 milliards, dépassant pour la première fois la dernière valorisation privée d'OpenAI
+          (852 milliards), et affiche un revenu annualisé de 30 milliards de dollars depuis avril 2026.
+        </p>
+        <p class="news-source">Source : <a href="https://www.cnbc.com/2026/06/01/anthropic-ipo-s1-prospectus.html" target="_blank">CNBC — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">Microsoft lance sept modèles maison MAI à sa conférence Build 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          À la conférence Build 2026, Microsoft a dévoilé la famille MAI (Microsoft AI) comprenant
+          sept modèles développés en interne : MAI-Thinking-1 (raisonnement, 35 milliards de paramètres
+          actifs, fenêtre de contexte de 256 000 tokens), MAI-Code-1-Flash (5 milliards de paramètres,
+          51 % sur SWE-Bench Pro), MAI-Voice-2 (génération vocale en 15 langues), MAI-Image-2.5,
+          MAI-Transcribe-1.5 (43 langues), ainsi que deux variantes Flash. Les modèles sont
+          disponibles via Azure AI Foundry et marquent la volonté de Microsoft de ne plus dépendre
+          exclusivement d'OpenAI pour ses capacités frontier.
+        </p>
+        <p class="news-source">Source : <a href="https://www.thurrott.com/a-i/336960/build-2026-microsoft-launches-first-flagship-reasoning-ai-model-and-more" target="_blank">Thurrott — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Alphabet lève 84,75 milliards de dollars pour financer son infrastructure IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Finance</span>
+        <p class="news-date">1–2 juin 2026</p>
+        <p class="news-summary">
+          Alphabet a annoncé une émission d'actions pour 80 milliards de dollars le 1er juin,
+          rapidement augmentée à 84,75 milliards incluant un placement privé de 10 milliards
+          auprès de Berkshire Hathaway. Les fonds sont destinés à financer les dépenses
+          d'investissement en infrastructure IA, que la société prévoit entre 180 et 190 milliards
+          de dollars pour 2026, soit le double de 2025, afin de répondre à une demande cloud
+          enterprise qui dépasse structurellement l'offre disponible.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/06/01/alphabet-plans-to-raise-80-billion-to-pay-for-ai-buildout/" target="_blank">TechCrunch — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">MiniMax lance M3, modèle open-weight avec contexte d'un million de tokens</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Open-weight</span>
+        <p class="news-date">1er juin 2026</p>
+        <p class="news-summary">
+          MiniMax a mis en production M3, son premier modèle frontier open-weight combinant
+          un contexte natif d'un million de tokens, une compréhension multimodale (texte, image,
+          vidéo) et une architecture MSA (Multi-head Sparse Attention) qui réduit le coût de calcul
+          à 1/20 de la génération précédente, avec un prefill 9× plus rapide et un décodage 15× plus
+          rapide. M3 obtient 59 % sur SWE-Bench Pro, devançant GPT-5.5 et Gemini 3.1 Pro sur ce
+          benchmark selon les données de MiniMax, dont la vérification indépendante est en cours.
+        </p>
+        <p class="news-source">Source : <a href="https://venturebeat.com/technology/minimax-m3-debuts-eclipsing-gpt-5-5-and-gemini-3-1-pro-on-key-benchmark-performance-for-just-5-10-of-the-cost" target="_blank">VentureBeat — 1er juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Google s'engage à payer SpaceX 920 millions de dollars par mois pour 110 000 GPU Nvidia</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Accord commercial</span>
+        <p class="news-date">5 juin 2026</p>
+        <p class="news-summary">
+          Google a conclu un accord de services cloud avec SpaceX portant sur l'accès à environ
+          110 000 GPU Nvidia hébergés dans les centres de calcul Colossus de SpaceX (Memphis,
+          Tennessee, et Mississippi). Le contrat prévoit un tarif mensuel de 920 millions de dollars
+          d'octobre 2026 à juin 2029, soit près de 30 milliards de dollars au total, avec une phase
+          de montée en charge à tarif réduit jusqu'en septembre 2026. Le document a été divulgué
+          lors des préparatifs de l'introduction en bourse de SpaceX sur le Nasdaq.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/06/05/google-will-pay-spacex-920m-per-month-for-compute/" target="_blank">TechCrunch — 5 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">OpenAI lance son réseau de partenaires avec 150 millions de dollars et 300 000 consultants certifiés visés</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Écosystème</span>
+        <p class="news-date">14 juin 2026</p>
+        <p class="news-summary">
+          OpenAI a officialisé l'OpenAI Partner Network, un programme mondial structuré en trois
+          niveaux (Select, Advanced, Elite) destiné aux cabinets de conseil, intégrateurs et éditeurs
+          souhaitant déployer des solutions sur les modèles OpenAI. Doté de 150 millions de dollars
+          et ciblant 300 000 consultants certifiés d'ici fin 2026, le programme réunit dès le lancement
+          Accenture, McKinsey, BCG, Bain et PwC. OpenAI positionne cette initiative comme une réponse
+          au principal frein identifié à l'adoption enterprise : non plus la capacité des modèles,
+          mais la complexité des déploiements en production.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/introducing-openai-partner-network/" target="_blank">OpenAI — 14 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">La Maison-Blanche publie un décret sur l'IA axé sur la cybersécurité et un cadre de revue volontaire</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Régulation · Politique publique</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          Le président Trump a signé le décret exécutif « Promoting Advanced Artificial Intelligence
+          Innovation and Security », articulé autour de trois axes : renforcement des défenses
+          cybernétiques des systèmes gouvernementaux, création d'un cadre volontaire permettant aux
+          développeurs de modèles frontier de soumettre leurs systèmes à un examen pré-déploiement,
+          et orientation des ressources d'application de la loi vers les usages criminels de l'IA.
+          Le texte précise explicitement qu'aucune disposition n'autorise la création d'un régime
+          de licence ou d'autorisation obligatoire pour le développement ou la publication de modèles.
+        </p>
+        <p class="news-source">Source : <a href="https://www.whitehouse.gov/presidential-actions/2026/06/promoting-advanced-artificial-intelligence-innovation-and-security/" target="_blank">Maison-Blanche — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 21 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
