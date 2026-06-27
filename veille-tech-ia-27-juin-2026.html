@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Veille tech/IA — 27 juin 2026 | Harington</title>
+    <style>
+        :root {
+            --navy: #1a2744;
+            --navy-light: #243358;
+            --gold: #c8a951;
+            --white: #ffffff;
+            --grey-light: #f4f5f7;
+            --grey-mid: #e0e3ea;
+            --text-dark: #1a2744;
+            --text-body: #3d4a6b;
+            --text-muted: #7a8499;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Helvetica Neue', Helvetica, Arial, sans-serif;
+            background-color: var(--grey-light);
+            color: var(--text-body);
+            line-height: 1.6;
+        }
+        header {
+            background-color: var(--navy);
+            padding: 0 48px;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            height: 72px;
+            border-bottom: 3px solid var(--gold);
+        }
+        .logo {
+            font-size: 22px;
+            font-weight: 700;
+            color: var(--white);
+            letter-spacing: 0.08em;
+            text-transform: uppercase;
+        }
+        .logo span { color: var(--gold); }
+        .header-tagline {
+            font-size: 11px;
+            color: rgba(255,255,255,0.5);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+        }
+        .hero {
+            background: linear-gradient(135deg, var(--navy) 0%, var(--navy-light) 100%);
+            padding: 56px 48px 40px;
+            color: var(--white);
+        }
+        .hero-label {
+            font-size: 11px;
+            text-transform: uppercase;
+            letter-spacing: 0.2em;
+            color: var(--gold);
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+        .hero h1 {
+            font-size: 30px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            line-height: 1.2;
+        }
+        .hero-divider {
+            width: 48px;
+            height: 3px;
+            background-color: var(--gold);
+            margin: 20px 0;
+        }
+        .hero-meta {
+            font-size: 13px;
+            color: rgba(255,255,255,0.55);
+        }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 48px 24px;
+        }
+        .section-label {
+            font-size: 11px;
+            color: var(--text-muted);
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            font-weight: 700;
+            margin-bottom: 28px;
+        }
+        .news-grid {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+        .news-card {
+            background: var(--white);
+            border-radius: 3px;
+            border-left: 4px solid var(--gold);
+            box-shadow: 0 1px 6px rgba(26,39,68,0.07);
+            padding: 28px 32px;
+            display: grid;
+            grid-template-columns: 36px 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .news-number {
+            font-size: 26px;
+            font-weight: 700;
+            color: var(--grey-mid);
+            line-height: 1;
+            padding-top: 2px;
+        }
+        .news-tags { margin-bottom: 8px; }
+        .tag {
+            display: inline-block;
+            font-size: 10px;
+            text-transform: uppercase;
+            letter-spacing: 0.1em;
+            font-weight: 700;
+            color: var(--navy);
+            background-color: var(--grey-light);
+            border: 1px solid var(--grey-mid);
+            padding: 2px 7px;
+            border-radius: 2px;
+            margin-right: 6px;
+        }
+        .news-card h2 {
+            font-size: 16px;
+            font-weight: 700;
+            color: var(--text-dark);
+            margin-bottom: 10px;
+            line-height: 1.35;
+        }
+        .news-summary {
+            font-size: 14px;
+            color: var(--text-body);
+            line-height: 1.75;
+            margin-bottom: 14px;
+        }
+        .news-source {
+            font-size: 12px;
+            color: var(--text-muted);
+        }
+        .news-source a {
+            color: var(--gold);
+            text-decoration: none;
+            font-weight: 600;
+        }
+        .news-source a:hover { text-decoration: underline; }
+        footer {
+            background-color: var(--navy);
+            color: rgba(255,255,255,0.45);
+            text-align: center;
+            padding: 32px 24px;
+            font-size: 12px;
+            letter-spacing: 0.05em;
+        }
+        footer .footer-logo {
+            color: var(--gold);
+            font-weight: 700;
+            font-size: 13px;
+            text-transform: uppercase;
+            letter-spacing: 0.14em;
+            margin-bottom: 8px;
+        }
+        @media (max-width: 600px) {
+            header { padding: 0 20px; }
+            .hero { padding: 32px 20px 24px; }
+            .hero h1 { font-size: 22px; }
+            .container { padding: 28px 16px; }
+            .news-card { padding: 18px; grid-template-columns: 28px 1fr; gap: 12px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <div class="logo">H<span>arington</span></div>
+    <div class="header-tagline">Intelligence &amp; Stratégie</div>
+</header>
+
+<div class="hero">
+    <div class="hero-label">Veille Tech &amp; IA</div>
+    <h1>Veille tech/IA — 27 juin 2026</h1>
+    <div class="hero-divider"></div>
+    <div class="hero-meta">7 actualités marquantes des dernières 24 heures &middot; Sélection éditoriale Harington</div>
+</div>
+
+<div class="container">
+    <div class="section-label">Actualités sélectionnées</div>
+    <div class="news-grid">
+
+        <div class="news-card">
+            <div class="news-number">01</div>
+            <div>
+                <div class="news-tags"><span class="tag">Talents</span><span class="tag">Google</span></div>
+                <h2>Exode chez Google DeepMind : quatre chercheurs en une semaine rejoignent Anthropic et OpenAI</h2>
+                <p class="news-summary">En six jours, Google DeepMind a perdu le prix Nobel John Jumper et les architectes Gemini Jonas Adler et Alexander Pritzel, partis chez Anthropic, ainsi que Noam Shazeer — co-auteur du papier fondateur « Attention Is All You Need » — parti chez OpenAI. La capitalisation boursière d'Alphabet a reculé de 270 milliards de dollars sur la semaine, et Google a repoussé la sortie de Gemini 3.5 Pro à juillet sans explication officielle.</p>
+                <div class="news-source">→ Source : <a href="https://easternherald.com/2026/06/26/google-deepmind-anthropic-ai-talent-exodus-alphabet/" target="_blank">Eastern Herald — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">02</div>
+            <div>
+                <div class="news-tags"><span class="tag">OpenAI</span><span class="tag">Modèles</span></div>
+                <h2>OpenAI lance GPT-5.6 (Sol, Terra, Luna) en accès restreint sur demande gouvernementale</h2>
+                <p class="news-summary">OpenAI a dévoilé sa famille de modèles GPT-5.6 en trois déclinaisons — Sol (modèle phare), Terra (usage quotidien) et Luna (haut volume, coût réduit) — mais l'administration Trump a imposé un déploiement initial limité aux seuls partenaires validés par la Maison-Blanche. Sol affiche des améliorations notables en raisonnement avancé, planification longue durée et flux de travail agentiques ; son accès général est prévu dans les prochaines semaines.</p>
+                <div class="news-source">→ Source : <a href="https://next.ink/244490/openai-lance-gpt-5-6-sol-terra-et-luna-mais-en-acces-limite/" target="_blank">Next.ink — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">03</div>
+            <div>
+                <div class="news-tags"><span class="tag">Régulation</span><span class="tag">États-Unis</span></div>
+                <h2>Le Colorado AI Act, premier texte de régulation IA américain, entre en vigueur le 30 juin</h2>
+                <p class="news-summary">Le Colorado Artificial Intelligence Act prend effet lundi 30 juin 2026, devenant le premier texte légal complet sur l'IA à entrer en vigueur aux États-Unis. Il impose aux déployeurs de systèmes IA à risque élevé des obligations de transparence et de contrôle dans des domaines tels que l'emploi, la santé, le logement, l'éducation et les services financiers, dès lors que les personnes concernées sont des résidents du Colorado.</p>
+                <div class="news-source">→ Source : <a href="https://techstartups.com/2026/06/26/top-tech-news-today-june-26-2026/" target="_blank">Tech Startups — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">04</div>
+            <div>
+                <div class="news-tags"><span class="tag">Sécurité IA</span><span class="tag">Anthropic</span></div>
+                <h2>Anthropic accuse Alibaba (Qwen) d'avoir mené la plus grande attaque de distillation connue sur Claude</h2>
+                <p class="news-summary">Dans une lettre adressée aux sénateurs Tim Scott et Elizabeth Warren, Anthropic affirme qu'Alibaba et son laboratoire Qwen ont créé 25 000 comptes frauduleux pour générer 28,8 millions d'échanges avec Claude entre le 22 avril et le 5 juin 2026, dans le but d'entraîner leurs propres modèles par distillation. Anthropic qualifie cet acte de violation grave de ses conditions d'utilisation et demande une réponse législative fédérale.</p>
+                <div class="news-source">→ Source : <a href="https://techstartups.com/2026/06/26/top-tech-news-today-june-26-2026/" target="_blank">Tech Startups — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">05</div>
+            <div>
+                <div class="news-tags"><span class="tag">Semi-conducteurs</span><span class="tag">M&amp;A</span></div>
+                <h2>Onsemi acquiert Synaptics pour 7 milliards de dollars afin de renforcer sa présence dans l'IA embarquée</h2>
+                <p class="news-summary">Onsemi a annoncé l'acquisition de Synaptics dans le cadre d'un accord en actions évalué à environ 7 milliards de dollars. L'opération vise à élargir le portefeuille d'Onsemi dans les segments de l'IA en périphérie (edge AI), des appareils connectés, de la robotique et des systèmes automobiles, des marchés portés par la croissance de l'inférence locale.</p>
+                <div class="news-source">→ Source : <a href="https://techstartups.com/2026/06/26/top-tech-news-today-june-26-2026/" target="_blank">Tech Startups — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">06</div>
+            <div>
+                <div class="news-tags"><span class="tag">Infrastructure</span><span class="tag">Samsung</span></div>
+                <h2>Samsung annonce un plan d'investissement de 648 milliards de dollars sur dix ans en Corée du Sud</h2>
+                <p class="news-summary">Le groupe Samsung a dévoilé un programme d'investissement sur dix ans de 1 000 trillions de wons (environ 648 milliards de dollars) en Corée du Sud, portant sur de nouvelles usines de semi-conducteurs, des centres de données pour l'IA, des batteries et des écrans. Ce plan reflète la consolidation stratégique du pays autour de l'infrastructure numérique face à la compétition sino-américaine dans la chaîne d'approvisionnement en puces avancées.</p>
+                <div class="news-source">→ Source : <a href="https://techstartups.com/2026/06/26/top-tech-news-today-june-26-2026/" target="_blank">Tech Startups — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+        <div class="news-card">
+            <div class="news-number">07</div>
+            <div>
+                <div class="news-tags"><span class="tag">Infrastructure IA</span><span class="tag">NVIDIA</span></div>
+                <h2>NAVER et NVIDIA s'associent pour déployer une infrastructure IA souveraine de plusieurs gigawatts en Corée du Sud</h2>
+                <p class="news-summary">NAVER a annoncé l'expansion de son infrastructure IA souveraine via la plateforme NVIDIA DSX, avec une capacité initiale de 55 mégawatts au data center GAK Sejong et une montée en puissance planifiée vers le gigawatt. Le déploiement soutiendra les prochaines versions des modèles HyperCLOVA X et une plateforme d'agents IA dont le lancement en Corée est prévu au second semestre 2026.</p>
+                <div class="news-source">→ Source : <a href="https://www.techcompanynews.com/latest-tech-news-june-26-2026/" target="_blank">Tech Company News — 26 juin 2026</a></div>
+            </div>
+        </div>
+
+    </div>
+</div>
+
+<footer>
+    <div class="footer-logo">Harington</div>
+    <p>Veille éditée le 27 juin 2026 &middot; Usage interne &middot; Sources publiques vérifiées</p>
+</footer>
+
+</body>
+</html>
