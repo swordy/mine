@@ -1,0 +1,384 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 28 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>28 juin 2026</h1>
+  <p class="meta">7 actualités marquantes des dernières 24–48 heures · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs de la période du 26 au 28 juin 2026.
+    Sources primaires prioritaires — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">OpenAI lance GPT-5.6 Sol, Terra et Luna en préversion restreinte</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">26 juin 2026</p>
+        <p class="news-summary">
+          OpenAI a dévoilé la famille GPT-5.6 composée de trois modèles : Sol (raisonnement avancé,
+          codage, biologie et cybersécurité défensive), Terra (performances comparables à GPT-5.5
+          à deux fois moindre coût) et Luna (optimisé pour la vitesse et l'économie). Sol intègre
+          un nouveau mode de raisonnement approfondi et un mode « ultra » faisant appel à des
+          sous-agents pour les tâches complexes.
+          L'accès est pour l'instant restreint à une vingtaine d'entreprises pré-approuvées, dans
+          le cadre d'un accord avec l'administration américaine ; une disponibilité générale est
+          prévue dans les prochaines semaines.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/previewing-gpt-5-6-sol/" target="_blank">OpenAI — 26 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">L'administration Trump conditionne l'accès à GPT-5.6 à une validation gouvernementale</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Politique IA</span>
+        <p class="news-date">26 juin 2026</p>
+        <p class="news-summary">
+          La Maison Blanche a demandé à OpenAI de limiter le déploiement initial de GPT-5.6 Sol à
+          un groupe restreint de partenaires de confiance, chaque accès étant validé par les agences
+          fédérales compétentes. Cette restriction fait suite aux capacités avancées du modèle en
+          biologie (53,5 % sur le Virology Capabilities Test) et en cybersécurité offensive,
+          documentées dans la system card publiée par OpenAI.
+        </p>
+        <p class="news-source">Source : <a href="https://www.axios.com/2026/06/26/openai-gpt-sol-terra-luna-trump" target="_blank">Axios — 26 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">GPT-4.5 définitivement retiré de ChatGPT</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit</span>
+        <p class="news-date">27 juin 2026</p>
+        <p class="news-summary">
+          OpenAI a mis fin à la disponibilité de GPT-4.5 dans ChatGPT le 27 juin 2026, y compris
+          pour les GPTs personnalisés, à l'issue d'une période de transition de 30 jours. Les
+          conversations existantes ont été migrées automatiquement vers les modèles GPT-5.5
+          correspondants. Cette mise hors service s'inscrit dans la rationalisation de la gamme
+          en vue de la montée en disponibilité des modèles de la série GPT-5.6.
+        </p>
+        <p class="news-source">Source : <a href="https://releasebot.io/updates/openai" target="_blank">OpenAI Release Notes via Releasebot — 27 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">OpenAI et Broadcom dévoilent Jalapeño, leur premier processeur d'inférence IA</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Semi-conducteur · Infrastructure</span>
+        <p class="news-date">24 juin 2026</p>
+        <p class="news-summary">
+          OpenAI et Broadcom ont présenté Jalapeño, un ASIC optimisé pour l'inférence de grands
+          modèles de langage, conçu de bout en bout en neuf mois — avec le concours des propres
+          modèles d'OpenAI pour accélérer le développement. Selon Broadcom, les premiers tests
+          indiquent un coût d'inférence inférieur d'environ 50 % à celui des GPU Nvidia actuels.
+          Un déploiement pilote est prévu d'ici fin 2026, avec une montée en production massive
+          attendue pour le premier semestre 2027.
+        </p>
+        <p class="news-source">Source : <a href="https://openai.com/index/openai-broadcom-jalapeno-inference-chip/" target="_blank">OpenAI — 24 juin 2026</a> · <a href="https://techcrunch.com/2026/06/24/openai-unveils-its-first-custom-chip-built-by-broadcom/" target="_blank">TechCrunch — 24 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Anthropic suspend l'accès à Claude Fable 5 et Mythos 5 sur directive export américaine</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Politique</span>
+        <p class="news-date">Juin 2026 (après le lancement du 9 juin)</p>
+        <p class="news-summary">
+          Quelques jours après la mise en disponibilité générale de Claude Fable 5 et Mythos 5
+          le 9 juin, Anthropic a suspendu l'accès à ces deux modèles à la suite d'une directive
+          d'exportation du gouvernement américain. Mythos 5 — le même modèle sous-jacent que
+          Fable 5 mais avec des garde-fous assouplis — était initialement réservé aux partenaires
+          gouvernementaux du projet Glasswing. La suspension a touché également la version publique
+          Fable 5, disponible sur API et les grandes plateformes cloud.
+        </p>
+        <p class="news-source">Source : <a href="https://www.infoq.com/news/2026/06/claude-5-release/" target="_blank">InfoQ — juin 2026</a> · <a href="https://www.anthropic.com/news/claude-fable-5-mythos-5" target="_blank">Anthropic — 9 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Apple renouvelle entièrement Siri et lance Apple Intelligence de 3e génération à la WWDC 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · Modèle IA</span>
+        <p class="news-date">9 juin 2026</p>
+        <p class="news-summary">
+          Lors de la WWDC 2026, Apple a dévoilé Siri AI — une refonte complète de l'assistant
+          vocal, intégrant Google Gemini et doté d'une conscience contextuelle en temps réel de
+          l'écran. La société a également présenté Apple Foundation Models 3 (AFM 3), une famille
+          de cinq modèles co-développés avec Google, couvrant les déploiements sur appareil et
+          sur serveur. iOS 27, compatible avec les iPhone 11 et supérieurs, est prévu pour l'automne.
+        </p>
+        <p class="news-source">Source : <a href="https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/" target="_blank">Apple Newsroom — 9 juin 2026</a> · <a href="https://techcrunch.com/2026/06/09/wwdc-2026-everything-announced-on-siri-ai-os-27-apple-intelligence-and-more/" target="_blank">TechCrunch — 9 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Samsung annonce un plan d'investissement de 648 milliards de dollars sur 10 ans en Corée du Sud</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Infrastructure · Industrie</span>
+        <p class="news-date">Fin juin 2026</p>
+        <p class="news-summary">
+          Samsung Group prépare l'annonce d'un plan d'investissement décennal de 1 000 trillions
+          de won (environ 648 milliards de dollars) en Corée du Sud, couvrant les usines de
+          semi-conducteurs avancés, les data centers IA, les batteries et les écrans. Ce plan
+          s'inscrit dans le contexte de la compétition mondiale sur les puces de pointe et des
+          restrictions américaines sur l'exportation de certains équipements de fabrication
+          vers l'Asie.
+        </p>
+        <p class="news-source">Source : <a href="https://techstartups.com/2026/06/26/top-tech-news-today-june-26-2026/" target="_blank">TechStartups — 26 juin 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 28 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
