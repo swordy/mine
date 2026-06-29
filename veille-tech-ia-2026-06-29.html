@@ -1,0 +1,383 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 29 juin 2026 | Harington</title>
+  <style>
+    :root {
+      --black:      #0D0D0D;
+      --white:      #FFFFFF;
+      --grey-light: #F4F4F2;
+      --grey-mid:   #E0E0DC;
+      --grey-text:  #6B6B6B;
+      --accent:     #1A1A1A;
+      --border:     #D6D6D2;
+      --tag-bg:     #EDEDE9;
+    }
+
+    * {
+      box-sizing: border-box;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: var(--grey-light);
+      color: var(--black);
+      line-height: 1.65;
+    }
+
+    /* ── Header ── */
+    header {
+      background: var(--black);
+      color: var(--white);
+      padding: 48px 64px 40px;
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+    }
+
+    header .brand {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: #999;
+    }
+
+    header h1 {
+      font-size: clamp(28px, 4vw, 42px);
+      font-weight: 400;
+      letter-spacing: -0.02em;
+      line-height: 1.15;
+    }
+
+    header .meta {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 13px;
+      color: #777;
+      margin-top: 4px;
+    }
+
+    /* ── Main layout ── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 56px 32px 80px;
+    }
+
+    .intro {
+      font-size: 15px;
+      color: var(--grey-text);
+      border-left: 3px solid var(--border);
+      padding-left: 20px;
+      margin-bottom: 52px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+    }
+
+    /* ── News cards ── */
+    .news-grid {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .news-item {
+      background: var(--white);
+      border: 1px solid var(--border);
+      border-bottom: none;
+      padding: 36px 40px;
+      transition: background 0.15s ease;
+    }
+
+    .news-item:first-child {
+      border-radius: 8px 8px 0 0;
+    }
+
+    .news-item:last-child {
+      border-bottom: 1px solid var(--border);
+      border-radius: 0 0 8px 8px;
+    }
+
+    .news-item:hover {
+      background: #FAFAF8;
+    }
+
+    .news-item-header {
+      display: flex;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 14px;
+    }
+
+    .news-number {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      color: #BBBBBB;
+      min-width: 28px;
+      padding-top: 5px;
+    }
+
+    .news-title {
+      font-size: 19px;
+      font-weight: 400;
+      letter-spacing: -0.01em;
+      color: var(--black);
+      line-height: 1.3;
+      flex: 1;
+    }
+
+    .tag {
+      display: inline-block;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 10px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--grey-text);
+      padding: 3px 9px;
+      border-radius: 3px;
+      margin-bottom: 10px;
+      white-space: nowrap;
+    }
+
+    .news-body {
+      padding-left: 44px;
+    }
+
+    .news-summary {
+      font-size: 15px;
+      color: #333;
+      line-height: 1.7;
+      margin-bottom: 18px;
+    }
+
+    .news-date {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: #AAAAAA;
+      margin-bottom: 12px;
+    }
+
+    .news-source a {
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      color: var(--grey-text);
+      text-decoration: none;
+      border-bottom: 1px solid var(--border);
+      transition: color 0.15s, border-color 0.15s;
+    }
+
+    .news-source a:hover {
+      color: var(--black);
+      border-color: var(--black);
+    }
+
+    /* ── Divider between items ── */
+    .news-item + .news-item {
+      border-top: 1px solid var(--border);
+    }
+
+    /* ── Footer ── */
+    footer {
+      background: var(--black);
+      color: #555;
+      text-align: center;
+      padding: 28px 32px;
+      font-family: 'Helvetica Neue', Arial, sans-serif;
+      font-size: 12px;
+      letter-spacing: 0.04em;
+    }
+
+    footer span {
+      color: #888;
+    }
+
+    @media (max-width: 600px) {
+      header { padding: 32px 24px 28px; }
+      main { padding: 36px 16px 60px; }
+      .news-item { padding: 24px 20px; }
+      .news-body { padding-left: 0; }
+      .news-item-header { flex-direction: column; gap: 8px; }
+      .news-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <p class="brand">Harington — Veille</p>
+  <h1>Veille tech/IA<br>29 juin 2026</h1>
+  <p class="meta">7 actualités marquantes de la semaine · Sélection factuelle</p>
+</header>
+
+<main>
+
+  <p class="intro">
+    Sélection des faits tech et IA les plus significatifs des derniers jours.
+    Sources primaires uniquement — pas de spéculation.
+  </p>
+
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">01</span>
+        <h2 class="news-title">Valve lance la Steam Machine à 1 049 $ — console PC dédiée à la 4K</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Hardware · Jeu vidéo</span>
+        <p class="news-date">29 juin 2026</p>
+        <p class="news-summary">
+          Valve commercialise aujourd'hui sa Steam Machine en deux configurations : 512 Go à 1 049 $
+          et 2 To à 1 349 $. L'appareil embarque un GPU RDNA 3 de 28 unités de calcul (2,45 GHz,
+          110 W) avec 8 Go de VRAM GDDR6, ciblant du 4K/60 FPS par FSR depuis une résolution
+          native de 1080p. Valve annonce simultanément le Steam Frame, casque VR autonome, et un
+          nouveau Steam Controller à double trackpad.
+        </p>
+        <p class="news-source">Source : <a href="https://www.notebookcheck.net/Steam-Machine-launch-on-June-29-or-earlier-FCC-data-offers-concrete-clues.1318352.0.html" target="_blank">Notebookcheck — 29 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">02</span>
+        <h2 class="news-title">OpenAI ouvre une préversion restreinte de GPT-5.6 (Sol, Terra, Luna)</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA</span>
+        <p class="news-date">26 juin 2026</p>
+        <p class="news-summary">
+          Le 26 juin, OpenAI a lancé une préversion privée de sa nouvelle famille GPT-5.6 pour
+          un groupe restreint de partenaires de confiance, à la demande du gouvernement américain.
+          La gamme comprend Sol (modèle phare, avec raisonnement étendu et mode « ultra » multi-agents),
+          Terra (performances comparables à GPT-5.5 à coût divisé par deux) et Luna (modèle rapide
+          et économique). La disponibilité générale est prévue dans les prochaines semaines.
+        </p>
+        <p class="news-source">Source : <a href="https://www.axios.com/2026/06/26/openai-gpt-sol-terra-luna-trump" target="_blank">Axios — 26 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">03</span>
+        <h2 class="news-title">Apple refond Siri avec Google Gemini à cœur à l'occasion de la WWDC 2026</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Produit · IA grand public</span>
+        <p class="news-date">8–9 juin 2026</p>
+        <p class="news-summary">
+          Apple a présenté Siri AI lors de la WWDC 2026 : une version entièrement reconstruite
+          de l'assistant personnel, propulsée par Google Gemini en arrière-plan, dotée d'une
+          conscience contextuelle inter-applications (Mail, Messages, Phone) et disponible dans
+          une application dédiée sous iOS 27. Le service ne sera pas déployé dans l'Union Européenne
+          ni en Chine dans un premier temps, en raison des contraintes réglementaires locales.
+        </p>
+        <p class="news-source">Source : <a href="https://www.apple.com/newsroom/2026/06/apple-unveils-next-generation-of-apple-intelligence-siri-ai-and-more/" target="_blank">Apple Newsroom — 9 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">04</span>
+        <h2 class="news-title">Google DeepMind publie un papier de 57 pages sur les trajectoires de l'AGI à l'ASI</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Recherche</span>
+        <p class="news-date">10–12 juin 2026</p>
+        <p class="news-summary">
+          Quatorze chercheurs de Google DeepMind, dont les co-fondateurs Shane Legg et Marcus Hutter,
+          ont déposé sur arXiv le papier « From AGI to ASI », qui examine quatre voies possibles
+          vers une superintelligence artificielle : mise à l'échelle de l'AGI, ruptures de paradigme,
+          amélioration récursive et émergence depuis des systèmes multi-agents à grande échelle.
+          Le document souligne une série de six goulets d'étranglement techniques et sociétaux
+          qui conditionnent chacune de ces trajectoires.
+        </p>
+        <p class="news-source">Source : <a href="https://arxiv.org/abs/2606.12683" target="_blank">arXiv — 12 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">05</span>
+        <h2 class="news-title">Microsoft présente MAI-Thinking-1 et MAI-Code-1-Flash, ses premiers modèles maison</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Modèle IA · Développeurs</span>
+        <p class="news-date">2 juin 2026</p>
+        <p class="news-summary">
+          À l'occasion de Microsoft Build 2026 à San Francisco, la société a dévoilé
+          MAI-Thinking-1, son premier modèle de raisonnement interne (35 milliards de paramètres,
+          97 % sur AIME 2025, fenêtre de 128 000 tokens), et MAI-Code-1-Flash, un modèle de
+          5 milliards de paramètres déjà déployé auprès des abonnés GitHub Copilot.
+          Les deux modèles ont été entraînés sur des données sous licence sans distillation
+          depuis OpenAI, Anthropic ou tout autre tiers.
+        </p>
+        <p class="news-source">Source : <a href="https://microsoft.ai/news/introducingmai-code-1-flash/" target="_blank">Microsoft AI — 2 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">06</span>
+        <h2 class="news-title">Suno lève 400 M$ en Série D à 5,4 Mds$ de valorisation</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · IA musicale</span>
+        <p class="news-date">3 juin 2026</p>
+        <p class="news-summary">
+          La plateforme de génération musicale par IA Suno a annoncé une Série D de 400 millions
+          de dollars menée par Bond Capital, avec IVP, Forerunner et Union Square Ventures,
+          valorisant la société à 5,4 milliards de dollars — plus du double de sa valorisation
+          de 2,45 milliards de septembre 2025. Suno revendique 2 millions d'abonnés payants,
+          7 millions de morceaux générés quotidiennement et un revenu récurrent annualisé de
+          300 millions de dollars. UMG et Sony poursuivent toujours la société pour violation
+          de droits d'auteur.
+        </p>
+        <p class="news-source">Source : <a href="https://variety.com/2026/digital/news/ai-music-suno-funding-round-400-million-5-4-billion-valuation-1236765727/" target="_blank">Variety — 3 juin 2026</a></p>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="news-item">
+      <div class="news-item-header">
+        <span class="news-number">07</span>
+        <h2 class="news-title">Helion Energy lève 465 M$ en Série G pour sa centrale à fusion nucléaire</h2>
+      </div>
+      <div class="news-body">
+        <span class="tag">Levée de fonds · Énergie</span>
+        <p class="news-date">4 juin 2026</p>
+        <p class="news-summary">
+          La startup américaine Helion Energy a bouclé un tour de Série G de 465 millions de dollars
+          conduit par Thrive Capital à une valorisation post-money de 15,5 milliards de dollars,
+          portant son financement privé cumulé à 1,5 milliard. La société, liée par contrat à
+          Microsoft pour alimenter un data center dans l'État de Washington d'ici 2028,
+          devient ainsi la deuxième entreprise de fusion la mieux capitalisée au monde
+          après Commonwealth Fusion Systems.
+        </p>
+        <p class="news-source">Source : <a href="https://techcrunch.com/2026/06/04/helion-the-sam-altman-backed-fusion-startup-raises-465m-to-build-a-power-plant-for-microsoft/" target="_blank">TechCrunch — 4 juin 2026</a></p>
+      </div>
+    </div>
+
+  </div><!-- /.news-grid -->
+
+</main>
+
+<footer>
+  <span>Harington — Veille tech/IA · 29 juin 2026 · Données vérifiables uniquement</span>
+</footer>
+
+</body>
+</html>
