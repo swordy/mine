@@ -1,0 +1,338 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Veille tech/IA — 2 juillet 2026</title>
+  <style>
+    :root {
+      --navy:   #1C2B4A;
+      --navy-light: #243457;
+      --gold:   #C9A84C;
+      --gold-light: #F0D080;
+      --text:   #1A1A2E;
+      --muted:  #5A637A;
+      --bg:     #F5F6F8;
+      --card:   #FFFFFF;
+      --border: #E2E6EE;
+      --tag-bg: #EEF1F8;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Segoe UI', 'Helvetica Neue', Arial, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.6;
+    }
+
+    /* ── HEADER ─────────────────────────────────── */
+    header {
+      background: var(--navy);
+      color: #fff;
+      padding: 0 40px;
+    }
+
+    .header-inner {
+      max-width: 900px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 28px 0 24px;
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+    }
+
+    .logo {
+      font-size: 22px;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--gold);
+    }
+
+    .logo span {
+      color: #fff;
+      font-weight: 300;
+    }
+
+    .header-meta {
+      text-align: right;
+      font-size: 13px;
+      color: rgba(255,255,255,0.55);
+      line-height: 1.5;
+    }
+
+    .header-title {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 28px 0 30px;
+    }
+
+    .header-title h1 {
+      font-size: 28px;
+      font-weight: 700;
+      color: #fff;
+      line-height: 1.25;
+    }
+
+    .header-title .subtitle {
+      font-size: 14px;
+      color: rgba(255,255,255,0.55);
+      margin-top: 6px;
+    }
+
+    /* ── MAIN ───────────────────────────────────── */
+    main {
+      max-width: 900px;
+      margin: 0 auto;
+      padding: 36px 40px 60px;
+    }
+
+    .news-grid {
+      display: grid;
+      gap: 20px;
+    }
+
+    /* ── CARD ───────────────────────────────────── */
+    .card {
+      background: var(--card);
+      border: 1px solid var(--border);
+      border-radius: 8px;
+      padding: 26px 30px;
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      gap: 0 20px;
+      transition: box-shadow 0.15s;
+    }
+
+    .card:hover {
+      box-shadow: 0 4px 18px rgba(28,43,74,0.1);
+    }
+
+    .card-number {
+      font-size: 32px;
+      font-weight: 800;
+      color: var(--border);
+      line-height: 1;
+      padding-top: 4px;
+      user-select: none;
+    }
+
+    .card-body {}
+
+    .card-tags {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin-bottom: 10px;
+    }
+
+    .tag {
+      font-size: 11px;
+      font-weight: 600;
+      letter-spacing: 0.6px;
+      text-transform: uppercase;
+      background: var(--tag-bg);
+      color: var(--navy);
+      border-radius: 3px;
+      padding: 2px 8px;
+    }
+
+    .tag.gold {
+      background: #FBF3DF;
+      color: #9A6E00;
+    }
+
+    .tag.green {
+      background: #E6F4EA;
+      color: #2E6B44;
+    }
+
+    .tag.red {
+      background: #FDE9E9;
+      color: #991B1B;
+    }
+
+    .card h2 {
+      font-size: 17px;
+      font-weight: 700;
+      color: var(--navy);
+      margin-bottom: 10px;
+      line-height: 1.35;
+    }
+
+    .card p {
+      font-size: 14.5px;
+      color: var(--muted);
+      line-height: 1.65;
+    }
+
+    .card-link {
+      display: inline-block;
+      margin-top: 14px;
+      font-size: 13px;
+      color: var(--navy);
+      text-decoration: none;
+      font-weight: 600;
+      border-bottom: 1px solid var(--gold);
+      padding-bottom: 1px;
+      transition: color 0.1s, border-color 0.1s;
+    }
+
+    .card-link::after {
+      content: " →";
+    }
+
+    .card-link:hover {
+      color: var(--gold);
+    }
+
+    /* ── FOOTER ─────────────────────────────────── */
+    footer {
+      background: var(--navy);
+      color: rgba(255,255,255,0.45);
+      text-align: center;
+      font-size: 12px;
+      padding: 22px 20px;
+    }
+
+    footer strong {
+      color: var(--gold);
+    }
+
+    @media (max-width: 640px) {
+      header, main { padding-left: 20px; padding-right: 20px; }
+      .card { grid-template-columns: 1fr; }
+      .card-number { display: none; }
+    }
+  </style>
+</head>
+<body>
+
+<header>
+  <div class="header-inner">
+    <div class="logo">Harington<span> Advisory</span></div>
+    <div class="header-meta">
+      Veille hebdomadaire<br>
+      2 juillet 2026
+    </div>
+  </div>
+  <div class="header-title">
+    <h1>Veille tech / IA — 2 juillet 2026</h1>
+    <p class="subtitle">7 actualités marquantes des dernières 24 heures · Sources vérifiées</p>
+  </div>
+</header>
+
+<main>
+  <div class="news-grid">
+
+    <!-- 1 -->
+    <div class="card">
+      <div class="card-number">01</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag gold">Levée de fonds</span>
+          <span class="tag">Infrastructure IA</span>
+        </div>
+        <h2>Together AI lève 800 M$ en Série C à une valorisation de 8,3 Md$</h2>
+        <p>La plateforme d'inférence et d'entraînement sur modèles open source a bouclé un tour de table mené par Aramco Ventures, avec la participation de Nvidia, General Catalyst et Vista Equity Partners. L'entreprise annonce dépasser 1 milliard de dollars de bookings annuels et prévoit d'étendre son infrastructure de calcul.</p>
+        <a class="card-link" href="https://thenextweb.com/news/together-ai-800m-series-c-aramco-ventures" target="_blank">The Next Web</a>
+      </div>
+    </div>
+
+    <!-- 2 -->
+    <div class="card">
+      <div class="card-number">02</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag green">Énergie</span>
+          <span class="tag">Data centers</span>
+        </div>
+        <h2>National Grid investit 1,75 Md$ dans Joulent pour alimenter les data centers IA américains</h2>
+        <p>National Grid Ventures prend une participation de 35 % dans Joulent, une plateforme américaine développant des infrastructures électriques dédiées aux centres de données. Le premier projet est une centrale gaz de 2,67 GW au Texas, développée en partenariat avec Chevron pour alimenter un campus Microsoft sous contrat de 20 ans.</p>
+        <a class="card-link" href="https://www.bloomberg.com/news/articles/2026-07-01/uk-s-national-grid-invests-1-75-billion-in-us-ai-power-company" target="_blank">Bloomberg</a>
+      </div>
+    </div>
+
+    <!-- 3 -->
+    <div class="card">
+      <div class="card-number">03</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag red">Régulation</span>
+          <span class="tag">Apple</span>
+        </div>
+        <h2>Apple bloque Siri AI en Europe : Tim Cook rencontre la commissaire tech de l'UE</h2>
+        <p>Apple a confirmé que les fonctionnalités avancées de Siri ne seront pas disponibles dans iOS 27 ni iPadOS 27 dans l'Union européenne, invoquant des contraintes de la loi sur les marchés numériques (DMA) relatives à l'interopérabilité. Tim Cook et la commissaire Henna Virkkunen ont tenu une réunion qualifiée de « constructive » le 30 juin, sans annonce de résolution à ce stade.</p>
+        <a class="card-link" href="https://thenextweb.com/news/apple-eu-siri-ai-dma-cook-virkkunen-talks" target="_blank">The Next Web</a>
+      </div>
+    </div>
+
+    <!-- 4 -->
+    <div class="card">
+      <div class="card-number">04</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag gold">Levée de fonds</span>
+          <span class="tag">IA vidéo</span>
+        </div>
+        <h2>TwelveLabs lève 100 M$ en Série B pour développer l'intelligence vidéo</h2>
+        <p>La startup californienne, spécialisée dans la compréhension sémantique de la vidéo, a réuni 100 millions de dollars co-menés par NEA et NAVER Ventures, avec Amazon comme participant stratégique. L'accord fait d'AWS le cloud préférentiel de TwelveLabs et prévoit l'optimisation de ses modèles sur les puces AWS Trainium.</p>
+        <a class="card-link" href="https://siliconangle.com/2026/07/01/twelvelabs-raises-100m-bring-superintelligence-ai-video-models/" target="_blank">SiliconANGLE</a>
+      </div>
+    </div>
+
+    <!-- 5 -->
+    <div class="card">
+      <div class="card-number">05</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Gouvernance IA</span>
+          <span class="tag">ONU</span>
+        </div>
+        <h2>L'ONU et l'UIT lancent la commission mondiale « AI for Good »</h2>
+        <p>L'Organisation des Nations Unies et l'Union internationale des télécommunications ont annoncé la création d'une commission réunissant dirigeants tech (Jensen Huang, Andy Jassy, Brad Smith, Aidan Gomez) et chefs d'État, co-présidée par le PDG de Salesforce Marc Benioff et le président rwandais Paul Kagame. La première réunion se tiendra le 8 juillet à Genève, en amont du Sommet mondial AI for Good (7-10 juillet).</p>
+        <a class="card-link" href="https://www.axios.com/2026/07/01/un-ai-commission-ceos-world-leaders" target="_blank">Axios</a>
+      </div>
+    </div>
+
+    <!-- 6 -->
+    <div class="card">
+      <div class="card-number">06</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Médias</span>
+          <span class="tag">Corporate</span>
+        </div>
+        <h2>Comcast scinde NBCUniversal en une entité cotée distincte</h2>
+        <p>Comcast a annoncé le 29 juin la séparation de NBCUniversal — incluant NBC, Peacock, Bravo, Universal Pictures et Telemundo — en une société indépendante cotée en bourse, à horizon un an. Le groupe entend se concentrer sur ses activités haut débit, sans retenir d'influence opérationnelle sur la nouvelle entité média.</p>
+        <a class="card-link" href="https://www.cnbc.com/2026/06/29/comcast-announces-it-will-spin-off-media-and-tech-wings-into-separate-public-companies.html" target="_blank">CNBC</a>
+      </div>
+    </div>
+
+    <!-- 7 -->
+    <div class="card">
+      <div class="card-number">07</div>
+      <div class="card-body">
+        <div class="card-tags">
+          <span class="tag">Microsoft</span>
+          <span class="tag">Produit</span>
+        </div>
+        <h2>Windows 11 : mise à jour de juillet avec restauration système et contrôle des mises à jour</h2>
+        <p>Microsoft déploiera le 14 juillet la mise à jour mensuelle KB5095093, qui introduit notamment « Point-in-time Restore » (restauration automatique de l'état du système via VSS) et un calendrier de pause des mises à jour jusqu'à 35 jours. L'accélération du démarrage de l'Explorateur de fichiers et des améliorations Bluetooth complètent le lot.</p>
+        <a class="card-link" href="https://www.windowscentral.com/microsoft/windows-11/windows-11s-july-2026-update-is-packed-with-new-features-and-these-are-the-top-ones" target="_blank">Windows Central</a>
+      </div>
+    </div>
+
+  </div>
+</main>
+
+<footer>
+  Produit par <strong>Harington Advisory</strong> · Veille tech/IA · 2 juillet 2026<br>
+  Les informations sont issues de sources publiques vérifiées à la date d'envoi.
+</footer>
+
+</body>
+</html>
